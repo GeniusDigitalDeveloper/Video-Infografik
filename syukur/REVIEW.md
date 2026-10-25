@@ -1,4 +1,4 @@
-# SYUKUR — Nota semakan (PREVIEW, belum render final)
+# SYUKUR — Nota semakan (FINAL dirender; juga dipecah kepada Part 1 & Part 2)
 
 ## Keputusan kreatif
 - **Sumber**: suara asal sahaja (visual video asal tidak digunakan). 1080×1920, 30 fps, 2:11.4.
@@ -43,6 +43,10 @@
 ## Paling lemah / boleh diperbaiki
 - Rujukan banyak guna tangkapan skrin UI sebenar; isi ceramah tiada UI, jadi kad/ikon menggantikannya.
 - Muzik MusicGen berkualiti "cukup"; muzik sebenar (HeyGen catalog atau trek sendiri) akan lebih baik.
+
+## Output
+- Final: `renders/SYUKUR-final-1080x1920.mp4` (2:11, `-q delivery`, −16.3 LUFS) — tidak dalam git.
+- Part 1 (1:07): 0:00 → "…azab-Ku amatlah pedih", outro fade hitam 1.5 s. Part 2 (1:14): bermula dengan "dan sekiranya kau kufur…" (sambungan Part 1) → akhir, outro fade hitam. Tiada intro. Jana semula: `tools/split_parts.sh`.
 
 ## Cara jana semula
 `tools/build.py` menjana `index.html` + `compositions/*.html` Jika diedit di Studio, jangan jalankan semula, nanti edit tertimpa.

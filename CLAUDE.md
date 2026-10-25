@@ -17,7 +17,11 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
    tick when a number counts up, riser before an important reveal.
 7. **Preview first.** Show a draft render (`-q draft`) and wait for approval; render the
    final quality only when the user says so.
-8. When the user sends a **style reference** (link or video), copy its *style grammar*
+8. **Parts**: when a film is split (Part 1 / Part 2…), cut at a sentence end, freeze the last clean
+   frame before the next scene enters, end each part with a ~1.5 s fade to black (music carries
+   under it), start the next part a few seconds back (the end of the previous part's last line) so
+   it reads as a continuation, and add no intro. Example: `syukur/tools/split_parts.sh`.
+9. When the user sends a **style reference** (link or video), copy its *style grammar*
    (palette, type, components, motion, transitions), never its content, logo or layout,
    and save it as a new template (below).
 
@@ -50,6 +54,9 @@ Add a row for every new style the user gives.
 5. `python3 tools/build.py .` → `npx hyperframes check --json` (fix all) → `npx hyperframes snapshot --at …`
    and look at the frames → draft render to `<film>/preview/` (git-ignored) → send it to the user.
 6. Write `<film>/REVIEW.md` (creative calls, what was measured, weakest parts). Commit and push.
+7. On approval: `npx hyperframes render -q delivery -o renders/<FILM>-final-1080x1920.mp4`, verify
+   (`ffprobe`, `npx hyperframes audio … --json`, look at a frame), send it as a download; split into
+   parts if asked (rule 8).
 
 ## Adding a new style template
 
