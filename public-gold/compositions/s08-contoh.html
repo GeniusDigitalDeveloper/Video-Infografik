@@ -1,29 +1,30 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;--stage1:#2E261A;--stage2:#17130D;--stage3:#0B0907;--ink:#FFF6E0;--acc:#F2C14E;--acc2:#C99A3A;--hot:#E8503A;--mut:#A8987A;--card:#211B13;--cut:#211B13;--card2:#F2C14E;--on2:#17130D;--track:#3A3122;--soft:#2C251A;--line:#3A3122;--tone2:#7A6A4E;--pill-bg:#2C251A;--pill-fg:#FFF6E0;--pills-bg:#F2C14E;--pills-fg:#17130D;--num-bg:#F2C14E;--num-fg:#17130D;--nums-bg:#17130D;--nums-fg:#F2C14E;--shadow:0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(242,193,78,0.20);--grad:linear-gradient(180deg,#FFEBB0 0%,#F6CB55 46%,#C98F26 100%)}
 .wrap{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;inset:0;transform:translateY(100px)}
-.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,var(--stage1) 0%,var(--stage2) 55%,var(--stage3) 100%)}
 .row{position:absolute;left:0;width:1080px;text-align:center}
 .ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
 .ln .w{display:inline-block}
 .sm{font-weight:800!important;letter-spacing:0.02em}
-.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
-.pill.dark{background:#141414;color:#FFFFFF}
-.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
-.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
-.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:var(--pill-bg);color:var(--pill-fg);font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:var(--pills-bg);color:var(--pills-fg)}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--num-bg);color:var(--num-fg);font-style:normal;font-size:0.8em}
+.pill.dark .num{background:var(--nums-bg);color:var(--nums-fg)}
+.card{position:absolute;border-radius:40px;box-shadow:var(--shadow)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink);margin-top:8px}
 .card .ic{display:flex}
 .bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
-.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
-
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink)}
+.acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
 
   </style>
   <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
     <div id="s08-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage"><div class="row" style="top:240px"><span id="s08-p" class="pill" style="font-size:40px"><i class="num">!</i>Contohnya</span></div><div class="row" style="top:340px"><span id="s08-a" class="ln " style="font-family:var(--fd);font-size:110px;color:#141414"><span class="w">Setiap</span> <span class="w">kali</span> <span class="w">gaji</span></span></div><div id="s08-card" class="card" style="left:110px;top:520px;width:860px;height:520px;background:#FFFFFF;"><div id="s08-w" style="position:absolute;left:50px;top:50px"><svg viewBox="0 0 100 100" width="150" height="150" fill="#141414"><rect x="8" y="24" width="84" height="64" rx="10"/><path d="M16 24 L66 8 L72 24Z" fill="#9A9894"/><rect x="60" y="44" width="34" height="24" rx="6" fill="#E5402A"/><circle cx="72" cy="56" r="5" fill="#fff"/></svg></div><div id="s08-in" style="position:absolute;left:230px;top:70px;font-family:var(--fd);font-weight:700;font-size:80px;line-height:1;text-transform:uppercase;color:#141414">Gaji masuk</div><div id="s08-in2" class="cap" style="left:234px;top:162px;font-size:32px;color:#8C8A86">Setiap bulan</div><div style="position:absolute;left:50px;top:270px;width:760px;height:90px;border-radius:24px;background:#ECEBE8"></div><div id="s08-r" style="position:absolute;left:50px;top:270px;width:200px;height:90px;border-radius:24px 0 0 24px;background:#E5402A;transform-origin:0 50%"></div><div id="s08-k" style="position:absolute;left:250px;top:270px;width:560px;height:90px;border-radius:0 24px 24px 0;background:#141414;transform-origin:0 50%"></div><span id="s08-l1" class="pill" style="position:absolute;left:50px;top:395px;font-size:36px;color:#E5402A"><i class="num">1</i>Simpan</span><span id="s08-l2" class="pill dark" style="position:absolute;right:50px;top:395px;font-size:36px"><i class="num">2</i>Belanja</span></div><div class="row" style="top:1100px"><span id="s08-sub" class="ln sm" style="font-family:var(--fs);font-size:36px;color:#8C8A86"><span class="w">Asingkan</span> <span class="w" style="color:#E5402A">sedikit</span> <span class="w">sebelum</span> <span class="w">berbelanja</span></span></div></div>
+      <div class="stage"><div class="row" style="top:240px"><span id="s08-p" class="pill" style="font-size:40px"><i class="num">!</i>Contohnya</span></div><div class="row" style="top:340px"><span id="s08-a" class="ln " style="font-family:var(--fd);font-size:110px;color:var(--ink)"><span class="w">Setiap</span> <span class="w">kali</span> <span class="w">gaji</span></span></div><div id="s08-card" class="card" style="left:110px;top:520px;width:860px;height:520px;background:var(--card);"><div id="s08-w" style="position:absolute;left:50px;top:50px"><svg viewBox="0 0 100 100" width="150" height="150" fill="var(--ink)"><rect x="8" y="24" width="84" height="64" rx="10"/><path d="M16 24 L66 8 L72 24Z" fill="var(--tone2)"/><rect x="60" y="44" width="34" height="24" rx="6" fill="var(--acc)"/><circle cx="72" cy="56" r="5" fill="var(--cut)"/></svg></div><div id="s08-in" style="position:absolute;left:230px;top:70px;font-family:var(--fd);font-weight:700;font-size:80px;line-height:1;text-transform:uppercase;color:var(--ink)">Gaji masuk</div><div id="s08-in2" class="cap" style="left:234px;top:162px;font-size:32px;color:var(--mut)">Setiap bulan</div><div style="position:absolute;left:50px;top:270px;width:760px;height:90px;border-radius:24px;background:var(--track)"></div><div id="s08-r" style="position:absolute;left:50px;top:270px;width:200px;height:90px;border-radius:24px 0 0 24px;background:var(--acc);transform-origin:0 50%"></div><div id="s08-k" style="position:absolute;left:250px;top:270px;width:560px;height:90px;border-radius:0 24px 24px 0;background:var(--tone2);transform-origin:0 50%"></div><span id="s08-l1" class="pill" style="position:absolute;left:50px;top:395px;font-size:36px;color:var(--acc)"><i class="num">1</i>Simpan</span><span id="s08-l2" class="pill dark" style="position:absolute;right:50px;top:395px;font-size:36px"><i class="num">2</i>Belanja</span></div><div class="row" style="top:1100px"><span id="s08-sub" class="ln sm" style="font-family:var(--fs);font-size:36px;color:var(--mut)"><span class="w">Asingkan</span> <span class="w acc" style="color:var(--acc)">sedikit</span> <span class="w">sebelum</span> <span class="w">berbelanja</span></span></div></div>
     </div>
   </div>
   <script>

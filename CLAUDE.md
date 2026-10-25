@@ -17,7 +17,16 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
    tick when a number counts up, riser before an important reveal.
 7. **Preview first.** Show a draft render (`-q draft`) and wait for approval; render the
    final quality only when the user says so.
-8. When the user sends a **style reference** (link or video), copy its *style grammar*
+8. **Colour follows the topic, never a fixed palette.** A template is a grammar (type, cards,
+   motion), not a colour scheme: pick the palette that makes *this* talk look best and most
+   powerful (`Film(..., theme=...)`, see the theme table in `templates/minimal-kinetic/STYLE.md`):
+   gold/savings/investment → black + gold; calm religious → ivory + emerald + soft gold;
+   hell/punishment/warning → red ("ember", or a single scene with `scene(..., theme="ember")`);
+   tech/health/knowledge → blue/teal; general → classic grey + red. Objects keep their real
+   colour: **gold bars and coins are always gold** (yellow–brown tones, flat 2D), never black or red.
+   Red stays available in every theme for "wrong", cross-outs and danger (`HOT`).
+   Say in REVIEW.md which palette was chosen and why.
+9. When the user sends a **style reference** (link or video), copy its *style grammar*
    (palette, type, components, motion, transitions), never its content, logo or layout,
    and save it as a new template (below).
 
@@ -33,7 +42,7 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
 
 | Style | Folder | Status | Example |
 | --- | --- | --- | --- |
-| minimal-kinetic | `templates/minimal-kinetic/` | approved direction (preview stage) | `syukur/`, `public-gold/` |
+| minimal-kinetic | `templates/minimal-kinetic/` | approved direction (preview stage); palette per topic via themes | `syukur/` (classic), `public-gold/` (gold) |
 
 Add a row for every new style the user gives.
 
@@ -45,8 +54,9 @@ Add a row for every new style the user gives.
 3. Scaffold: `npx hyperframes@0.8.198 init <film> --example blank --resolution portrait --non-interactive --skip-transcribe`,
    copy SFX from the hyperframes media-use bundle into `<film>/assets/sfx/` (whoosh, whoosh-short, pop, click-soft, riser + CREDITS.md),
    fonts into `<film>/assets/fonts/`.
-4. Write `<film>/tools/build.py` with the chosen template's `kit.py` (`Film`, `scene`, helpers);
-   time every reveal to the spoken word.
+4. Choose the palette from the topic (rule 8), then write `<film>/tools/build.py` with the chosen
+   template's `kit.py` (`Film(..., theme=...)`, `scene`, helpers); use the colour tokens
+   (`INK`, `ACC`, `HOT`, `TRACK`…), never hex literals, and time every reveal to the spoken word.
 5. `python3 tools/build.py .` → `npx hyperframes check --json` (fix all) → `npx hyperframes snapshot --at …`
    and look at the frames → draft render to `<film>/preview/` (git-ignored) → send it to the user.
 6. Write `<film>/REVIEW.md` (creative calls, what was measured, weakest parts). Commit and push.

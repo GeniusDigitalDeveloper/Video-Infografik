@@ -1,29 +1,30 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;--stage1:#2E261A;--stage2:#17130D;--stage3:#0B0907;--ink:#FFF6E0;--acc:#F2C14E;--acc2:#C99A3A;--hot:#E8503A;--mut:#A8987A;--card:#211B13;--cut:#211B13;--card2:#F2C14E;--on2:#17130D;--track:#3A3122;--soft:#2C251A;--line:#3A3122;--tone2:#7A6A4E;--pill-bg:#2C251A;--pill-fg:#FFF6E0;--pills-bg:#F2C14E;--pills-fg:#17130D;--num-bg:#F2C14E;--num-fg:#17130D;--nums-bg:#17130D;--nums-fg:#F2C14E;--shadow:0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(242,193,78,0.20);--grad:linear-gradient(180deg,#FFEBB0 0%,#F6CB55 46%,#C98F26 100%)}
 .wrap{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;inset:0;transform:translateY(100px)}
-.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,var(--stage1) 0%,var(--stage2) 55%,var(--stage3) 100%)}
 .row{position:absolute;left:0;width:1080px;text-align:center}
 .ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
 .ln .w{display:inline-block}
 .sm{font-weight:800!important;letter-spacing:0.02em}
-.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
-.pill.dark{background:#141414;color:#FFFFFF}
-.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
-.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
-.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:var(--pill-bg);color:var(--pill-fg);font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:var(--pills-bg);color:var(--pills-fg)}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--num-bg);color:var(--num-fg);font-style:normal;font-size:0.8em}
+.pill.dark .num{background:var(--nums-bg);color:var(--nums-fg)}
+.card{position:absolute;border-radius:40px;box-shadow:var(--shadow)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink);margin-top:8px}
 .card .ic{display:flex}
 .bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
-.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
-
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink)}
+.acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
 
   </style>
   <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
     <div id="s05-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage"><div class="row" style="top:260px"><span id="s05-k" class="ln sm" style="font-family:var(--fs);font-size:54px;color:#8C8A86">Mula dengan serendah</span></div><div class="row" style="top:350px"><span id="s05-n" class="ln " style="font-family:var(--fd);font-size:300px;color:#E5402A">RM0</span></div><div class="row" style="top:680px"><span id="s05-a" class="ln " style="font-family:var(--fd);font-size:120px;color:#141414">Saja!</span></div><div class="row" style="top:860px"><span id="s05-p" class="pill" style="font-size:44px"><i class="num">+</i>Atau lebih</span></div><div id="s05-pig" class="card" style="left:440px;top:970px;width:200px;height:200px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="124" height="124" fill="#141414"><ellipse cx="48" cy="56" rx="36" ry="28"/><circle cx="84" cy="54" r="10"/><rect x="24" y="74" width="12" height="16" rx="3"/><rect x="58" y="74" width="12" height="16" rx="3"/><path d="M30 32 L36 16 L46 30Z"/><circle cx="62" cy="46" r="4" fill="#fff"/><rect x="38" y="22" width="22" height="7" rx="3" fill="#E5402A"/><circle cx="49" cy="10" r="8" fill="#E5402A"/></svg></div></div></div>
+      <div class="stage"><div class="row" style="top:260px"><span id="s05-k" class="ln sm" style="font-family:var(--fs);font-size:54px;color:var(--mut)">Mula dengan serendah</span></div><div class="row" style="top:350px"><span id="s05-n" class="ln acc" style="font-family:var(--fd);font-size:300px;color:var(--acc)">RM0</span></div><div class="row" style="top:680px"><span id="s05-a" class="ln " style="font-family:var(--fd);font-size:120px;color:var(--ink)">Saja!</span></div><div class="row" style="top:860px"><span id="s05-p" class="pill" style="font-size:44px"><i class="num">+</i>Atau lebih</span></div><div id="s05-pig" class="card" style="left:440px;top:970px;width:200px;height:200px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="144" height="144" fill="var(--ink)"><circle cx="50" cy="52" r="42" fill="#C08A25"/><circle cx="50" cy="48" r="42" fill="#E9B43C"/><circle cx="50" cy="48" r="32" fill="#F9D86B"/><circle cx="50" cy="48" r="32" fill="none" stroke="#C08A25" stroke-width="3"/><path d="M50 30 L54.5 43 L68 43 L57 51 L61 64 L50 56 L39 64 L43 51 L32 43 L45.5 43Z" fill="#C08A25"/><path d="M24 34 C30 22 42 16 54 16" stroke="#FFF3C4" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></div></div>
     </div>
   </div>
   <script>

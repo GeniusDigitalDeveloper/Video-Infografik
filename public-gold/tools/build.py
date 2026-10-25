@@ -11,20 +11,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from kit import *  # noqa: E402,F401,F403
 
 STARTS = [0, 4.16, 5.84, 10.10, 13.76, 18.20, 22.94, 28.50, 34.90, 38.92, 42.64, 46.98]
-film = Film("PUBLIC GOLD", STARTS, end=55.0, voice_dur=52.8, bgm_volume=0.14)
+# topic = gold savings -> "gold" theme: warm black stage, ivory type, molten-gold accent; red (HOT) only for "wrong"/cross-outs
+film = Film("PUBLIC GOLD", STARTS, end=55.0, voice_dur=52.8, bgm_volume=0.14, theme="gold")
 scene = film.scene
 
 
 def strike(sid, x, y, w):
-    return f'<div id="{sid}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:30px;border-radius:15px;background:{RED}"></div>'
+    return f'<div id="{sid}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:30px;border-radius:15px;background:{HOT}"></div>'
 
 
 # ---------------------------------------------------------------- S01 hook (frame 0 = the question)
 bars = (f'<div class="cap" style="left:60px;top:60px;font-size:34px">Gaji sekarang</div>'
-        f'<div class="bar" style="left:60px;top:110px;width:500px;background:#ECEBE8"></div>'
-        f'<div id="s01-b1" class="bar" style="left:60px;top:110px;width:500px;background:{INK}"></div>'
+        f'<div class="bar" style="left:60px;top:110px;width:500px;background:{TRACK}"></div>'
+        f'<div id="s01-b1" class="bar" style="left:60px;top:110px;width:500px;background:{GREY}"></div>'
         f'<div class="cap" style="left:60px;top:190px;font-size:34px;color:{RED}">Gaji &ldquo;besar&rdquo;</div>'
-        f'<div class="bar" style="left:60px;top:240px;width:500px;background:#ECEBE8"></div>'
+        f'<div class="bar" style="left:60px;top:240px;width:500px;background:{TRACK}"></div>'
         f'<div id="s01-b2" class="bar" style="left:60px;top:240px;width:500px;background:{RED}"></div>'
         f'<div id="s01-hg" style="position:absolute;right:50px;top:70px">{ic(ICON["hourglass"], 170)}</div>')
 scene("hook",
@@ -46,11 +47,11 @@ tl.to("#s01-hg svg", { rotation: 180, duration: 0.6, ease: "power2.inOut" }, at(
 """, sfx=[("pop", 2.02, 0.35), ("whoosh-short", 3.0, 0.12), ("pop", 3.36, 0.22)])
 
 # ---------------------------------------------------------------- S02 salah
-xmark = ('<svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="44" fill="#E5402A"/>'
+xmark = (f'<svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="44" fill="{HOT}"/>'
          '<path d="M32 32 L68 68 M68 32 L32 68" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>')
 scene("salah",
       html=line("s02-a", "Eh,", 300, 130) +
-      line("s02-b", "Salah!", 450, 240, RED) +
+      line("s02-b", "Salah!", 450, 240, HOT) +
       card("s02-x", 410, 780, 260, 260, f'<div class="ic">{xmark}</div>', extra=CENTER) +
       line("s02-c", "Tuan-tuan", 1100, 48, GREY, font="s", cls="sm"),
       enter="zoom",
@@ -68,7 +69,7 @@ scene("takperlu",
       line("s03-b", "Gaji besar", 440, 150) +
       strike("s03-x", 210, 500, 660) +
       words("s03-c", "Untuk mula simpan", 650, 60, INK, font="s", cls="sm") +
-      icard("s03-gold", "goldbar", 540, 890, 280, None, 0.62) +
+      icard("s03-gold", "goldbar", 540, 890, 280, None, 0.8) +
       line("s03-d", "Emas", 1070, 130, RED),
       enter="rise",
       js="""
@@ -85,7 +86,7 @@ H.punch("#s03-d", 9.5);
 
 # ---------------------------------------------------------------- S04 gaji kecil pun boleh
 def stack(n):
-    bars = "".join(f'<div style="margin-top:-24px">{ic(ICON["goldbar"], 92)}</div>' for _ in range(n))
+    bars = "".join(f'<div style="margin-top:-38px">{ic(ICON["goldbar"], 90)}</div>' for _ in range(n))
     return f'<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:190px">{bars}</div>'
 
 
@@ -111,7 +112,7 @@ scene("rm100",
       line("s05-n", "RM0", 350, 300, RED) +
       line("s05-a", "Saja!", 680, 120) +
       pill("s05-p", "Atau lebih", 860, dark=False, num="+", size=44) +
-      icard("s05-pig", "piggy", 540, 1070, 200, None, 0.62),
+      icard("s05-pig", "goldcoin", 540, 1070, 200, None, 0.72),
       enter="rise",
       js="""
 H.line("#s05-k", 14.28);
@@ -141,7 +142,7 @@ H.spin("#s06-i2 svg", 21.7, 27.0, 360);
 """, sfx=[("pop", 20.10, 0.38), ("pop", 20.74, 0.22), ("pop", 21.82, 0.22)])
 
 # ---------------------------------------------------------------- S07 ulang → kebiasaan (habit tracker)
-TICK_SVG = ('<svg viewBox="0 0 40 40" width="44" height="44"><path d="M8 21 L17 30 L33 10" fill="none" stroke="#fff" '
+TICK_SVG = (f'<svg viewBox="0 0 40 40" width="44" height="44"><path d="M8 21 L17 30 L33 10" fill="none" stroke="{ON2}" '
             'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 cells = "".join(f'<div class="cell"><div class="tk">{TICK_SVG}</div></div>' for _ in range(21))
 tracker = (f'<div id="s07-cap" class="cap" style="left:54px;top:40px;font-size:36px">Secara <span style="color:{RED}">konsisten</span></div>'
@@ -153,7 +154,7 @@ scene("kebiasaan",
       words("s07-b", "Jadi *kebiasaan*", 990, 140),
       enter="zoom",
       css=".grid{display:grid;grid-template-columns:repeat(7,80px);gap:22px}"
-          ".cell{width:80px;height:80px;border-radius:20px;background:#F3F2EF;position:relative}"
+          f".cell{{width:80px;height:80px;border-radius:20px;background:{SOFT};position:relative}}"
           f".tk{{position:absolute;inset:0;border-radius:20px;background:{RED};display:flex;align-items:center;justify-content:center}}",
       js="""
 H.line("#s07-k", 22.94);
@@ -168,9 +169,9 @@ H.words("#s07-b", 27.60, "rise");
 flow = (f'<div id="s08-w" style="position:absolute;left:50px;top:50px">{ic(ICON["wallet"], 150)}</div>'
         f'<div id="s08-in" style="position:absolute;left:230px;top:70px;font-family:var(--fd);font-weight:700;font-size:80px;line-height:1;text-transform:uppercase;color:{INK}">Gaji masuk</div>'
         f'<div id="s08-in2" class="cap" style="left:234px;top:162px;font-size:32px;color:{GREY}">Setiap bulan</div>'
-        f'<div style="position:absolute;left:50px;top:270px;width:760px;height:90px;border-radius:24px;background:#ECEBE8"></div>'
+        f'<div style="position:absolute;left:50px;top:270px;width:760px;height:90px;border-radius:24px;background:{TRACK}"></div>'
         f'<div id="s08-r" style="position:absolute;left:50px;top:270px;width:200px;height:90px;border-radius:24px 0 0 24px;background:{RED};transform-origin:0 50%"></div>'
-        f'<div id="s08-k" style="position:absolute;left:250px;top:270px;width:560px;height:90px;border-radius:0 24px 24px 0;background:{INK};transform-origin:0 50%"></div>'
+        f'<div id="s08-k" style="position:absolute;left:250px;top:270px;width:560px;height:90px;border-radius:0 24px 24px 0;background:{TONE2};transform-origin:0 50%"></div>'
         f'<span id="s08-l1" class="pill" style="position:absolute;left:50px;top:395px;font-size:36px;color:{RED}"><i class="num">1</i>Simpan</span>'
         f'<span id="s08-l2" class="pill dark" style="position:absolute;right:50px;top:395px;font-size:36px"><i class="num">2</i>Belanja</span>')
 scene("contoh",
@@ -209,9 +210,9 @@ H.words("#s09-c", 37.70);
 """, sfx=[("pop", 35.52, 0.2), ("pop", 36.62, 0.38)])
 
 # ---------------------------------------------------------------- S10 lebih terancang (growth chart)
-chart = "".join(f'<div id="s10-c{k}" style="position:absolute;left:{70 + k * 125}px;bottom:70px;width:90px;height:{h}px;border-radius:18px;background:{RED if k == 4 else INK};transform-origin:50% 100%"></div>'
+chart = "".join(f'<div id="s10-c{k}" style="position:absolute;left:{70 + k * 125}px;bottom:70px;width:90px;height:{h}px;border-radius:18px;background:{ACC if k == 4 else ACC2};transform-origin:50% 100%"></div>'
                 for k, h in enumerate((80, 130, 180, 240, 310)))
-chart += (f'<div style="position:absolute;left:50px;right:50px;bottom:62px;height:6px;border-radius:3px;background:#E2E0DC"></div>'
+chart += (f'<div style="position:absolute;left:50px;right:50px;bottom:62px;height:6px;border-radius:3px;background:{LINE}"></div>'
           f'<div id="s10-plan" style="position:absolute;right:46px;top:40px">{ic(ICON["plan"], 120)}</div>'
           f'<div id="s10-m" class="cap" style="left:60px;top:56px;font-size:36px">Masa <span style="color:{RED}">depan</span></div>')
 scene("terancang",
@@ -254,11 +255,11 @@ H.pop("#s11-ok", 46.40, 0.5);
 """, sfx=[RISER(44.88, 0.14), ("whoosh-short", 44.2, 0.1), ("pop", 44.90, 0.4), ("pop", 46.24, 0.3)])
 
 # ---------------------------------------------------------------- S12 CTA: Public Gold, DM saya
-cta = (f'<div id="s12-gold" style="display:flex">{ic(ICON["goldbar"], 170)}</div>'
+cta = (f'<div id="s12-gold" style="display:flex">{ic(ICON["goldstack"], 220)}</div>'
        f'<div id="s12-s" style="font-family:var(--fs);font-weight:800;font-size:40px;letter-spacing:0.03em;text-transform:uppercase;color:{INK};margin-top:10px">Simpanan emas di</div>'
        f'<div id="s12-pg" style="font-family:var(--fd);font-weight:700;font-size:130px;line-height:1.05;text-transform:uppercase;color:{RED}">Public Gold</div>')
 dm = (f'<div class="row" style="top:960px"><span id="s12-dm" class="pill dark" style="font-size:60px;padding:20px 44px;gap:22px">'
-      f'{ic(ICON["chat"], 70, "#FFFFFF")}DM saya</span></div>')
+      f'{ic(ICON["chat"], 70, "var(--pills-fg)")}DM saya</span></div>')
 scene("cta",
       html=words("s12-a", "Nak tahu lebih lanjut?", 250, 84) +
       card("s12-card", 140, 390, 800, 500, cta, extra=CENTER) +

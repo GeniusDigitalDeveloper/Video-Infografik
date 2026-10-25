@@ -1,29 +1,30 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;--stage1:#2E261A;--stage2:#17130D;--stage3:#0B0907;--ink:#FFF6E0;--acc:#F2C14E;--acc2:#C99A3A;--hot:#E8503A;--mut:#A8987A;--card:#211B13;--cut:#211B13;--card2:#F2C14E;--on2:#17130D;--track:#3A3122;--soft:#2C251A;--line:#3A3122;--tone2:#7A6A4E;--pill-bg:#2C251A;--pill-fg:#FFF6E0;--pills-bg:#F2C14E;--pills-fg:#17130D;--num-bg:#F2C14E;--num-fg:#17130D;--nums-bg:#17130D;--nums-fg:#F2C14E;--shadow:0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(242,193,78,0.20);--grad:linear-gradient(180deg,#FFEBB0 0%,#F6CB55 46%,#C98F26 100%)}
 .wrap{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;inset:0;transform:translateY(100px)}
-.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,var(--stage1) 0%,var(--stage2) 55%,var(--stage3) 100%)}
 .row{position:absolute;left:0;width:1080px;text-align:center}
 .ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
 .ln .w{display:inline-block}
 .sm{font-weight:800!important;letter-spacing:0.02em}
-.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
-.pill.dark{background:#141414;color:#FFFFFF}
-.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
-.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
-.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:var(--pill-bg);color:var(--pill-fg);font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:var(--pills-bg);color:var(--pills-fg)}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--num-bg);color:var(--num-fg);font-style:normal;font-size:0.8em}
+.pill.dark .num{background:var(--nums-bg);color:var(--nums-fg)}
+.card{position:absolute;border-radius:40px;box-shadow:var(--shadow)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink);margin-top:8px}
 .card .ic{display:flex}
 .bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
-.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
-
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink)}
+.acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
 
   </style>
   <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
     <div id="s06-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage"><div class="row" style="top:250px"><span id="s06-k" class="ln sm" style="font-family:var(--fs);font-size:54px;color:#8C8A86">Yang penting…</span></div><div class="row" style="top:330px"><span id="s06-a" class="ln " style="font-family:var(--fd);font-size:100px;color:#141414"><span class="w">Kita</span> <span class="w">kena</span> <span class="w">bina</span></span></div><div class="row" style="top:440px"><span id="s06-b" class="ln " style="font-family:var(--fd);font-size:250px;color:#E5402A">Tabiat</span></div><div id="s06-i1" class="card" style="left:160px;top:730px;width:220px;height:220px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="121" height="121" fill="#141414"><ellipse cx="48" cy="56" rx="36" ry="28"/><circle cx="84" cy="54" r="10"/><rect x="24" y="74" width="12" height="16" rx="3"/><rect x="58" y="74" width="12" height="16" rx="3"/><path d="M30 32 L36 16 L46 30Z"/><circle cx="62" cy="46" r="4" fill="#fff"/><rect x="38" y="22" width="22" height="7" rx="3" fill="#E5402A"/><circle cx="49" cy="10" r="8" fill="#E5402A"/></svg></div></div><span id="s06-p1" class="pill dark" style="position:absolute;left:420px;top:805px;font-size:46px"><i class="num">1</i>Menyimpan</span><div id="s06-i2" class="card" style="left:160px;top:990px;width:220px;height:220px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="121" height="121" fill="#141414"><path d="M22 46 C22 28 36 18 52 18 L66 18 L66 6 L88 26 L66 46 L66 34 L52 34 C44 34 38 40 38 46Z"/><path d="M78 54 C78 72 64 82 48 82 L34 82 L34 94 L12 74 L34 54 L34 66 L48 66 C56 66 62 60 62 54Z" fill="#E5402A"/></svg></div></div><span id="s06-p2" class="pill" style="position:absolute;left:420px;top:1065px;font-size:46px"><i class="num">2</i>Konsisten</span></div>
+      <div class="stage"><div class="row" style="top:250px"><span id="s06-k" class="ln sm" style="font-family:var(--fs);font-size:54px;color:var(--mut)">Yang penting…</span></div><div class="row" style="top:330px"><span id="s06-a" class="ln " style="font-family:var(--fd);font-size:100px;color:var(--ink)"><span class="w">Kita</span> <span class="w">kena</span> <span class="w">bina</span></span></div><div class="row" style="top:440px"><span id="s06-b" class="ln acc" style="font-family:var(--fd);font-size:250px;color:var(--acc)">Tabiat</span></div><div id="s06-i1" class="card" style="left:160px;top:730px;width:220px;height:220px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="121" height="121" fill="var(--ink)"><ellipse cx="48" cy="56" rx="36" ry="28"/><circle cx="84" cy="54" r="10"/><rect x="24" y="74" width="12" height="16" rx="3"/><rect x="58" y="74" width="12" height="16" rx="3"/><path d="M30 32 L36 16 L46 30Z"/><circle cx="62" cy="46" r="4" fill="var(--cut)"/><rect x="38" y="22" width="22" height="7" rx="3" fill="var(--acc)"/><circle cx="49" cy="10" r="8" fill="var(--acc)"/></svg></div></div><span id="s06-p1" class="pill dark" style="position:absolute;left:420px;top:805px;font-size:46px"><i class="num">1</i>Menyimpan</span><div id="s06-i2" class="card" style="left:160px;top:990px;width:220px;height:220px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="121" height="121" fill="var(--ink)"><path d="M22 46 C22 28 36 18 52 18 L66 18 L66 6 L88 26 L66 46 L66 34 L52 34 C44 34 38 40 38 46Z"/><path d="M78 54 C78 72 64 82 48 82 L34 82 L34 94 L12 74 L34 54 L34 66 L48 66 C56 66 62 60 62 54Z" fill="var(--acc)"/></svg></div></div><span id="s06-p2" class="pill" style="position:absolute;left:420px;top:1065px;font-size:46px"><i class="num">2</i>Konsisten</span></div>
     </div>
   </div>
   <script>
