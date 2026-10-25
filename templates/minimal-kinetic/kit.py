@@ -186,12 +186,15 @@ def line(lid, text, y, size=120, color=INK, font="d", cls=""):
 
 
 def words(lid, text, y, size=120, color=INK, font="d", cls=""):
-    """A line split into words for per-word entrances; *word* takes the accent colour."""
+    """A line split into words for per-word entrances; *word* takes the accent colour,
+    _word_ gets a marker highlight that sweeps in with H.mark."""
     fam = "var(--fd)" if font == "d" else "var(--fs)"
     out = []
-    for tok in re.findall(r"\*[^*]+\*|\S+", text):
+    for tok in re.findall(r"\*[^*]+\*|_[^_]+_|\S+", text):
         if tok.startswith("*"):
             out.append(f'<span class="w acc" style="color:{ACC}">{tok.strip("*")}</span>')
+        elif tok.startswith("_") and tok.endswith("_") and len(tok) > 2:
+            out.append(f'<span class="w mk">{tok.strip("_")}</span>')
         else:
             out.append(f'<span class="w">{tok}</span>')
     return (f'<div class="row" style="top:{y}px"><span id="{lid}" class="ln {cls}" '
@@ -219,6 +222,246 @@ def icard(cid, name, cx, cy, size=260, label=None, icon_scale=0.55, dark=False):
                 extra="display:flex;flex-direction:column;align-items:center;justify-content:center")
 
 
+# ---------------------------------------------------------------- advanced infographic devices
+# See templates/PLAYBOOK.md for when to use which. Each returns absolutely positioned HTML for the
+# stage; animate it with the matching H.* helper named in the docstring. Colours are theme tokens.
+import math
+
+
+def _f(v):
+    return f"{v:.1f}"
+
+
+def ring(rid, cx, cy, r=170, width=34, label="", color=ACC, num_size=None, start="0%"):
+    """Donut / progress ring with a counting centre number. Animate: H.ring("#id", t, pct, d, fmt)."""
+    size = 2 * r + width
+    num_size = num_size or int(r * 0.62)
+    lab = (f'<span style="font-family:var(--fs);font-weight:800;font-size:{max(28, int(r * 0.17))}px;letter-spacing:0.03em;'
+           f'text-transform:uppercase;color:{INK};margin-top:6px">{label}</span>') if label else ""
+    return (f'<div id="{rid}" style="position:absolute;left:{cx - size / 2:.0f}px;top:{cy - size / 2:.0f}px;width:{size}px;height:{size}px">'
+            f'<svg viewBox="0 0 {size} {size}" width="{size}" height="{size}" style="position:absolute;inset:0;transform:rotate(-90deg)">'
+            f'<circle cx="{size / 2}" cy="{size / 2}" r="{r}" fill="none" stroke="{TRACK}" stroke-width="{width}"/>'
+            f'<circle class="rv" cx="{size / 2}" cy="{size / 2}" r="{r}" fill="none" stroke="{color}" stroke-width="{width}" '
+            f'pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>'
+            f'<div style="position:absolute;inset:0;{CENTER}"><span class="rnum" style="font-family:var(--fd);font-weight:700;'
+            f'font-size:{num_size}px;line-height:1;color:{color}">{start}</span>{lab}</div></div>')
+
+
+def gauge(gid, cx, cy, r=280, width=44, lo="", hi="", color=ACC):
+    """Half-circle meter with ticks and a needle. Animate: H.gauge("#id", t, pct, d)."""
+    w, h = 2 * r + width + 20, r + width + 40
+    ox, oy = w / 2, r + width / 2 + 10
+    arc = f"M {_f(ox - r)} {_f(oy)} A {r} {r} 0 0 1 {_f(ox + r)} {_f(oy)}"
+    ticks = ""
+    for k in range(11):
+        a = math.pi * (1 - k / 10)
+        r0, r1 = r - width / 2 - 14, r - width / 2 - (40 if k % 5 == 0 else 26)
+        ticks += (f'<line x1="{_f(ox + r0 * math.cos(a))}" y1="{_f(oy - r0 * math.sin(a))}" x2="{_f(ox + r1 * math.cos(a))}" '
+                  f'y2="{_f(oy - r1 * math.sin(a))}" stroke="{GREY}" stroke-width="{6 if k % 5 == 0 else 4}" stroke-linecap="round"/>')
+    nl = r - width / 2 - 30
+    labs = "".join(f'<span class="cap" style="{side}:0;top:{oy + 22:.0f}px;font-size:30px;color:{GREY}">{t}</span>'
+                   for side, t in (("left", lo), ("right", hi)) if t)
+    return (f'<div id="{gid}" style="position:absolute;left:{cx - w / 2:.0f}px;top:{cy - oy:.0f}px;width:{w:.0f}px;height:{h + 50:.0f}px">'
+            f'<svg viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" style="position:absolute;left:0;top:0;overflow:visible">'
+            f'<path d="{arc}" fill="none" stroke="{TRACK}" stroke-width="{width}"/>'
+            f'<path class="gv" d="{arc}" fill="none" stroke="{color}" stroke-width="{width}" pathLength="100" '
+            f'stroke-dasharray="100 100" stroke-dashoffset="100"/>{ticks}</svg>'
+            f'<div class="nd" style="position:absolute;left:{ox - 8:.0f}px;top:{oy - nl:.0f}px;width:16px;height:{nl:.0f}px;border-radius:8px;'
+            f'background:{INK};transform-origin:50% 100%;transform:rotate(-90deg)"></div>'
+            f'<div style="position:absolute;left:{ox - 30:.0f}px;top:{oy - 30:.0f}px;width:60px;height:60px;border-radius:50%;background:{color};'
+            f'box-shadow:0 0 0 12px {CARD}"></div>{labs}</div>')
+
+
+def _smooth(pts):
+    d = f"M {_f(pts[0][0])} {_f(pts[0][1])}"
+    for i in range(len(pts) - 1):
+        p0, p1, p2 = pts[max(0, i - 1)], pts[i], pts[i + 1]
+        p3 = pts[min(len(pts) - 1, i + 2)]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f" C {_f(c1[0])} {_f(c1[1])} {_f(c2[0])} {_f(c2[1])} {_f(p2[0])} {_f(p2[1])}"
+    return d
+
+
+def linechart(lid, x, y, w, h, values, color=ACC, end_label="", xlabels=()):
+    """Smooth line that draws on, area fade, a dot riding the draw front, end label.
+    Animate: H.chart("#id", t, d)."""
+    lo, hi = min(values), max(values)
+    pad = 30
+    pts = [(pad + (w - 2 * pad) * i / (len(values) - 1), pad + (h - 2 * pad) * (1 - (v - lo) / ((hi - lo) or 1)))
+           for i, v in enumerate(values)]
+    d = _smooth(pts)
+    area = d + f" L {_f(pts[-1][0])} {h} L {_f(pts[0][0])} {h} Z"
+    grid = "".join(f'<line x1="0" x2="{w}" y1="{_f(h * k / 4)}" y2="{_f(h * k / 4)}" stroke="{TRACK}" stroke-width="3"/>' for k in range(1, 4))
+    xl = "".join(f'<span class="cap" style="left:{pad + (w - 2 * pad) * i / max(1, len(xlabels) - 1) - 60:.0f}px;width:120px;text-align:center;'
+                 f'top:{h + 18}px;font-size:28px;color:{GREY}">{t}</span>' for i, t in enumerate(xlabels))
+    lab = (f'<span class="lv cap" style="left:{pts[-1][0] - 160:.0f}px;width:180px;text-align:right;top:{pts[-1][1] - 96:.0f}px;'
+           f'font-family:var(--fd);font-weight:700;font-size:64px;color:{color}">{end_label}</span>') if end_label else ""
+    return (f'<div id="{lid}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px">'
+            f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="position:absolute;inset:0;overflow:visible">{grid}'
+            f'<path class="la" d="{area}" fill="{color}" opacity="0.16"/>'
+            f'<path class="ll" d="{d}" fill="none" stroke="{color}" stroke-width="12" stroke-linejoin="round" '
+            f'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>'
+            f'<circle class="ld" cx="{_f(pts[0][0])}" cy="{_f(pts[0][1])}" r="18" fill="{color}" stroke="{CARD}" stroke-width="8"/></svg>{xl}{lab}</div>')
+
+
+def waffle(wid, x, y, cols=10, rows=10, filled=30, cell=60, gap=14, color=ACC, icon=None):
+    """Pictogram / waffle grid: `filled` of cols*rows cells fill with the accent (or an icon).
+    Animate: H.waffle("#id", t, d)."""
+    cells = ""
+    for k in range(cols * rows):
+        cx, cy = (k % cols) * (cell + gap), (k // cols) * (cell + gap)
+        inner = ""
+        if k < filled:
+            inner = (f'<div class="f" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">'
+                     f'{ic(ICON[icon], cell, color)}</div>') if icon else \
+                    f'<div class="f" style="position:absolute;inset:0;border-radius:{cell // 4}px;background:{color}"></div>'
+        cells += (f'<div class="c" style="position:absolute;left:{cx}px;top:{cy}px;width:{cell}px;height:{cell}px;'
+                  f'border-radius:{cell // 4}px;background:{TRACK if not icon else "transparent"}">'
+                  + (ic(ICON[icon], cell, TRACK) if icon else "") + f'{inner}</div>')
+    W_, H_ = cols * (cell + gap) - gap, rows * (cell + gap) - gap
+    return f'<div id="{wid}" style="position:absolute;left:{x}px;top:{y}px;width:{W_}px;height:{H_}px">{cells}</div>'
+
+
+def globe(gid, cx, cy, r=230, pins=(), orbit=True, color=ACC):
+    """Wireframe globe that spins (meridians recomputed every frame), pins that ride the
+    rotation, optional orbit ring with a satellite. Animate: H.globe("#id", t0, t1, deg_per_s)
+    and H.pins("#id", t). pins: [(lat, lon)] in degrees."""
+    s = 2 * r + 160
+    o = s / 2
+    lats = "".join(f'<line x1="{_f(o - r * math.cos(math.radians(a)))}" x2="{_f(o + r * math.cos(math.radians(a)))}" '
+                   f'y1="{_f(o - r * math.sin(math.radians(a)))}" y2="{_f(o - r * math.sin(math.radians(a)))}" '
+                   f'stroke="{INK}" stroke-width="3" opacity="0.35"/>' for a in (-60, -30, 0, 30, 60))
+    mers = "".join(f'<ellipse class="mer" data-lon="{lon}" cx="{o}" cy="{o}" rx="{r}" ry="{r}" fill="none" stroke="{INK}" '
+                   f'stroke-width="3" opacity="0.35"/>' for lon in range(0, 180, 30))
+    pin = "".join(f'<g class="pin" data-lat="{la}" data-lon="{lo}"><circle class="pr" r="0" fill="{color}" opacity="0.3"/>'
+                  f'<circle class="pc" r="0" fill="{color}" stroke="{CARD}" stroke-width="5"/></g>' for la, lo in pins)
+    orb = (f'<g transform="rotate(-18 {o} {o})"><ellipse cx="{o}" cy="{o}" rx="{_f(r * 1.32)}" ry="{_f(r * 0.34)}" fill="none" '
+           f'stroke="{color}" stroke-width="4" stroke-dasharray="14 14" opacity="0.8"/>'
+           f'<circle class="sat" cx="{_f(o + r * 1.32)}" cy="{o}" r="14" fill="{color}" data-rx="{_f(r * 1.32)}" data-ry="{_f(r * 0.34)}"/></g>') if orbit else ""
+    return (f'<div id="{gid}" style="position:absolute;left:{cx - o:.0f}px;top:{cy - o:.0f}px;width:{s}px;height:{s}px">'
+            f'<svg viewBox="0 0 {s} {s}" width="{s}" height="{s}" data-r="{r}" data-o="{o}">'
+            f'<circle cx="{o}" cy="{o}" r="{r}" fill="{SOFT}" stroke="{INK}" stroke-width="5"/>{lats}{mers}{pin}{orb}</svg></div>')
+
+
+def venn(vid, cx, cy, r=210, left="", right="", mid="", colors=(ACC, ACC2), overlap=0.42):
+    """Two overlapping circles slide together, the overlap label lands last. Animate: H.venn("#id", t)."""
+    off = r * (1 - overlap)
+    circ = "".join(f'<div class="vc" data-dx="{-dx:.0f}" style="position:absolute;left:{cx + dx - r:.0f}px;top:{cy - r:.0f}px;width:{2 * r}px;'
+                   f'height:{2 * r}px;border-radius:50%;background:{c};opacity:0.9"></div>'
+                   for dx, c in ((-off, colors[0]), (off, colors[1])))
+    lab = lambda x, t, cls: (f'<span class="{cls} cap" style="left:{x - 150:.0f}px;width:300px;top:{cy - 22:.0f}px;text-align:center;'
+                             f'font-size:38px;color:{ON2}">{t}</span>')
+    midl = (f'<span class="vm" style="position:absolute;left:{cx - 90:.0f}px;top:{cy - 90:.0f}px;width:180px;height:180px;border-radius:50%;'
+            f'background:{CARD};box-shadow:var(--shadow);{CENTER};font-family:var(--fd);font-weight:700;font-size:44px;'
+            f'text-transform:uppercase;color:{INK};text-align:center;line-height:1">{mid}</span>') if mid else ""
+    return (f'<div id="{vid}" style="position:absolute;inset:0">{circ}{lab(cx - off - r * 0.28, left, "vl")}'
+            f'{lab(cx + off + r * 0.28, right, "vl")}{midl}</div>')
+
+
+def funnel(fid, cx, y, labels, w0=860, w1=300, h=120, gap=16, colors=None):
+    """Stacked trapezoid funnel, widest at the top. Animate: H.funnel("#id", t, step)."""
+    n = len(labels)
+    colors = colors or [ACC if k == n - 1 else (ACC2 if k % 2 else INK) for k in range(n)]
+    out = ""
+    for k, t in enumerate(labels):
+        wt, wb = w0 - (w0 - w1) * k / n, w0 - (w0 - w1) * (k + 1) / n
+        inset = (wt - wb) / 2 / wt * 100
+        fg = ON2 if colors[k] in (ACC, CARD2) else CARD
+        out += (f'<div class="fl" style="position:absolute;left:{cx - wt / 2:.0f}px;top:{y + k * (h + gap)}px;width:{wt:.0f}px;height:{h}px;'
+                f'background:{colors[k]};clip-path:polygon(0 0,100% 0,{100 - inset:.1f}% 100%,{inset:.1f}% 100%);{CENTER}">'
+                f'<span style="font-family:var(--fs);font-weight:800;font-size:38px;text-transform:uppercase;letter-spacing:0.03em;color:{fg}">{t}</span></div>')
+    return f'<div id="{fid}" style="position:absolute;inset:0">{out}</div>'
+
+
+def flow(fid, nodes, size=170, color=ACC, curve=0.35):
+    """Process: icon nodes joined by connectors that draw on, one segment per step.
+    nodes: [(cx, cy, icon, label)]. Animate: H.flow("#id", [t_node0, t_node1, ...])."""
+    segs = ""
+    for (x0, y0, *_), (x1, y1, *_) in zip(nodes, nodes[1:]):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        nx, ny = -(y1 - y0) * curve, (x1 - x0) * curve
+        segs += (f'<path class="fs" d="M {x0} {y0} Q {_f(mx + nx)} {_f(my + ny)} {x1} {y1}" fill="none" stroke="{color}" stroke-width="10" '
+                 f'stroke-dasharray="1 1" pathLength="1" stroke-dashoffset="1"/>')
+    nd = ""
+    for k, (x0, y0, icon, lab) in enumerate(nodes):
+        last = k == len(nodes) - 1
+        nd += (f'<div class="fn" style="position:absolute;left:{x0 - size / 2:.0f}px;top:{y0 - size / 2:.0f}px;width:{size}px;height:{size}px;'
+               f'border-radius:50%;background:{CARD2 if last else CARD};box-shadow:var(--shadow);{CENTER}">'
+               f'{ic(ICON[icon], int(size * 0.52), ON2 if last else INK)}</div>'
+               f'<span class="fb cap" style="left:{x0 - 160:.0f}px;width:320px;text-align:center;top:{y0 + size / 2 + 16:.0f}px;font-size:32px;'
+               f'color:{ACC if last else INK}">{lab}</span>')
+    return (f'<div id="{fid}" style="position:absolute;inset:0"><svg width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible">'
+            f'{segs}</svg>{nd}</div>')
+
+
+def odometer(oid, text, y, size=260, color=ACC):
+    """Rolling-digit counter (slot-machine style): every digit in `text` rolls into place, other
+    characters stay. Animate: H.roll("#id", t, d). Ticks: ROLL_TICKS(t, d, n_digits)."""
+    out = ""
+    a = ' class="acc"' if color == ACC else ""  # gradient per glyph: a parent gradient would not paint moving strips
+    for ch in text:
+        if ch.isdigit():
+            strip = "".join(f'<span{a} style="display:block;height:{size}px">{k % 10}</span>' for k in range(20))
+            out += (f'<span style="display:inline-block;height:{size}px;overflow:hidden;vertical-align:top">'
+                    f'<span class="strip" data-d="{ch}" data-h="{size}" data-layout-ignore style="display:block">{strip}</span></span>')
+        else:
+            out += f'<span{a} style="display:inline-block;height:{size}px">{ch}</span>'
+    return (f'<div class="row" style="top:{y}px"><span id="{oid}" class="ln" style="font-family:var(--fd);font-size:{size}px;'
+            f'line-height:{size}px;color:{color}">{out}</span></div>')
+
+
+def orbit(oid, cx, cy, chips, rx=380, ry=300, hub="", hub_size=250, start_deg=-90):
+    """Radial hub: chips fly out from the centre onto an ellipse, spokes draw in.
+    chips: [text]. Animate: H.orbit("#id", t, step)."""
+    n = len(chips)
+    spokes, out = "", ""
+    for k, t in enumerate(chips):
+        a = math.radians(start_deg + 360 * k / n)
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        spokes += (f'<line class="os" x1="{cx}" y1="{cy}" x2="{_f(x)}" y2="{_f(y)}" stroke="{TRACK}" stroke-width="6" '
+                   f'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>')
+        out += (f'<span class="oc pill" data-dx="{cx - x:.0f}" data-dy="{cy - y:.0f}" style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;'
+                f'transform:translate(-50%,-50%);font-size:34px">{t}</span>')
+    hb = (f'<div class="oh" style="position:absolute;left:{cx - hub_size / 2:.0f}px;top:{cy - hub_size / 2:.0f}px;width:{hub_size}px;'
+          f'height:{hub_size}px;border-radius:50%;background:{CARD2};box-shadow:var(--shadow);{CENTER};color:{ON2}">{hub}</div>')
+    return (f'<div id="{oid}" style="position:absolute;inset:0"><svg width="1080" height="1920" style="position:absolute;left:0;top:0">{spokes}</svg>'
+            f'{hb}{out}</div>')
+
+
+def burst(bid, cx, cy, n=16, radius=360, shape="dot", color=ACC, size=34):
+    """Deterministic particle burst from a point (golden-angle spread). shape: "dot", "spark",
+    "coin" (gold) or an ICON name. Animate: H.burst("#id", t)."""
+    out = ""
+    for k in range(n):
+        a = k * 2.39996
+        rr = radius * (0.55 + 0.45 * ((k * 7) % 10) / 10)
+        dx, dy = rr * math.cos(a), rr * math.sin(a)
+        sz = size * (0.6 + 0.4 * ((k * 3) % 5) / 4)
+        if shape == "dot":
+            body = f'<span style="display:block;width:{sz:.0f}px;height:{sz:.0f}px;border-radius:50%;background:{color}"></span>'
+        elif shape == "spark":
+            body = ic('<path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40Z"/>', int(sz * 1.4), color)
+        else:
+            body = ic(ICON["goldcoin" if shape == "coin" else shape], int(sz * 1.6), color)
+        out += (f'<i class="bp" data-dx="{dx:.0f}" data-dy="{dy:.0f}" data-r="{(k * 47) % 360 - 180}" '
+                f'style="position:absolute;left:{cx}px;top:{cy}px;transform:translate(-50%,-50%);opacity:0;font-style:normal">{body}</i>')
+    return f'<div id="{bid}" style="position:absolute;inset:0" data-layout-ignore>{out}</div>'
+
+
+def typer(tid, text, y, size=60, color=INK, font="s", caret=True):
+    """Typewriter line (types per character, optional blinking caret). Animate: H.type("#id", t, cps)."""
+    fam = "var(--fd)" if font == "d" else "var(--fs)"
+    car = f'<span class="caret" style="display:inline-block;width:0.08em;height:0.9em;margin-left:0.06em;vertical-align:-0.1em;background:{ACC}"></span>' if caret else ""
+    return (f'<div class="row" style="top:{y}px"><span class="ln sm" style="font-family:{fam};font-size:{size}px;color:{color}">'
+            f'<span id="{tid}" data-text="{text}"></span>{car}</span></div>')
+
+
+def ROLL_TICKS(t0, d, n_digits, vol=0.26):
+    """Soft ticks while an odometer rolls (one per digit as it lands)."""
+    return [("click-soft", round(t0 + d * (0.55 + 0.45 * k / max(1, n_digits - 1)), 2), vol) for k in range(n_digits)]
+
+
 BASE_CSS = """
 #root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;__THEME__}
 .wrap{position:absolute;inset:0;overflow:hidden}
@@ -237,6 +480,8 @@ BASE_CSS = """
 .card .ic{display:flex}
 .bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
 .cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink)}
+.cam{position:absolute;inset:0;transform-origin:50% 40%}
+.mk{background:linear-gradient(color-mix(in srgb,var(--acc) 38%,transparent),color-mix(in srgb,var(--acc) 38%,transparent)) no-repeat 0 92%/0% 0.42em;padding:0 0.06em}
 """
 # accent words take the theme's gradient when it has one (e.g. molten gold)
 GRAD_CSS = ".acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}"
@@ -270,6 +515,50 @@ const H = {
   count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
   spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
   floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
+  // ---- advanced devices (see the matching Python helpers)
+  ring(sel, t, pct, d = 1.4, fmt = (v) => v + "%") { tl.fromTo(sel + " .rv", { strokeDashoffset: 100 }, { strokeDashoffset: 100 - pct, duration: d, ease: "power2.out" }, at(t)); H.count(sel + " .rnum", t, 0, pct, d, fmt); },
+  gauge(sel, t, pct, d = 1.6) { tl.fromTo(sel + " .gv", { strokeDashoffset: 100 }, { strokeDashoffset: 100 - pct, duration: d, ease: "power3.out" }, at(t)); tl.fromTo(sel + " .nd", { rotation: -90 }, { rotation: -90 + 1.8 * pct, duration: d, ease: "back.out(1.4)" }, at(t)); },
+  chart(sel, t, d = 1.8) {
+    const p = document.querySelector(sel + " .ll"), dot = document.querySelector(sel + " .ld"), L = p.getTotalLength(), o = { v: 0 };
+    const put = () => { const q = p.getPointAtLength(L * o.v); dot.setAttribute("cx", q.x); dot.setAttribute("cy", q.y); };
+    tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, at(t));
+    tl.fromTo(o, { v: 0 }, { v: 1, duration: d, ease: "power1.inOut", immediateRender: false, onUpdate: put }, at(t)); put();
+    tl.fromTo(sel + " .ld", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at(t));
+    tl.fromTo(sel + " .la", { opacity: 0 }, { opacity: 0.16, duration: 0.8 }, at(t) + d * 0.5);
+    if (document.querySelector(sel + " .lv")) tl.fromTo(sel + " .lv", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, at(t) + d);
+  },
+  waffle(sel, t, d = 1.4) { tl.fromTo(sel + " .c", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: { amount: 0.5, from: "start" } }, at(t)); tl.fromTo(sel + " .f", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.2)", stagger: { amount: d } }, at(t) + 0.45); },
+  globe(sel, t0, t1, speed = 30) {
+    const svg = document.querySelector(sel + " svg"), r = +svg.dataset.r, c = +svg.dataset.o, o = { a: 0 }, R = Math.PI / 180;
+    const mers = [...svg.querySelectorAll(".mer")], pins = [...svg.querySelectorAll(".pin")], sat = svg.querySelector(".sat");
+    const put = () => {
+      mers.forEach((m) => m.setAttribute("rx", Math.abs(r * Math.sin((+m.dataset.lon + o.a) * R)).toFixed(1)));
+      pins.forEach((g) => { const la = +g.dataset.lat * R, lo = (+g.dataset.lon + o.a) * R, z = Math.cos(la) * Math.cos(lo);
+        g.setAttribute("transform", `translate(${(c + r * Math.cos(la) * Math.sin(lo)).toFixed(1)} ${(c - r * Math.sin(la)).toFixed(1)})`);
+        g.style.opacity = z > 0.05 ? 1 : 0; });
+      if (sat) { const b = o.a * 2 * R; sat.setAttribute("cx", (c + sat.dataset.rx * Math.cos(b)).toFixed(1)); sat.setAttribute("cy", (c + sat.dataset.ry * Math.sin(b)).toFixed(1)); }
+    };
+    tl.fromTo(o, { a: 0 }, { a: speed * (t1 - t0), duration: t1 - t0, ease: "none", immediateRender: false, onUpdate: put }, at(t0)); put();
+  },
+  pins(sel, t, step = 0.25) { document.querySelectorAll(sel + " .pin").forEach((g, k) => { tl.fromTo(g.querySelector(".pc"), { attr: { r: 0 } }, { attr: { r: 16 }, duration: 0.4, ease: "back.out(3)" }, at(t) + k * step); tl.fromTo(g.querySelector(".pr"), { attr: { r: 0 }, opacity: 0.5 }, { attr: { r: 60 }, opacity: 0, duration: 1.0, ease: "power2.out" }, at(t) + k * step); }); },
+  venn(sel, t) { tl.fromTo(sel + " .vc", { x: (i, el) => +el.dataset.dx * 2.2, opacity: 0 }, { x: 0, opacity: 0.9, duration: 0.9, ease: "expo.out" }, at(t)); tl.fromTo(sel + " .vl", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, at(t) + 0.5); if (document.querySelector(sel + " .vm")) tl.fromTo(sel + " .vm", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, at(t) + 0.9); },
+  funnel(sel, t, step = 0.3) { tl.fromTo(sel + " .fl", { opacity: 0, y: -60, scaleX: 0.7 }, { opacity: 1, y: 0, scaleX: 1, duration: 0.5, ease: "expo.out", stagger: step }, at(t)); },
+  flow(sel, times) {
+    const segs = document.querySelectorAll(sel + " .fs"), nodes = document.querySelectorAll(sel + " .fn"), labs = document.querySelectorAll(sel + " .fb");
+    times.forEach((tt, k) => { tl.fromTo(nodes[k], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, at(tt));
+      tl.fromTo(labs[k], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, at(tt) + 0.1);
+      if (k && segs[k - 1]) tl.fromTo(segs[k - 1], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, Math.max(0, at(tt) - 0.45)); });
+  },
+  roll(sel, t, d = 1.3) { tl.fromTo(sel + " .strip", { y: 0 }, { y: (i, el) => -(10 + +el.dataset.d) * +el.dataset.h, duration: d, ease: "power3.out", stagger: 0.1 }, at(t)); },
+  orbit(sel, t, step = 0.12) { tl.fromTo(sel + " .oh", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, at(t)); tl.fromTo(sel + " .os", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: step }, at(t) + 0.3); tl.fromTo(sel + " .oc", { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.3 }, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", stagger: step }, at(t) + 0.3); },
+  burst(sel, t) { tl.fromTo(sel + " .bp", { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 0.2, rotation: 0 }, { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, scale: 1, rotation: (i, el) => +el.dataset.r, duration: 0.9, ease: "power3.out" }, at(t)); tl.to(sel + " .bp", { opacity: 0, duration: 0.5, ease: "power1.in" }, at(t) + 0.7); },
+  type(sel, t, cps = 24) { const el = document.querySelector(sel), s = el.dataset.text, o = { n: 0 }; const put = () => { el.textContent = s.slice(0, Math.round(o.n)); };
+    tl.fromTo(o, { n: 0 }, { n: s.length, duration: s.length / cps, ease: "none", immediateRender: false, onUpdate: put }, at(t)); put(); },
+  mark(sel, t, d = 0.45) { tl.fromTo(sel + " .mk", { backgroundSize: "0% 0.42em" }, { backgroundSize: "100% 0.42em", duration: d, ease: "power2.inOut", stagger: 0.15 }, at(t)); },
+  wipe(sel, t, d = 0.55) { tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, at(t)); },
+  draw(sel, t, d = 0.8) { tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at(t)); },
+  // camera on the scene's .cam layer: slow push-in, pan, or a zoom into a region
+  cam(t, vars, d = 1.2, ease = "power2.inOut") { tl.to(CAM, Object.assign({ duration: d, ease }, vars), at(t)); },
 };
 """
 
@@ -278,6 +567,10 @@ ENTER_JS = {
     "blur": 'tl.fromTo("#{w}", {{ opacity: 0, filter: "blur(16px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power2.out" }}, 0);',
     "zoom": 'tl.fromTo("#{w}", {{ opacity: 0, scale: 1.12, filter: "blur(14px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }}, 0);',
     "rise": 'tl.fromTo("#{w}", {{ opacity: 0, y: 160, filter: "blur(12px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }}, 0);',
+    "push": 'tl.fromTo("#{w}", {{ opacity: 0, x: 420, filter: "blur(10px)" }}, {{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }}, 0);',
+    "iris": 'tl.fromTo("#{w}", {{ clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(75% at 50% 45%)", duration: 0.5, ease: "power3.inOut" }}, 0);',
+    "wipe": 'tl.fromTo("#{w}", {{ clipPath: "inset(100% 0% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut" }}, 0);',
+    "flip": 'tl.fromTo("#{w}", {{ opacity: 0, rotationY: -70, transformPerspective: 1600, filter: "blur(8px)" }}, {{ opacity: 1, rotationY: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }}, 0);',
 }
 
 # SFX library (files copied from the hyperframes media-use bundle into assets/sfx/).
@@ -301,11 +594,13 @@ def RISER(reveal_t, vol=0.16):
 
 
 class Film:
-    def __init__(self, title, starts, end, voice_dur, cuts=(), bgm_volume=0.14, no_cut_whoosh=(), theme="classic"):
+    def __init__(self, title, starts, end, voice_dur, cuts=(), bgm_volume=0.14, no_cut_whoosh=(), theme="classic", audio=True):
         """starts: scene start times (film time, as written); end: film end (as written);
         voice_dur: length of assets/audio/voice.mp3; cuts: [(a, b)] removed from the voice
         after timing, in the as-written timeline; no_cut_whoosh: scene ids without a cut whoosh;
-        theme: a THEMES name or a dict of tokens, chosen to fit the topic (see STYLE.md)."""
+        theme: a THEMES name or a dict of tokens, chosen to fit the topic (see STYLE.md);
+        audio=False writes no voice/music/SFX (silent galleries and tests)."""
+        self.audio = audio
         self.title, self.cuts, self.theme = title, [tuple(c) for c in cuts], theme
         self.starts_written = list(starts)
         self.starts = [self.rm(t) for t in starts]
@@ -347,11 +642,12 @@ class Film:
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}">
     <div id="{sid}-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage">{sc['html']}</div>
+      <div class="stage"><div id="{sid}-cam" class="cam">{sc['html']}</div></div>
     </div>
   </div>
   <script>
 const T0 = {hstart};
+const CAM = "#{sid}-cam";
 {JS_HELPERS.replace("__CUTS__", str([list(c) for c in self.cuts]))}
 {enter}{sc['js'].strip()}
 window.__timelines["{sid}"] = tl;
@@ -366,6 +662,8 @@ window.__timelines["{sid}"] = tl;
             if i and sid not in self.no_cut_whoosh:
                 audio.append(("whoosh" if i % 2 else "whoosh-short", round(self.starts_written[i] - 0.33, 2), 0.18 if i % 2 else 0.14))
 
+        if not self.audio:
+            audio = []
         sfx_html, lanes = [], []
         for k, (name, t, vol) in enumerate(sorted(((n, self.rm(t), v) for n, t, v in audio), key=lambda a: a[1])):
             d = SFX_DUR[name]
@@ -377,6 +675,9 @@ window.__timelines["{sid}"] = tl;
             fade = ' data-fade-out="0.2"' if name == "riser" else ""
             sfx_html.append(f'      <audio id="sfx{k+1:02d}" class="clip" src="assets/sfx/{name}.mp3" data-start="{t:.2f}" data-duration="{d}" data-track-index="{4 + lane}" data-volume="{vol}"{fade}></audio>')
 
+        beds = "" if not self.audio else (
+            f'      <audio id="voice" class="clip" src="assets/audio/voice.mp3" data-start="0" data-duration="{self.voice_dur}" data-track-index="2" data-volume="1"></audio>\n'
+            f'      <audio id="bgm" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="{self.end}" data-track-index="3" data-volume="{self.bgm_volume}" data-fade-out="3"></audio>\n')
         index = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
   <head>
@@ -393,9 +694,7 @@ window.__timelines["{sid}"] = tl;
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{self.end}" data-width="{W}" data-height="{H}">
 {chr(10).join(hosts)}
-      <audio id="voice" class="clip" src="assets/audio/voice.mp3" data-start="0" data-duration="{self.voice_dur}" data-track-index="2" data-volume="1"></audio>
-      <audio id="bgm" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="{self.end}" data-track-index="3" data-volume="{self.bgm_volume}" data-fade-out="3"></audio>
-{chr(10).join(sfx_html)}
+{beds}{chr(10).join(sfx_html)}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};

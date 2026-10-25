@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DEVICE GALLERY</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #17130D; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="49.5" data-width="1080" data-height="1920">
+      <div id="s01" class="clip" data-composition-id="s01" data-composition-src="compositions/s01-ring.html" data-start="0" data-duration="4.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s02" class="clip" data-composition-id="s02" data-composition-src="compositions/s02-gauge.html" data-start="4.15" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s03" class="clip" data-composition-id="s03" data-composition-src="compositions/s03-trend.html" data-start="8.65" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="s04" class="clip" data-composition-id="s04" data-composition-src="compositions/s04-waffle.html" data-start="13.15" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="s05" class="clip" data-composition-id="s05" data-composition-src="compositions/s05-globe.html" data-start="17.65" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="s06" class="clip" data-composition-id="s06" data-composition-src="compositions/s06-venn.html" data-start="22.15" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="s07" class="clip" data-composition-id="s07" data-composition-src="compositions/s07-funnel.html" data-start="26.65" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+      <div id="s08" class="clip" data-composition-id="s08" data-composition-src="compositions/s08-flow.html" data-start="31.15" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+      <div id="s09" class="clip" data-composition-id="s09" data-composition-src="compositions/s09-odometer.html" data-start="35.65" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+      <div id="s10" class="clip" data-composition-id="s10" data-composition-src="compositions/s10-orbit.html" data-start="40.15" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="s11" class="clip" data-composition-id="s11" data-composition-src="compositions/s11-burst.html" data-start="44.65" data-duration="4.85" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

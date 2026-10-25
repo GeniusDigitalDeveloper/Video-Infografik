@@ -4,7 +4,9 @@
 [HyperFrames](https://hyperframes.heygen.com). No people, no characters: moving text,
 icons, cards, charts.
 
-- `templates/` — reusable styles (`STYLE.md` + `kit.py`). Current: **minimal-kinetic**.
+- `templates/PLAYBOOK.md` — the infographic brain: variety rules, meaning → device map, registry blocks.
+- `templates/` — reusable styles (`STYLE.md` + `kit.py` + `gallery/`). Current: **minimal-kinetic** (palette per topic).
+- `FILMS.md` — log of every film's theme and devices.
 - `pipeline/` — voice pipeline: transcribe, cut pauses/repeats/fillers, clean, music.
 - `syukur/` — first film (SYUKUR) in the minimal-kinetic style.
 - `public-gold/` — simpan emas tanpa tunggu gaji besar (Public Gold), minimal-kinetic.

@@ -1,0 +1,14 @@
+# Films log
+
+Read before storyboarding a new film (templates/PLAYBOOK.md rule 6): the next film must use at least
+3 devices the previous one did not, and a different signature device. Add a row after every film.
+
+| Film | Date | Length | Theme | Signature | Devices used | Entrances |
+| --- | --- | --- | --- | --- | --- | --- |
+| `syukur/` SYUKUR | 2026-10-25 | 2:11 | classic | tilted 3D tile grid behind "SYUKUR SAJA" | comparison bars, 2×2 icon grid that dims, VS cards struck through, checklist + 99 % count-up, numbered icon list, phone-frame card with Arabic ayat + progress bar, stacked up/down cards, globe icon spin, bar chart + "+3" counter, warn icon + shake, row cards with dropping icon, hourglass flip, vertical timeline, end card | blur, zoom, rise |
+| `public-gold/` PUBLIC GOLD | 2026-10-25 | 0:55 | gold | gold ingots / molten-gold type | hook bars + hourglass, stamp "SALAH!" + ✕, strike-through, ingot icon cards, ingot stacks 1/2/3, count-up RM0→RM100 + coin, numbered pills with icons, habit-tracker grid, split stacked bar (simpan/belanja), target icon, growth bars, strike "KAYA" → punch "MULA", CTA card + DM pill | blur, zoom, rise |
+
+Notes for the next film
+- Both films lean on icon-card pop-ups, bar charts and count-ups, and only use blur/zoom/rise.
+  Next film: lead with the new devices (ring, gauge, linechart, waffle, globe, venn, funnel, flow,
+  odometer, orbit, burst, typer/marker, camera moves) and the push/iris/wipe/flip entrances.

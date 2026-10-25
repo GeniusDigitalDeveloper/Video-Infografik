@@ -58,6 +58,11 @@ look like molten gold, a calm mosque or a warning siren. Choose for beauty and p
 | `ICON[...]` | house, hearts, health, bowl, eye, mosque, gift, globe, scale, weight, hourglass, check, warn, moon, up, down, calendar, door, car, coins, book, wallet, piggy, repeat, chat, target, plan; gold (always gold): goldbar, goldstack, goldcoin |
 | bars / counter | `.bar` + `H.growX`, `H.count(sel, t, from, to, d, fmt)` |
 
+**Advanced devices** (ring, gauge, linechart, waffle, globe, venn, funnel, flow, odometer, orbit,
+burst, typer, marker highlight, mask wipe, stroke draw, scene camera `H.cam`, entrances
+push/iris/wipe/flip): see `templates/PLAYBOOK.md` §6 and `gallery/gallery.jpg`. Pick devices from
+the playbook's meaning → device map; the patterns below are examples, not a menu to repeat.
+
 Patterns already built in `syukur/tools/build.py`: comparison bars (s01), 2×2 icon grid that
 dims (s02), VS cards struck through (s03), checklist + 99 % counter (s04), numbered icon list
 (s05), phone-frame card with a progress bar (s06), two stacked up/down cards (s07), tilted
@@ -69,7 +74,8 @@ timeline with a red final node (s14), end card (s16).
 - Headlines: per-word blur-in (`H.words`), per-word rise (`"rise"`), whole-line blur (`H.line`),
   hero word punch-in from 1.8× with blur (`H.punch`). Vary them; never one entrance for all.
 - Cards: tilt in from `rotationX: 38` with blur and land flat (`H.card`). Pills/icons: `H.pop`.
-- Scene cuts: blur-dissolve, zoom-blur or rise-blur (`enter="blur" | "zoom" | "rise"`), scenes overlap 0.35 s.
+- Scene cuts: `enter="blur" | "zoom" | "rise" | "push" | "iris" | "wipe" | "flip"`, scenes overlap 0.35 s;
+  rotate them, and use `iris`/`wipe` when the theme changes between light and dark.
 - Landed text stays still. Motion goes to the next element; one slow drift at most (tilted grid).
 - Time every reveal to the word in the voice (film times in the scene JS; the kit remaps cuts).
 
