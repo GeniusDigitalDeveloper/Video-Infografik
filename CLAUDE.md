@@ -33,7 +33,7 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
 
 | Style | Folder | Status | Example |
 | --- | --- | --- | --- |
-| minimal-kinetic | `templates/minimal-kinetic/` | approved direction (preview stage) | `syukur/` |
+| minimal-kinetic | `templates/minimal-kinetic/` | approved direction (preview stage) | `syukur/`, `public-gold/` |
 
 Add a row for every new style the user gives.
 

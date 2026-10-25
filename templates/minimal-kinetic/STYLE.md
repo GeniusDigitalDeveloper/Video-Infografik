@@ -32,7 +32,7 @@ First used for: `syukur/` (SYUKUR, 2:12).
 | `pill(id, text, y, dark, num)` | black pill / white pill with red numbered circle |
 | `card(id, x, y, w, h, inner, dark)` | white (or black) rounded card |
 | `icard(id, icon, cx, cy, size, label)` | icon card with optional label |
-| `ICON[...]` | house, hearts, health, bowl, eye, mosque, gift, globe, scale, weight, hourglass, check, warn, moon, up, down, calendar, door, car, coins, book |
+| `ICON[...]` | house, hearts, health, bowl, eye, mosque, gift, globe, scale, weight, hourglass, check, warn, moon, up, down, calendar, door, car, coins, book, goldbar, wallet, piggy, repeat, chat, target, plan |
 | bars / counter | `.bar` + `H.growX`, `H.count(sel, t, from, to, d, fmt)` |
 
 Patterns already built in `syukur/tools/build.py`: comparison bars (s01), 2×2 icon grid that

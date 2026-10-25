@@ -1,0 +1,71 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
+.wrap{position:absolute;inset:0;overflow:hidden}
+.stage{position:absolute;inset:0;transform:translateY(100px)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
+.ln .w{display:inline-block}
+.sm{font-weight:800!important;letter-spacing:0.02em}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:#141414;color:#FFFFFF}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
+.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.card .ic{display:flex}
+.bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
+
+
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-wrap" class="wrap">
+      <div class="bgfill"></div>
+      <div class="stage"><div class="row" style="top:250px"><span id="s10-k" class="ln sm" style="font-family:var(--fs);font-size:54px;color:#8C8A86">Kita nak bina kewangan</span></div><div class="row" style="top:330px"><span id="s10-a" class="ln " style="font-family:var(--fd);font-size:112px;color:#141414"><span class="w">Lebih</span> <span class="w" style="color:#E5402A">terancang</span></span></div><div id="s10-chart" class="card" style="left:160px;top:540px;width:760px;height:540px;background:#FFFFFF;"><div id="s10-c0" style="position:absolute;left:70px;bottom:70px;width:90px;height:80px;border-radius:18px;background:#141414;transform-origin:50% 100%"></div><div id="s10-c1" style="position:absolute;left:195px;bottom:70px;width:90px;height:130px;border-radius:18px;background:#141414;transform-origin:50% 100%"></div><div id="s10-c2" style="position:absolute;left:320px;bottom:70px;width:90px;height:180px;border-radius:18px;background:#141414;transform-origin:50% 100%"></div><div id="s10-c3" style="position:absolute;left:445px;bottom:70px;width:90px;height:240px;border-radius:18px;background:#141414;transform-origin:50% 100%"></div><div id="s10-c4" style="position:absolute;left:570px;bottom:70px;width:90px;height:310px;border-radius:18px;background:#E5402A;transform-origin:50% 100%"></div><div style="position:absolute;left:50px;right:50px;bottom:62px;height:6px;border-radius:3px;background:#E2E0DC"></div><div id="s10-plan" style="position:absolute;right:46px;top:40px"><svg viewBox="0 0 100 100" width="120" height="120" fill="#141414"><rect x="16" y="12" width="68" height="82" rx="8"/><rect x="34" y="6" width="32" height="14" rx="5" fill="#E5402A"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M30 40 L38 48 L52 32"/><path d="M58 42 L72 42"/><path d="M30 66 L38 74 L52 58"/><path d="M58 68 L72 68"/></g></svg></div><div id="s10-m" class="cap" style="left:60px;top:56px;font-size:36px">Masa <span style="color:#E5402A">depan</span></div></div></div>
+    </div>
+  </div>
+  <script>
+const T0 = 38.57;
+
+const tl = gsap.timeline({ paused: true });
+const CUTS = [];
+const rm = (t) => CUTS.reduce((o, [a, b]) => (t >= b ? o - (b - a) : t > a ? o - (t - a) : o), t);
+const at = (t) => Math.max(0, rm(t) - T0);
+const H = {
+  // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
+  words(sel, t, mode = "blur") {
+    const w = sel + " .w";
+    if (mode === "rise") tl.fromTo(w, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, at(t));
+    else tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power1.out", stagger: 0.07 }, at(t));
+  },
+  line(sel, t) { tl.fromTo(sel, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.24, ease: "power2.out" }, at(t)); },
+  punch(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, at(t)); },
+  card(sel, t, d = 0.75) { tl.fromTo(sel, { opacity: 0, y: 140, rotationX: 38, transformPerspective: 1400, filter: "blur(8px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at(t)); },
+  rise(sel, t, d = 0.6) { tl.fromTo(sel, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
+  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at(t)); },
+  slide(sel, t, dx = -120) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at(t)); },
+  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, at(t)); },
+  dim(sel, t, to = 0.22) { tl.to(sel, { opacity: to, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, at(t)); },
+  growX(sel, t, to = 1, d = 0.7) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: to, duration: d, ease: "expo.out" }, at(t)); },
+  growY(sel, t, d = 0.6) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "expo.out" }, at(t)); },
+  bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
+  shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
+  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
+  floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
+};
+
+// scene entrance
+tl.fromTo("#s10-wrap", { opacity: 0, y: 160, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+H.line("#s10-k", 38.92);
+H.words("#s10-a", 40.10, "rise");
+H.card("#s10-chart", 40.3);
+H.growY("#s10-c0", 40.6); H.growY("#s10-c1", 40.85); H.growY("#s10-c2", 41.1); H.growY("#s10-c3", 41.35); H.growY("#s10-c4", 41.62);
+H.pop("#s10-plan", 40.9, 0.45);
+H.line("#s10-m", 41.62);
+window.__timelines["s10"] = tl;
+  </script>
+</template>

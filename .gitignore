@@ -3,3 +3,6 @@ syukur/renders/
 syukur/preview/
 __pycache__/
 syukur/tools/__pycache__/
+public-gold/.hyperframes/
+public-gold/renders/
+public-gold/preview/

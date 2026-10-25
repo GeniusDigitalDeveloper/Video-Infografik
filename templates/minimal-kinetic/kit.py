@@ -61,6 +61,23 @@ ICON = {
              '<rect x="16" y="34" width="68" height="22"/><ellipse cx="50" cy="34" rx="34" ry="10" fill="#9A9894"/>',
     "book": '<path d="M50 24 C40 16 22 14 8 18 L8 82 C22 78 40 80 50 88Z"/><path d="M50 24 C60 16 78 14 92 18 L92 82 C78 78 60 80 50 88Z"/>'
             '<path d="M50 24 L50 88" stroke="#fff" stroke-width="3"/><path d="M16 30 C26 28 36 30 42 34 M16 42 C26 40 36 42 42 46 M58 34 C64 30 74 28 84 30 M58 46 C64 42 74 40 84 42" stroke="#fff" stroke-width="3" fill="none"/>',
+    # finance (first used in public-gold/)
+    "goldbar": '<path d="M8 82 L22 50 L56 50 L70 82Z"/><path d="M30 50 L44 18 L78 18 L92 50Z" fill="#E5402A"/>'
+               '<path d="M27 56 L50 56 M35 26 L72 26" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>',
+    "wallet": '<rect x="8" y="24" width="84" height="64" rx="10"/><path d="M16 24 L66 8 L72 24Z" fill="#9A9894"/>'
+              '<rect x="60" y="44" width="34" height="24" rx="6" fill="#E5402A"/><circle cx="72" cy="56" r="5" fill="#fff"/>',
+    "piggy": '<ellipse cx="48" cy="56" rx="36" ry="28"/><circle cx="84" cy="54" r="10"/><rect x="24" y="74" width="12" height="16" rx="3"/>'
+             '<rect x="58" y="74" width="12" height="16" rx="3"/><path d="M30 32 L36 16 L46 30Z"/><circle cx="62" cy="46" r="4" fill="#fff"/>'
+             '<rect x="38" y="22" width="22" height="7" rx="3" fill="#E5402A"/><circle cx="49" cy="10" r="8" fill="#E5402A"/>',
+    "repeat": '<path d="M22 46 C22 28 36 18 52 18 L66 18 L66 6 L88 26 L66 46 L66 34 L52 34 C44 34 38 40 38 46Z"/>'
+              '<path d="M78 54 C78 72 64 82 48 82 L34 82 L34 94 L12 74 L34 54 L34 66 L48 66 C56 66 62 60 62 54Z" fill="#E5402A"/>',
+    "chat": '<path d="M12 16 L88 16 C92 16 94 18 94 22 L94 64 C94 68 92 70 88 70 L40 70 L20 88 L22 70 L12 70 C8 70 6 68 6 64 L6 22 C6 18 8 16 12 16Z"/>'
+            '<circle cx="30" cy="43" r="6" fill="#fff"/><circle cx="50" cy="43" r="6" fill="#fff"/><circle cx="70" cy="43" r="6" fill="#E5402A"/>',
+    "target": '<circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="30" fill="#fff"/><circle cx="50" cy="50" r="19"/>'
+              '<circle cx="50" cy="50" r="8" fill="#E5402A"/>',
+    "plan": '<rect x="16" y="12" width="68" height="82" rx="8"/><rect x="34" y="6" width="32" height="14" rx="5" fill="#E5402A"/>'
+            '<g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M30 40 L38 48 L52 32"/><path d="M58 42 L72 42"/>'
+            '<path d="M30 66 L38 74 L52 58"/><path d="M58 68 L72 68"/></g>',
 }
 
 
