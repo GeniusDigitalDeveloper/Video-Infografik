@@ -27,10 +27,12 @@
     </div>
   </div>
   <script>
-const T0 = 32.1;
+const T0 = 30.26;
 
 const tl = gsap.timeline({ paused: true });
-const at = (t) => Math.max(0, t - T0);
+const CUTS = [[2.78, 3.3], [23.58, 24.12], [25.28, 26.06], [76.38, 76.98], [123.16, 123.82]];
+const rm = (t) => CUTS.reduce((o, [a, b]) => (t >= b ? o - (b - a) : t > a ? o - (t - a) : o), t);
+const at = (t) => Math.max(0, rm(t) - T0);
 const H = {
   // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
   words(sel, t, mode = "blur") {

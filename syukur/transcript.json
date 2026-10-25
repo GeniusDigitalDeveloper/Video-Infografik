@@ -15,7 +15,7 @@
   "id": "w2",
   "text": "kita,",
   "start": 0.82,
-  "end": 1.54
+  "end": 1.56
  },
  {
   "id": "w3",
@@ -33,1980 +33,1884 @@
   "id": "w5",
   "text": "ini",
   "start": 2.5,
-  "end": 3.36
+  "end": 2.86
  },
  {
   "id": "w6",
   "text": "tidak",
-  "start": 3.36,
-  "end": 3.66
+  "start": 2.86,
+  "end": 3.14
  },
  {
   "id": "w7",
   "text": "pernah",
-  "start": 3.66,
-  "end": 3.92
+  "start": 3.14,
+  "end": 3.4
  },
  {
   "id": "w8",
   "text": "rasa",
-  "start": 3.92,
-  "end": 4.42
+  "start": 3.4,
+  "end": 3.9
  },
  {
   "id": "w9",
   "text": "cukup",
-  "start": 4.42,
-  "end": 5.16
+  "start": 3.9,
+  "end": 4.64
  },
  {
   "id": "w10",
   "text": "dan",
-  "start": 5.16,
-  "end": 5.42
+  "start": 4.64,
+  "end": 4.9
  },
  {
   "id": "w11",
   "text": "selalu",
-  "start": 5.42,
-  "end": 5.84
+  "start": 4.9,
+  "end": 5.32
  },
  {
   "id": "w12",
   "text": "memandang",
-  "start": 5.84,
-  "end": 6.56
+  "start": 5.32,
+  "end": 6.06
  },
  {
   "id": "w13",
   "text": "rezeki",
-  "start": 6.56,
-  "end": 7.28
+  "start": 6.06,
+  "end": 6.98
  },
  {
   "id": "w14",
   "text": "dan",
-  "start": 7.28,
-  "end": 7.86
+  "start": 6.98,
+  "end": 7.34
  },
  {
   "id": "w15",
   "text": "apa",
-  "start": 7.86,
-  "end": 8.24
+  "start": 7.34,
+  "end": 7.74
  },
  {
   "id": "w16",
   "text": "yang",
-  "start": 8.24,
-  "end": 8.52
+  "start": 7.74,
+  "end": 8.02
  },
  {
   "id": "w17",
   "text": "orang",
-  "start": 8.52,
-  "end": 8.8
+  "start": 8.02,
+  "end": 8.3
  },
  {
   "id": "w18",
   "text": "lain",
-  "start": 8.8,
-  "end": 9.0
+  "start": 8.3,
+  "end": 8.48
  },
  {
   "id": "w19",
-  "text": "ada.",
-  "start": 9.0,
-  "end": 9.4
+  "text": "ada",
+  "start": 8.48,
+  "end": 8.92
  },
  {
   "id": "w20",
   "text": "Kita",
-  "start": 9.76,
-  "end": 9.82
+  "start": 8.92,
+  "end": 9.28
  },
  {
   "id": "w21",
   "text": "tak",
-  "start": 9.82,
-  "end": 10.0
+  "start": 9.28,
+  "end": 9.48
  },
  {
   "id": "w22",
   "text": "nampak",
-  "start": 10.0,
-  "end": 10.4
+  "start": 9.48,
+  "end": 9.88
  },
  {
   "id": "w23",
   "text": "apa",
-  "start": 10.4,
-  "end": 10.7
+  "start": 9.88,
+  "end": 10.16
  },
  {
   "id": "w24",
   "text": "yang",
-  "start": 10.7,
-  "end": 10.92
+  "start": 10.16,
+  "end": 10.42
  },
  {
   "id": "w25",
   "text": "kita",
-  "start": 10.92,
-  "end": 11.14
+  "start": 10.42,
+  "end": 10.62
  },
  {
   "id": "w26",
   "text": "ada,",
-  "start": 11.14,
-  "end": 11.46
+  "start": 10.62,
+  "end": 10.96
  },
  {
   "id": "w27",
   "text": "apa",
-  "start": 11.68,
-  "end": 11.9
+  "start": 11.22,
+  "end": 11.38
  },
  {
   "id": "w28",
   "text": "yang",
-  "start": 11.9,
-  "end": 12.12
+  "start": 11.38,
+  "end": 11.58
  },
  {
   "id": "w29",
   "text": "Allah",
-  "start": 12.12,
-  "end": 12.3
+  "start": 11.58,
+  "end": 11.76
  },
  {
   "id": "w30",
   "text": "Ta",
-  "start": 12.3,
-  "end": 12.46
+  "start": 11.76,
+  "end": 11.94
  },
  {
   "id": "w31",
   "text": "'ala",
-  "start": 12.46,
-  "end": 12.6
+  "start": 11.94,
+  "end": 12.08
  },
  {
   "id": "w32",
   "text": "bagi",
-  "start": 12.6,
-  "end": 12.9
+  "start": 12.08,
+  "end": 12.38
  },
  {
   "id": "w33",
   "text": "kepada",
-  "start": 12.9,
-  "end": 13.16
+  "start": 12.38,
+  "end": 12.66
  },
  {
   "id": "w34",
   "text": "kita",
-  "start": 13.16,
-  "end": 13.64
+  "start": 12.66,
+  "end": 13.12
  },
  {
   "id": "w35",
   "text": "yang",
-  "start": 13.64,
-  "end": 14.14
+  "start": 13.12,
+  "end": 13.62
  },
  {
   "id": "w36",
   "text": "sudah",
-  "start": 14.14,
-  "end": 14.46
+  "start": 13.62,
+  "end": 13.94
  },
  {
   "id": "w37",
   "text": "ada",
-  "start": 14.46,
-  "end": 14.72
+  "start": 13.94,
+  "end": 14.2
  },
  {
   "id": "w38",
   "text": "pada",
-  "start": 14.72,
-  "end": 15.0
+  "start": 14.2,
+  "end": 14.46
  },
  {
   "id": "w39",
   "text": "diri",
-  "start": 15.0,
-  "end": 15.36
+  "start": 14.46,
+  "end": 14.84
  },
  {
   "id": "w40",
-  "text": "kita.",
-  "start": 15.36,
-  "end": 15.64
+  "text": "kita,",
+  "start": 14.84,
+  "end": 15.12
  },
  {
   "id": "w41",
-  "text": "Kita",
-  "start": 15.76,
-  "end": 15.98
+  "text": "kita",
+  "start": 15.26,
+  "end": 15.48
  },
  {
   "id": "w42",
   "text": "tak",
-  "start": 15.98,
-  "end": 16.18
+  "start": 15.48,
+  "end": 15.66
  },
  {
   "id": "w43",
   "text": "pernah",
-  "start": 16.18,
-  "end": 16.34
+  "start": 15.66,
+  "end": 15.86
  },
  {
   "id": "w44",
   "text": "lihat",
-  "start": 16.34,
-  "end": 16.56
+  "start": 15.86,
+  "end": 16.04
  },
  {
   "id": "w45",
   "text": "pada",
-  "start": 16.56,
-  "end": 16.84
+  "start": 16.04,
+  "end": 16.3
  },
  {
   "id": "w46",
   "text": "benda",
-  "start": 16.84,
-  "end": 17.02
+  "start": 16.3,
+  "end": 16.5
  },
  {
   "id": "w47",
-  "text": "itu.",
-  "start": 17.02,
-  "end": 17.46
+  "text": "itu",
+  "start": 16.5,
+  "end": 16.94
  },
  {
   "id": "w48",
   "text": "Kebanyakannya",
-  "start": 17.64,
-  "end": 18.22
+  "start": 16.94,
+  "end": 17.72
  },
  {
   "id": "w49",
   "text": "kita",
-  "start": 18.22,
-  "end": 18.94
+  "start": 17.72,
+  "end": 18.42
  },
  {
   "id": "w50",
   "text": "ini",
-  "start": 18.94,
-  "end": 19.36
+  "start": 18.42,
+  "end": 18.84
  },
  {
   "id": "w51",
   "text": "melihat",
-  "start": 19.36,
-  "end": 19.7
+  "start": 18.84,
+  "end": 19.16
  },
  {
   "id": "w52",
   "text": "apa",
-  "start": 19.7,
-  "end": 20.06
+  "start": 19.16,
+  "end": 19.54
  },
  {
   "id": "w53",
   "text": "yang",
-  "start": 20.06,
-  "end": 20.28
+  "start": 19.54,
+  "end": 19.74
  },
  {
   "id": "w54",
   "text": "orang",
-  "start": 20.28,
-  "end": 20.48
+  "start": 19.74,
+  "end": 19.96
  },
  {
   "id": "w55",
-  "text": "ada.",
-  "start": 20.48,
-  "end": 20.9
+  "text": "ada",
+  "start": 19.96,
+  "end": 20.46
  },
  {
   "id": "w56",
   "text": "Jadi,",
-  "start": 20.9,
-  "end": 21.82
+  "start": 20.46,
+  "end": 21.36
  },
  {
   "id": "w57",
   "text": "nasihat",
-  "start": 22.16,
-  "end": 22.42
+  "start": 21.74,
+  "end": 21.88
  },
  {
   "id": "w58",
   "text": "saya,",
-  "start": 22.42,
-  "end": 22.88
+  "start": 21.88,
+  "end": 22.34
  },
  {
   "id": "w59",
   "text": "pesanan",
-  "start": 22.88,
-  "end": 23.3
+  "start": 22.44,
+  "end": 22.78
  },
  {
   "id": "w60",
   "text": "saya,",
-  "start": 23.3,
-  "end": 24.06
+  "start": 22.78,
+  "end": 23.12
  },
  {
   "id": "w61",
   "text": "kehidupan",
-  "start": 24.34,
-  "end": 24.74
+  "start": 23.16,
+  "end": 23.68
  },
  {
   "id": "w62",
   "text": "kita",
-  "start": 24.74,
-  "end": 25.0
+  "start": 23.68,
+  "end": 23.98
  },
  {
   "id": "w63",
   "text": "ini",
-  "start": 25.0,
-  "end": 25.82
+  "start": 23.98,
+  "end": 24.24
  },
  {
   "id": "w64",
   "text": "kita",
-  "start": 25.82,
-  "end": 26.24
+  "start": 24.24,
+  "end": 24.46
  },
  {
   "id": "w65",
   "text": "jangan",
-  "start": 26.24,
-  "end": 26.54
+  "start": 24.46,
+  "end": 24.7
  },
  {
   "id": "w66",
   "text": "bandingkan",
-  "start": 26.54,
-  "end": 27.24
+  "start": 24.7,
+  "end": 25.4
  },
  {
   "id": "w67",
   "text": "ataupun",
-  "start": 27.24,
-  "end": 28.16
+  "start": 25.4,
+  "end": 26.32
  },
  {
   "id": "w68",
   "text": "terlalu",
-  "start": 28.16,
-  "end": 28.64
+  "start": 26.32,
+  "end": 26.8
  },
  {
   "id": "w69",
   "text": "ikut",
-  "start": 28.64,
-  "end": 29.12
+  "start": 26.8,
+  "end": 27.3
  },
  {
   "id": "w70",
   "text": "kepada",
-  "start": 29.12,
-  "end": 29.96
+  "start": 27.3,
+  "end": 28.18
  },
  {
   "id": "w71",
   "text": "rezeki",
-  "start": 29.96,
-  "end": 30.62
+  "start": 28.18,
+  "end": 28.8
  },
  {
   "id": "w72",
   "text": "ataupun",
-  "start": 30.62,
-  "end": 31.06
+  "start": 28.8,
+  "end": 29.24
  },
  {
   "id": "w73",
   "text": "kehidupan",
-  "start": 31.06,
-  "end": 31.58
+  "start": 29.24,
+  "end": 29.78
  },
  {
   "id": "w74",
   "text": "orang",
-  "start": 31.58,
-  "end": 31.86
+  "start": 29.78,
+  "end": 30.04
  },
  {
   "id": "w75",
-  "text": "lain.",
-  "start": 31.86,
-  "end": 32.32
+  "text": "lain",
+  "start": 30.04,
+  "end": 30.48
  },
  {
   "id": "w76",
   "text": "Sebab",
-  "start": 32.62,
-  "end": 32.78
+  "start": 30.48,
+  "end": 30.96
  },
  {
   "id": "w77",
   "text": "apa?",
-  "start": 32.78,
-  "end": 32.9
+  "start": 30.96,
+  "end": 31.1
  },
  {
   "id": "w78",
   "text": "Sebab",
-  "start": 33.06,
-  "end": 33.74
+  "start": 31.28,
+  "end": 31.9
  },
  {
   "id": "w79",
   "text": "kehidupan",
-  "start": 33.74,
-  "end": 34.28
+  "start": 31.9,
+  "end": 32.46
  },
  {
   "id": "w80",
   "text": "kita",
-  "start": 34.28,
-  "end": 34.54
+  "start": 32.46,
+  "end": 32.74
  },
  {
   "id": "w81",
   "text": "ini",
-  "start": 34.54,
-  "end": 34.84
+  "start": 32.74,
+  "end": 33.0
  },
  {
   "id": "w82",
   "text": "bukan",
-  "start": 34.84,
-  "end": 35.46
+  "start": 33.0,
+  "end": 33.78
  },
  {
   "id": "w83",
   "text": "nak",
-  "start": 35.46,
-  "end": 35.96
+  "start": 33.78,
+  "end": 34.12
  },
  {
   "id": "w84",
   "text": "tunggu",
-  "start": 35.96,
-  "end": 36.36
+  "start": 34.12,
+  "end": 34.54
  },
  {
   "id": "w85",
   "text": "segalanya",
-  "start": 36.36,
-  "end": 36.96
+  "start": 34.54,
+  "end": 35.12
  },
  {
   "id": "w86",
   "text": "ada,",
-  "start": 36.96,
-  "end": 37.66
+  "start": 35.12,
+  "end": 35.82
  },
  {
   "id": "w87",
   "text": "barulah",
-  "start": 37.82,
-  "end": 38.22
+  "start": 36.04,
+  "end": 36.4
  },
  {
   "id": "w88",
   "text": "kita",
-  "start": 38.22,
-  "end": 38.52
+  "start": 36.4,
+  "end": 36.7
  },
  {
   "id": "w89",
   "text": "dapat",
-  "start": 38.52,
-  "end": 38.74
+  "start": 36.7,
+  "end": 36.92
  },
  {
   "id": "w90",
-  "text": "kebahagiaan.",
-  "start": 38.74,
-  "end": 39.5
+  "text": "kebahagiaan",
+  "start": 36.92,
+  "end": 37.68
  },
  {
   "id": "w91",
   "text": "Nak",
-  "start": 39.64,
-  "end": 39.76
+  "start": 37.68,
+  "end": 37.9
  },
  {
   "id": "w92",
   "text": "tunggu",
-  "start": 39.76,
-  "end": 40.1
+  "start": 37.9,
+  "end": 38.26
  },
  {
   "id": "w93",
   "text": "segalanya",
-  "start": 40.1,
-  "end": 40.64
+  "start": 38.26,
+  "end": 38.8
  },
  {
   "id": "w94",
   "text": "ada,",
-  "start": 40.64,
-  "end": 40.94
+  "start": 38.8,
+  "end": 39.12
  },
  {
   "id": "w95",
   "text": "barulah",
-  "start": 41.06,
-  "end": 41.22
+  "start": 39.22,
+  "end": 39.38
  },
  {
   "id": "w96",
   "text": "kita",
-  "start": 41.22,
-  "end": 41.52
+  "start": 39.38,
+  "end": 39.7
  },
  {
   "id": "w97",
   "text": "dapat",
-  "start": 41.52,
-  "end": 42.24
+  "start": 39.7,
+  "end": 40.28
  },
  {
   "id": "w98",
   "text": "menjalankan",
-  "start": 42.24,
-  "end": 43.62
+  "start": 40.28,
+  "end": 41.76
  },
  {
   "id": "w99",
   "text": "amanah",
-  "start": 43.62,
-  "end": 44.14
+  "start": 41.76,
+  "end": 42.3
  },
  {
   "id": "w100",
   "text": "kita,",
-  "start": 44.14,
-  "end": 44.48
+  "start": 42.3,
+  "end": 42.64
  },
  {
   "id": "w101",
   "text": "kehidupan",
-  "start": 44.5,
-  "end": 44.88
+  "start": 42.72,
+  "end": 43.04
  },
  {
   "id": "w102",
   "text": "kita",
-  "start": 44.88,
-  "end": 45.16
+  "start": 43.04,
+  "end": 43.34
  },
  {
   "id": "w103",
   "text": "sebagai",
-  "start": 45.16,
-  "end": 45.54
+  "start": 43.34,
+  "end": 43.68
  },
  {
   "id": "w104",
   "text": "seorang",
-  "start": 45.54,
-  "end": 46.24
+  "start": 43.68,
+  "end": 44.4
  },
  {
   "id": "w105",
-  "text": "Muslim,",
-  "start": 46.24,
-  "end": 46.72
+  "text": "muslim",
+  "start": 44.4,
+  "end": 45.02
  },
  {
   "id": "w106",
   "text": "sebagai",
-  "start": 47.12,
-  "end": 47.54
+  "start": 45.02,
+  "end": 45.66
  },
  {
   "id": "w107",
   "text": "seorang",
-  "start": 47.54,
-  "end": 47.96
+  "start": 45.66,
+  "end": 46.12
  },
  {
   "id": "w108",
-  "text": "manusia.",
-  "start": 47.96,
-  "end": 48.68
+  "text": "manusia",
+  "start": 46.12,
+  "end": 47.06
  },
  {
   "id": "w109",
   "text": "Fiman",
-  "start": 48.68,
-  "end": 49.36
+  "start": 47.06,
+  "end": 47.5
  },
  {
   "id": "w110",
   "text": "Allah",
-  "start": 49.36,
-  "end": 49.64
+  "start": 47.5,
+  "end": 47.8
  },
  {
   "id": "w111",
-  "text": "subhanahu",
-  "start": 49.64,
-  "end": 50.16
+  "text": "S",
+  "start": 47.8,
+  "end": 47.98
  },
  {
   "id": "w112",
-  "text": "wa",
-  "start": 50.16,
-  "end": 50.24
+  "text": ".W",
+  "start": 47.98,
+  "end": 48.28
  },
  {
   "id": "w113",
-  "text": "ta",
-  "start": 50.24,
-  "end": 50.38
+  "text": ".T.",
+  "start": 48.28,
+  "end": 48.9
  },
  {
   "id": "w114",
-  "text": "'ala",
-  "start": 50.38,
-  "end": 50.76
+  "text": "dalam",
+  "start": 49.02,
+  "end": 49.22
  },
  {
   "id": "w115",
-  "text": "dalam",
-  "start": 50.76,
-  "end": 51.14
+  "text": "surah",
+  "start": 49.22,
+  "end": 49.62
  },
  {
   "id": "w116",
-  "text": "surah",
-  "start": 51.14,
-  "end": 51.46
+  "text": "Ibrahim",
+  "start": 49.62,
+  "end": 50.2
  },
  {
   "id": "w117",
-  "text": "Ibu",
-  "start": 51.46,
-  "end": 51.74
+  "text": "Surah",
+  "start": 50.2,
+  "end": 50.88
  },
  {
   "id": "w118",
-  "text": "Wahim",
-  "start": 51.74,
-  "end": 52.46
+  "text": "Ibrahim",
+  "start": 50.88,
+  "end": 55.8
  },
  {
   "id": "w119",
-  "text": "La",
-  "start": 52.46,
-  "end": 52.68
+  "text": "Sekiranya",
+  "start": 55.8,
+  "end": 56.9
  },
  {
   "id": "w120",
-  "text": "insha",
-  "start": 52.68,
-  "end": 53.12
+  "text": "kau",
+  "start": 56.9,
+  "end": 57.22
  },
  {
   "id": "w121",
-  "text": "kertum",
-  "start": 53.12,
-  "end": 53.56
+  "text": "bersyukur,",
+  "start": 57.22,
+  "end": 57.86
  },
  {
   "id": "w122",
-  "text": "la",
-  "start": 53.56,
-  "end": 53.76
+  "text": "maka",
+  "start": 58.08,
+  "end": 58.2
  },
  {
   "id": "w123",
-  "text": "aziz",
-  "start": 53.76,
-  "end": 54.14
+  "text": "aku",
+  "start": 58.2,
+  "end": 58.4
  },
  {
   "id": "w124",
-  "text": "dan",
-  "start": 54.14,
-  "end": 54.34
+  "text": "akan",
+  "start": 58.4,
+  "end": 58.58
  },
  {
   "id": "w125",
-  "text": "nakum",
-  "start": 54.34,
-  "end": 55.06
+  "text": "tambah",
+  "start": 58.58,
+  "end": 59.04
  },
  {
   "id": "w126",
-  "text": "wa",
-  "start": 55.06,
-  "end": 55.28
+  "text": "nimat",
+  "start": 59.04,
+  "end": 59.58
  },
  {
   "id": "w127",
-  "text": "la",
-  "start": 55.28,
-  "end": 55.46
+  "text": "dan",
+  "start": 59.58,
+  "end": 59.92
  },
  {
   "id": "w128",
-  "text": "inka",
-  "start": 55.46,
-  "end": 55.68
+  "text": "sekiranya",
+  "start": 59.92,
+  "end": 60.46
  },
  {
   "id": "w129",
-  "text": "fartum",
-  "start": 55.68,
-  "end": 56.16
+  "text": "kau",
+  "start": 60.46,
+  "end": 60.74
  },
  {
   "id": "w130",
-  "text": "inna",
-  "start": 56.16,
-  "end": 56.54
+  "text": "kufur,",
+  "start": 60.74,
+  "end": 61.5
  },
  {
   "id": "w131",
-  "text": "aza",
-  "start": 56.54,
-  "end": 56.94
+  "text": "maka",
+  "start": 61.74,
+  "end": 62.38
  },
  {
   "id": "w132",
-  "text": "bi",
-  "start": 56.94,
-  "end": 57.18
+  "text": "ketahuilah",
+  "start": 62.38,
+  "end": 63.22
  },
  {
   "id": "w133",
-  "text": "la",
-  "start": 57.18,
-  "end": 57.3
+  "text": "azabku",
+  "start": 63.22,
+  "end": 63.86
  },
  {
   "id": "w134",
-  "text": "syadid",
-  "start": 57.3,
-  "end": 58.08
+  "text": "amal",
+  "start": 63.86,
+  "end": 64.24
  },
  {
   "id": "w135",
-  "text": "Sekiranya",
-  "start": 58.08,
-  "end": 58.7
+  "text": "apa",
+  "start": 64.24,
+  "end": 64.58
  },
  {
   "id": "w136",
-  "text": "kau",
-  "start": 58.7,
-  "end": 59.06
+  "text": "dia",
+  "start": 64.58,
+  "end": 64.82
  },
  {
   "id": "w137",
-  "text": "bersyukur",
-  "start": 59.06,
-  "end": 59.7
+  "text": "Jadi",
+  "start": 64.82,
+  "end": 65.38
  },
  {
   "id": "w138",
-  "text": "maka",
-  "start": 59.7,
-  "end": 60.04
+  "text": "kat",
+  "start": 65.38,
+  "end": 65.66
  },
  {
   "id": "w139",
-  "text": "aku",
-  "start": 60.04,
-  "end": 60.22
+  "text": "sini,",
+  "start": 65.66,
+  "end": 66.42
  },
  {
   "id": "w140",
-  "text": "akan",
-  "start": 60.22,
-  "end": 60.42
+  "text": "nak",
+  "start": 66.66,
+  "end": 66.76
  },
  {
   "id": "w141",
-  "text": "tambah",
-  "start": 60.42,
-  "end": 60.88
+  "text": "kata",
+  "start": 66.76,
+  "end": 67.44
  },
  {
   "id": "w142",
-  "text": "nikmat",
-  "start": 60.88,
-  "end": 61.4
+  "text": "Allah",
+  "start": 67.44,
+  "end": 67.78
  },
  {
   "id": "w143",
-  "text": "dan",
-  "start": 61.4,
-  "end": 61.76
+  "text": "Ta",
+  "start": 67.78,
+  "end": 68.0
  },
  {
   "id": "w144",
-  "text": "sekiranya",
-  "start": 61.76,
-  "end": 62.3
+  "text": "'ala",
+  "start": 68.0,
+  "end": 68.1
  },
  {
   "id": "w145",
-  "text": "kau",
-  "start": 62.3,
-  "end": 62.58
+  "text": "dah",
+  "start": 68.1,
+  "end": 68.32
  },
  {
   "id": "w146",
-  "text": "kufuk",
-  "start": 62.58,
-  "end": 63.36
+  "text": "beritahu",
+  "start": 68.32,
+  "end": 68.86
  },
  {
   "id": "w147",
-  "text": "maka",
-  "start": 63.36,
-  "end": 64.22
+  "text": "dah",
+  "start": 68.86,
+  "end": 69.04
  },
  {
   "id": "w148",
-  "text": "ketahui",
-  "start": 64.22,
-  "end": 64.78
+  "text": "kepada",
+  "start": 69.04,
+  "end": 69.26
  },
  {
   "id": "w149",
-  "text": "lah",
-  "start": 64.78,
-  "end": 65.18
+  "text": "kita",
+  "start": 69.26,
+  "end": 69.64
  },
  {
   "id": "w150",
-  "text": "azabku",
-  "start": 65.18,
-  "end": 65.7
+  "text": "semua",
+  "start": 69.64,
+  "end": 70.36
  },
  {
   "id": "w151",
-  "text": "amal",
-  "start": 65.7,
-  "end": 66.08
+  "text": "umat",
+  "start": 70.36,
+  "end": 70.76
  },
  {
   "id": "w152",
-  "text": "apdeh",
-  "start": 66.08,
-  "end": 67.0
+  "text": "manusia,",
+  "start": 70.76,
+  "end": 71.24
  },
  {
   "id": "w153",
-  "text": "Jadi",
-  "start": 67.0,
-  "end": 67.26
+  "text": "umat",
+  "start": 71.26,
+  "end": 71.54
  },
  {
   "id": "w154",
-  "text": "kat",
-  "start": 67.26,
-  "end": 67.48
+  "text": "Islam",
+  "start": 71.54,
+  "end": 71.98
  },
  {
   "id": "w155",
-  "text": "sini",
-  "start": 67.48,
-  "end": 68.24
+  "text": "Apa",
+  "start": 71.98,
+  "end": 72.64
  },
  {
   "id": "w156",
-  "text": "nak",
-  "start": 68.24,
-  "end": 68.58
+  "text": "yang",
+  "start": 72.64,
+  "end": 72.82
  },
  {
   "id": "w157",
-  "text": "kata",
-  "start": 68.58,
-  "end": 69.28
+  "text": "Allah",
+  "start": 72.82,
+  "end": 73.06
  },
  {
   "id": "w158",
-  "text": "Allah",
-  "start": 69.28,
-  "end": 69.62
+  "text": "Ta",
+  "start": 73.06,
+  "end": 73.24
  },
  {
   "id": "w159",
-  "text": "Ta",
-  "start": 69.62,
-  "end": 69.82
- },
- {
-  "id": "w160",
   "text": "'ala",
-  "start": 69.82,
-  "end": 69.94
- },
- {
-  "id": "w161",
-  "text": "dah",
-  "start": 69.94,
-  "end": 70.16
- },
- {
-  "id": "w162",
-  "text": "beritahu",
-  "start": 70.16,
-  "end": 70.7
- },
- {
-  "id": "w163",
-  "text": "kepada",
-  "start": 70.7,
-  "end": 71.02
- },
- {
-  "id": "w164",
-  "text": "kita",
-  "start": 71.02,
-  "end": 71.48
- },
- {
-  "id": "w165",
-  "text": "semua,",
-  "start": 71.48,
-  "end": 72.2
- },
- {
-  "id": "w166",
-  "text": "umat",
-  "start": 72.52,
-  "end": 72.62
- },
- {
-  "id": "w167",
-  "text": "manusia,",
-  "start": 72.62,
-  "end": 73.08
- },
- {
-  "id": "w168",
-  "text": "umat",
-  "start": 73.14,
+  "start": 73.24,
   "end": 73.36
  },
  {
-  "id": "w169",
-  "text": "Islam",
+  "id": "w160",
+  "text": "bagi",
   "start": 73.36,
-  "end": 73.82
+  "end": 73.7
+ },
+ {
+  "id": "w161",
+  "text": "kepada",
+  "start": 73.7,
+  "end": 73.94
+ },
+ {
+  "id": "w162",
+  "text": "kita",
+  "start": 73.94,
+  "end": 74.3
+ },
+ {
+  "id": "w163",
+  "text": "ini,",
+  "start": 74.3,
+  "end": 74.64
+ },
+ {
+  "id": "w164",
+  "text": "syukur",
+  "start": 74.66,
+  "end": 75.16
+ },
+ {
+  "id": "w165",
+  "text": "sahaja",
+  "start": 75.16,
+  "end": 75.78
+ },
+ {
+  "id": "w166",
+  "text": "Sebab",
+  "start": 75.78,
+  "end": 76.22
+ },
+ {
+  "id": "w167",
+  "text": "apa?",
+  "start": 76.22,
+  "end": 76.32
+ },
+ {
+  "id": "w168",
+  "text": "Kita",
+  "start": 76.58,
+  "end": 76.9
+ },
+ {
+  "id": "w169",
+  "text": "kena",
+  "start": 76.9,
+  "end": 77.16
  },
  {
   "id": "w170",
-  "text": "Apa",
-  "start": 73.82,
-  "end": 74.5
+  "text": "syukur,",
+  "start": 77.16,
+  "end": 77.58
  },
  {
   "id": "w171",
-  "text": "yang",
-  "start": 74.5,
-  "end": 74.7
+  "text": "sebab",
+  "start": 77.62,
+  "end": 78.2
  },
  {
   "id": "w172",
-  "text": "Allah",
-  "start": 74.7,
-  "end": 74.94
- },
- {
-  "id": "w173",
-  "text": "Ta",
-  "start": 74.94,
-  "end": 75.08
- },
- {
-  "id": "w174",
-  "text": "'ala",
-  "start": 75.08,
-  "end": 75.18
- },
- {
-  "id": "w175",
-  "text": "bagi",
-  "start": 75.18,
-  "end": 75.56
- },
- {
-  "id": "w176",
-  "text": "kepada",
-  "start": 75.56,
-  "end": 75.8
- },
- {
-  "id": "w177",
-  "text": "kita",
-  "start": 75.8,
-  "end": 76.14
- },
- {
-  "id": "w178",
-  "text": "ini",
-  "start": 76.14,
-  "end": 76.76
- },
- {
-  "id": "w179",
-  "text": "syukur",
-  "start": 76.76,
-  "end": 77.6
- },
- {
-  "id": "w180",
-  "text": "saja.",
-  "start": 77.6,
-  "end": 78.06
- },
- {
-  "id": "w181",
-  "text": "Sebab",
-  "start": 78.32,
+  "text": "apabila",
+  "start": 78.2,
   "end": 78.62
  },
  {
-  "id": "w182",
-  "text": "apa?",
+  "id": "w173",
+  "text": "kita",
   "start": 78.62,
-  "end": 78.76
+  "end": 78.88
+ },
+ {
+  "id": "w174",
+  "text": "syukur",
+  "start": 78.88,
+  "end": 79.56
+ },
+ {
+  "id": "w175",
+  "text": "Allah",
+  "start": 79.56,
+  "end": 79.94
+ },
+ {
+  "id": "w176",
+  "text": "Ta",
+  "start": 79.94,
+  "end": 80.12
+ },
+ {
+  "id": "w177",
+  "text": "'ala",
+  "start": 80.12,
+  "end": 80.68
+ },
+ {
+  "id": "w178",
+  "text": "bagi",
+  "start": 80.68,
+  "end": 81.18
+ },
+ {
+  "id": "w179",
+  "text": "lagi,",
+  "start": 81.18,
+  "end": 81.56
+ },
+ {
+  "id": "w180",
+  "text": "Allah",
+  "start": 81.68,
+  "end": 81.86
+ },
+ {
+  "id": "w181",
+  "text": "Ta",
+  "start": 81.86,
+  "end": 82.0
+ },
+ {
+  "id": "w182",
+  "text": "'ala",
+  "start": 82.0,
+  "end": 82.04
  },
  {
   "id": "w183",
-  "text": "Kita",
-  "start": 79.02,
-  "end": 79.32
+  "text": "akan",
+  "start": 82.04,
+  "end": 82.2
  },
  {
   "id": "w184",
-  "text": "kena",
-  "start": 79.32,
-  "end": 79.58
- },
- {
-  "id": "w185",
-  "text": "syukur.",
-  "start": 79.58,
-  "end": 80.0
- },
- {
-  "id": "w186",
-  "text": "Sebab",
-  "start": 80.14,
-  "end": 80.66
- },
- {
-  "id": "w187",
-  "text": "apabila",
-  "start": 80.66,
-  "end": 81.06
- },
- {
-  "id": "w188",
-  "text": "kita",
-  "start": 81.06,
-  "end": 81.32
- },
- {
-  "id": "w189",
-  "text": "syukur,",
-  "start": 81.32,
-  "end": 82.02
- },
- {
-  "id": "w190",
-  "text": "Allah",
-  "start": 82.22,
-  "end": 82.34
- },
- {
-  "id": "w191",
-  "text": "Ta",
-  "start": 82.34,
+  "text": "tambah",
+  "start": 82.2,
   "end": 82.56
  },
  {
-  "id": "w192",
-  "text": "'ala",
+  "id": "w185",
+  "text": "lagi",
   "start": 82.56,
-  "end": 83.1
+  "end": 82.82
+ },
+ {
+  "id": "w186",
+  "text": "nimat",
+  "start": 82.82,
+  "end": 83.28
+ },
+ {
+  "id": "w187",
+  "text": "Walaupun",
+  "start": 83.28,
+  "end": 83.92
+ },
+ {
+  "id": "w188",
+  "text": "bukan",
+  "start": 83.92,
+  "end": 84.38
+ },
+ {
+  "id": "w189",
+  "text": "apa",
+  "start": 84.38,
+  "end": 84.84
+ },
+ {
+  "id": "w190",
+  "text": "yang",
+  "start": 84.84,
+  "end": 85.0
+ },
+ {
+  "id": "w191",
+  "text": "kita",
+  "start": 85.0,
+  "end": 85.38
+ },
+ {
+  "id": "w192",
+  "text": "nak",
+  "start": 85.38,
+  "end": 85.64
  },
  {
   "id": "w193",
-  "text": "bagi",
-  "start": 83.1,
-  "end": 83.62
+  "text": "Kalau",
+  "start": 85.64,
+  "end": 86.0
  },
  {
   "id": "w194",
-  "text": "lagi.",
-  "start": 83.62,
-  "end": 83.94
- },
- {
-  "id": "w195",
-  "text": "Allah",
-  "start": 84.18,
-  "end": 84.3
- },
- {
-  "id": "w196",
-  "text": "Ta",
-  "start": 84.3,
-  "end": 84.44
- },
- {
-  "id": "w197",
-  "text": "'ala",
-  "start": 84.44,
-  "end": 84.48
- },
- {
-  "id": "w198",
-  "text": "akan",
-  "start": 84.48,
-  "end": 84.64
- },
- {
-  "id": "w199",
-  "text": "tambah",
-  "start": 84.64,
-  "end": 85.02
- },
- {
-  "id": "w200",
-  "text": "lagi",
-  "start": 85.02,
-  "end": 85.24
- },
- {
-  "id": "w201",
-  "text": "nikmat",
-  "start": 85.24,
-  "end": 85.68
- },
- {
-  "id": "w202",
-  "text": "walaupun",
-  "start": 85.68,
+  "text": "kita",
+  "start": 86.0,
   "end": 86.36
  },
  {
-  "id": "w203",
-  "text": "bukan",
+  "id": "w195",
+  "text": "kufur",
   "start": 86.36,
-  "end": 86.84
+  "end": 86.74
  },
  {
-  "id": "w204",
+  "id": "w196",
   "text": "apa",
-  "start": 86.84,
+  "start": 86.74,
+  "end": 87.04
+ },
+ {
+  "id": "w197",
+  "text": "yang",
+  "start": 87.04,
+  "end": 87.18
+ },
+ {
+  "id": "w198",
+  "text": "Allah",
+  "start": 87.18,
   "end": 87.28
  },
  {
-  "id": "w205",
-  "text": "yang",
+  "id": "w199",
+  "text": "Ta",
   "start": 87.28,
   "end": 87.44
  },
  {
-  "id": "w206",
-  "text": "kita",
+  "id": "w200",
+  "text": "'ala",
   "start": 87.44,
-  "end": 87.84
+  "end": 87.48
  },
  {
-  "id": "w207",
-  "text": "nak.",
-  "start": 87.84,
-  "end": 88.04
+  "id": "w201",
+  "text": "bagi",
+  "start": 87.48,
+  "end": 88.38
  },
  {
-  "id": "w208",
-  "text": "Kalau",
-  "start": 88.2,
-  "end": 88.46
+  "id": "w202",
+  "text": "ketahuilah",
+  "start": 88.38,
+  "end": 89.1
  },
  {
-  "id": "w209",
-  "text": "kita",
-  "start": 88.46,
-  "end": 88.8
- },
- {
-  "id": "w210",
-  "text": "kufur",
-  "start": 88.8,
-  "end": 89.18
- },
- {
-  "id": "w211",
-  "text": "apa",
-  "start": 89.18,
+  "id": "w203",
+  "text": "azab",
+  "start": 89.1,
   "end": 89.46
  },
  {
-  "id": "w212",
-  "text": "yang",
-  "start": 89.46,
-  "end": 89.62
- },
- {
-  "id": "w213",
+  "id": "w204",
   "text": "Allah",
-  "start": 89.62,
-  "end": 89.74
+  "start": 89.46,
+  "end": 89.64
  },
  {
-  "id": "w214",
+  "id": "w205",
   "text": "Ta",
-  "start": 89.74,
-  "end": 89.88
+  "start": 89.64,
+  "end": 89.82
  },
  {
-  "id": "w215",
+  "id": "w206",
   "text": "'ala",
-  "start": 89.88,
-  "end": 89.94
+  "start": 89.82,
+  "end": 89.92
  },
  {
-  "id": "w216",
-  "text": "bagi,",
-  "start": 89.94,
+  "id": "w207",
+  "text": "itu",
+  "start": 89.92,
+  "end": 90.06
+ },
+ {
+  "id": "w208",
+  "text": "sangat",
+  "start": 90.06,
+  "end": 90.26
+ },
+ {
+  "id": "w209",
+  "text": "berdiamaka",
+  "start": 90.26,
   "end": 90.84
  },
  {
+  "id": "w210",
+  "text": "Kita",
+  "start": 90.84,
+  "end": 91.1
+ },
+ {
+  "id": "w211",
+  "text": "akan",
+  "start": 91.1,
+  "end": 91.28
+ },
+ {
+  "id": "w212",
+  "text": "tahu",
+  "start": 91.28,
+  "end": 91.54
+ },
+ {
+  "id": "w213",
+  "text": "kita",
+  "start": 91.54,
+  "end": 92.0
+ },
+ {
+  "id": "w214",
+  "text": "akan",
+  "start": 92.0,
+  "end": 92.24
+ },
+ {
+  "id": "w215",
+  "text": "dapat",
+  "start": 92.24,
+  "end": 92.56
+ },
+ {
+  "id": "w216",
+  "text": "siasaan",
+  "start": 92.56,
+  "end": 93.2
+ },
+ {
   "id": "w217",
-  "text": "ketahui",
-  "start": 90.94,
-  "end": 91.4
+  "text": "ataupun",
+  "start": 93.2,
+  "end": 94.1
  },
  {
   "id": "w218",
-  "text": "lah",
-  "start": 91.4,
-  "end": 91.56
+  "text": "balasan",
+  "start": 94.1,
+  "end": 94.92
  },
  {
   "id": "w219",
-  "text": "azab",
-  "start": 91.56,
-  "end": 91.88
+  "text": "dosa",
+  "start": 94.92,
+  "end": 95.92
  },
  {
   "id": "w220",
-  "text": "Allah",
-  "start": 91.88,
-  "end": 92.08
+  "text": "di",
+  "start": 95.92,
+  "end": 96.22
  },
  {
   "id": "w221",
-  "text": "Ta",
-  "start": 92.08,
-  "end": 92.26
+  "text": "akhirat",
+  "start": 96.22,
+  "end": 96.5
  },
  {
   "id": "w222",
-  "text": "'ala",
-  "start": 92.26,
-  "end": 92.36
+  "text": "kelaat",
+  "start": 96.5,
+  "end": 97.02
  },
  {
   "id": "w223",
-  "text": "tu",
-  "start": 92.36,
-  "end": 92.5
+  "text": "ataupun",
+  "start": 97.02,
+  "end": 97.24
  },
  {
   "id": "w224",
-  "text": "sangat",
-  "start": 92.5,
-  "end": 92.68
+  "text": "balasan",
+  "start": 97.24,
+  "end": 98.16
  },
  {
   "id": "w225",
-  "text": "berdaya",
-  "start": 92.68,
-  "end": 93.0
+  "text": "Yang",
+  "start": 98.16,
+  "end": 98.48
  },
  {
   "id": "w226",
-  "text": "maka",
-  "start": 93.0,
-  "end": 93.32
+  "text": "mana",
+  "start": 98.48,
+  "end": 98.76
  },
  {
   "id": "w227",
-  "text": "kita",
-  "start": 93.32,
-  "end": 93.54
+  "text": "Allah",
+  "start": 98.76,
+  "end": 98.98
  },
  {
   "id": "w228",
-  "text": "kena",
-  "start": 93.54,
-  "end": 93.72
+  "text": "Ta",
+  "start": 98.98,
+  "end": 99.12
  },
  {
   "id": "w229",
-  "text": "tahu",
-  "start": 93.72,
-  "end": 94.02
+  "text": "'ala",
+  "start": 99.12,
+  "end": 99.16
  },
  {
   "id": "w230",
-  "text": "kita",
-  "start": 94.02,
-  "end": 94.46
+  "text": "akan",
+  "start": 99.16,
+  "end": 99.38
  },
  {
   "id": "w231",
-  "text": "akan",
-  "start": 94.46,
-  "end": 94.64
+  "text": "uji",
+  "start": 99.38,
+  "end": 99.68
  },
  {
   "id": "w232",
-  "text": "dapat",
-  "start": 94.64,
-  "end": 95.0
+  "text": "kita",
+  "start": 99.68,
+  "end": 100.08
  },
  {
   "id": "w233",
-  "text": "siasaan",
-  "start": 95.0,
-  "end": 95.62
+  "text": "dengan",
+  "start": 100.08,
+  "end": 100.34
  },
  {
   "id": "w234",
-  "text": "ataupun",
-  "start": 95.62,
-  "end": 96.54
+  "text": "perkara",
+  "start": 100.34,
+  "end": 100.72
  },
  {
   "id": "w235",
-  "text": "balasan",
-  "start": 96.54,
-  "end": 97.34
+  "text": "yang",
+  "start": 100.72,
+  "end": 100.92
  },
  {
   "id": "w236",
-  "text": "dosa",
-  "start": 97.34,
-  "end": 98.42
+  "text": "lain",
+  "start": 100.92,
+  "end": 101.0
  },
  {
   "id": "w237",
   "text": "di",
-  "start": 98.42,
-  "end": 98.66
+  "start": 101.0,
+  "end": 101.14
  },
  {
   "id": "w238",
-  "text": "akhirat",
-  "start": 98.66,
-  "end": 98.92
+  "text": "atas",
+  "start": 101.14,
+  "end": 101.36
  },
  {
   "id": "w239",
-  "text": "kela",
-  "start": 98.92,
-  "end": 99.16
+  "text": "dunia",
+  "start": 101.36,
+  "end": 101.76
  },
  {
   "id": "w240",
-  "text": "ataupun",
-  "start": 99.16,
-  "end": 99.68
+  "text": "ini",
+  "start": 101.76,
+  "end": 102.1
  },
  {
   "id": "w241",
-  "text": "balasan",
-  "start": 99.68,
-  "end": 100.6
+  "text": "Jadi",
+  "start": 102.1,
+  "end": 102.66
  },
  {
   "id": "w242",
-  "text": "Yang",
-  "start": 100.6,
-  "end": 100.9
+  "text": "syukurlah",
+  "start": 102.66,
+  "end": 103.66
  },
  {
   "id": "w243",
-  "text": "mana",
-  "start": 100.9,
-  "end": 101.22
+  "text": "apa",
+  "start": 103.66,
+  "end": 103.92
  },
  {
   "id": "w244",
-  "text": "Allah",
-  "start": 101.22,
-  "end": 101.4
+  "text": "yang",
+  "start": 103.92,
+  "end": 104.06
  },
  {
   "id": "w245",
-  "text": "Ta",
-  "start": 101.4,
-  "end": 101.52
+  "text": "kita",
+  "start": 104.06,
+  "end": 104.3
  },
  {
   "id": "w246",
-  "text": "'ala",
-  "start": 101.52,
-  "end": 101.58
+  "text": "ada",
+  "start": 104.3,
+  "end": 104.52
  },
  {
   "id": "w247",
-  "text": "akan",
-  "start": 101.58,
-  "end": 101.8
+  "text": "ini",
+  "start": 104.52,
+  "end": 105.02
  },
  {
   "id": "w248",
-  "text": "uji",
-  "start": 101.8,
-  "end": 102.12
+  "text": "Apa",
+  "start": 105.02,
+  "end": 105.66
  },
  {
   "id": "w249",
-  "text": "kita",
-  "start": 102.12,
-  "end": 102.52
+  "text": "yang",
+  "start": 105.66,
+  "end": 105.84
  },
  {
   "id": "w250",
-  "text": "dengan",
-  "start": 102.52,
-  "end": 102.8
+  "text": "kita",
+  "start": 105.84,
+  "end": 106.26
  },
  {
   "id": "w251",
-  "text": "perkara",
-  "start": 102.8,
-  "end": 103.18
+  "text": "nak",
+  "start": 106.26,
+  "end": 106.34
  },
  {
   "id": "w252",
-  "text": "yang",
-  "start": 103.18,
-  "end": 103.36
+  "text": "di",
+  "start": 106.34,
+  "end": 106.56
  },
  {
   "id": "w253",
-  "text": "lain",
-  "start": 103.36,
-  "end": 103.44
+  "text": "atas",
+  "start": 106.56,
+  "end": 106.78
  },
  {
   "id": "w254",
-  "text": "di",
-  "start": 103.44,
-  "end": 103.58
+  "text": "dunia",
+  "start": 106.78,
+  "end": 107.18
  },
  {
   "id": "w255",
-  "text": "atas",
-  "start": 103.58,
-  "end": 103.8
+  "text": "ini",
+  "start": 107.18,
+  "end": 107.64
  },
  {
   "id": "w256",
-  "text": "dunia",
-  "start": 103.8,
-  "end": 104.16
+  "text": "Tak",
+  "start": 107.64,
+  "end": 108.02
  },
  {
   "id": "w257",
-  "text": "ini.",
-  "start": 104.16,
-  "end": 104.54
+  "text": "semestinya",
+  "start": 108.02,
+  "end": 108.58
  },
  {
   "id": "w258",
-  "text": "Jadi",
-  "start": 104.74,
-  "end": 105.08
+  "text": "Allah",
+  "start": 108.58,
+  "end": 108.8
  },
  {
   "id": "w259",
-  "text": "syukurlah",
-  "start": 105.08,
-  "end": 106.1
+  "text": "Ta",
+  "start": 108.8,
+  "end": 108.94
  },
  {
   "id": "w260",
-  "text": "apa",
-  "start": 106.1,
-  "end": 106.36
+  "text": "'ala",
+  "start": 108.94,
+  "end": 109.04
  },
  {
   "id": "w261",
-  "text": "yang",
-  "start": 106.36,
-  "end": 106.5
- },
- {
-  "id": "w262",
-  "text": "kita",
-  "start": 106.5,
-  "end": 106.72
- },
- {
-  "id": "w263",
-  "text": "ada",
-  "start": 106.72,
-  "end": 106.94
- },
- {
-  "id": "w264",
-  "text": "ini,",
-  "start": 106.94,
-  "end": 107.74
- },
- {
-  "id": "w265",
-  "text": "apa",
-  "start": 107.98,
-  "end": 108.12
- },
- {
-  "id": "w266",
-  "text": "yang",
-  "start": 108.12,
-  "end": 108.32
- },
- {
-  "id": "w267",
-  "text": "kita",
-  "start": 108.32,
-  "end": 108.72
- },
- {
-  "id": "w268",
-  "text": "nak",
-  "start": 108.72,
-  "end": 108.78
- },
- {
-  "id": "w269",
-  "text": "di",
-  "start": 108.78,
-  "end": 108.96
- },
- {
-  "id": "w270",
-  "text": "atas",
-  "start": 108.96,
+  "text": "akan",
+  "start": 109.04,
   "end": 109.24
  },
  {
-  "id": "w271",
-  "text": "dunia",
+  "id": "w262",
+  "text": "bagi",
   "start": 109.24,
-  "end": 109.62
+  "end": 109.52
  },
  {
-  "id": "w272",
-  "text": "ini,",
-  "start": 109.62,
-  "end": 110.08
+  "id": "w263",
+  "text": "terus",
+  "start": 109.52,
+  "end": 109.94
  },
  {
-  "id": "w273",
-  "text": "tak",
-  "start": 110.32,
-  "end": 110.46
+  "id": "w264",
+  "text": "Kemungkinan",
+  "start": 109.94,
+  "end": 110.68
  },
  {
-  "id": "w274",
-  "text": "semestinya",
-  "start": 110.46,
+  "id": "w265",
+  "text": "Allah",
+  "start": 110.68,
+  "end": 110.84
+ },
+ {
+  "id": "w266",
+  "text": "Ta",
+  "start": 110.84,
   "end": 111.0
  },
  {
-  "id": "w275",
-  "text": "Allah",
+  "id": "w267",
+  "text": "'ala",
   "start": 111.0,
-  "end": 111.26
+  "end": 111.14
+ },
+ {
+  "id": "w268",
+  "text": "akan",
+  "start": 111.14,
+  "end": 111.32
+ },
+ {
+  "id": "w269",
+  "text": "bagi",
+  "start": 111.32,
+  "end": 111.68
+ },
+ {
+  "id": "w270",
+  "text": "di",
+  "start": 111.68,
+  "end": 111.82
+ },
+ {
+  "id": "w271",
+  "text": "masa",
+  "start": 111.82,
+  "end": 111.98
+ },
+ {
+  "id": "w272",
+  "text": "yang",
+  "start": 111.98,
+  "end": 112.14
+ },
+ {
+  "id": "w273",
+  "text": "depan",
+  "start": 112.14,
+  "end": 112.56
+ },
+ {
+  "id": "w274",
+  "text": "ataupun",
+  "start": 112.56,
+  "end": 112.92
+ },
+ {
+  "id": "w275",
+  "text": "akan",
+  "start": 112.92,
+  "end": 113.16
  },
  {
   "id": "w276",
-  "text": "Ta",
-  "start": 111.26,
-  "end": 111.48
+  "text": "datang",
+  "start": 113.16,
+  "end": 113.62
  },
  {
   "id": "w277",
-  "text": "'ala",
-  "start": 111.48,
-  "end": 111.5
+  "text": "ataupun",
+  "start": 113.62,
+  "end": 114.06
  },
  {
   "id": "w278",
-  "text": "akan",
-  "start": 111.5,
-  "end": 111.7
+  "text": "dalam",
+  "start": 114.06,
+  "end": 114.32
  },
  {
   "id": "w279",
-  "text": "bagi",
-  "start": 111.7,
-  "end": 111.94
+  "text": "syurga",
+  "start": 114.32,
+  "end": 114.72
  },
  {
   "id": "w280",
-  "text": "terus.",
-  "start": 111.94,
-  "end": 112.36
+  "text": "nanti",
+  "start": 114.72,
+  "end": 115.28
  },
  {
   "id": "w281",
-  "text": "Kemungkinan",
-  "start": 112.64,
-  "end": 113.1
+  "text": "Sebab",
+  "start": 115.28,
+  "end": 116.08
  },
  {
   "id": "w282",
-  "text": "Allah",
-  "start": 113.1,
-  "end": 113.28
+  "text": "hanya",
+  "start": 116.08,
+  "end": 116.34
  },
  {
   "id": "w283",
-  "text": "Ta",
-  "start": 113.28,
-  "end": 113.5
- },
- {
-  "id": "w284",
-  "text": "'ala",
-  "start": 113.5,
-  "end": 113.56
- },
- {
-  "id": "w285",
-  "text": "akan",
-  "start": 113.56,
-  "end": 113.74
- },
- {
-  "id": "w286",
-  "text": "bagi",
-  "start": 113.74,
-  "end": 114.08
- },
- {
-  "id": "w287",
-  "text": "di",
-  "start": 114.08,
-  "end": 114.26
- },
- {
-  "id": "w288",
-  "text": "masa",
-  "start": 114.26,
-  "end": 114.42
- },
- {
-  "id": "w289",
-  "text": "hadapan",
-  "start": 114.42,
-  "end": 114.9
- },
- {
-  "id": "w290",
-  "text": "ataupun",
-  "start": 114.9,
-  "end": 115.34
- },
- {
-  "id": "w291",
-  "text": "akan",
-  "start": 115.34,
-  "end": 115.62
- },
- {
-  "id": "w292",
-  "text": "datang",
-  "start": 115.62,
-  "end": 116.04
- },
- {
-  "id": "w293",
-  "text": "ataupun",
-  "start": 116.04,
-  "end": 116.46
- },
- {
-  "id": "w294",
-  "text": "dalam",
-  "start": 116.46,
+  "text": "Allah",
+  "start": 116.34,
   "end": 116.76
  },
  {
-  "id": "w295",
-  "text": "syurga",
+  "id": "w284",
+  "text": "Ta",
   "start": 116.76,
-  "end": 117.14
+  "end": 116.94
+ },
+ {
+  "id": "w285",
+  "text": "'ala",
+  "start": 116.94,
+  "end": 117.2
+ },
+ {
+  "id": "w286",
+  "text": "sahaja",
+  "start": 117.2,
+  "end": 117.56
+ },
+ {
+  "id": "w287",
+  "text": "yang",
+  "start": 117.56,
+  "end": 117.74
+ },
+ {
+  "id": "w288",
+  "text": "tahu",
+  "start": 117.74,
+  "end": 117.94
+ },
+ {
+  "id": "w289",
+  "text": "apa",
+  "start": 117.94,
+  "end": 118.28
+ },
+ {
+  "id": "w290",
+  "text": "yang",
+  "start": 118.28,
+  "end": 118.42
+ },
+ {
+  "id": "w291",
+  "text": "kita",
+  "start": 118.42,
+  "end": 118.72
+ },
+ {
+  "id": "w292",
+  "text": "perlukan",
+  "start": 118.72,
+  "end": 119.1
+ },
+ {
+  "id": "w293",
+  "text": "dalam",
+  "start": 119.1,
+  "end": 119.58
+ },
+ {
+  "id": "w294",
+  "text": "kehidupan",
+  "start": 119.58,
+  "end": 120.14
+ },
+ {
+  "id": "w295",
+  "text": "kita",
+  "start": 120.14,
+  "end": 120.56
  },
  {
   "id": "w296",
-  "text": "nanti.",
-  "start": 117.14,
-  "end": 117.7
+  "text": "Jadi",
+  "start": 120.56,
+  "end": 121.26
  },
  {
   "id": "w297",
-  "text": "Sebab",
-  "start": 118.2,
-  "end": 118.5
+  "text": "semoga",
+  "start": 121.26,
+  "end": 122.28
  },
  {
   "id": "w298",
-  "text": "hanya",
-  "start": 118.5,
-  "end": 118.8
+  "text": "apa",
+  "start": 122.28,
+  "end": 122.74
  },
  {
   "id": "w299",
-  "text": "Allah",
-  "start": 118.8,
-  "end": 119.18
+  "text": "yang",
+  "start": 122.74,
+  "end": 123.18
  },
  {
   "id": "w300",
-  "text": "Ta",
-  "start": 119.18,
-  "end": 119.42
+  "text": "saya",
+  "start": 123.18,
+  "end": 123.44
  },
  {
   "id": "w301",
-  "text": "'ala",
-  "start": 119.42,
-  "end": 119.62
+  "text": "kongsikan",
+  "start": 123.44,
+  "end": 123.9
  },
  {
   "id": "w302",
-  "text": "sahaja",
-  "start": 119.62,
-  "end": 120.0
+  "text": "ini",
+  "start": 123.9,
+  "end": 124.28
  },
  {
   "id": "w303",
-  "text": "yang",
-  "start": 120.0,
-  "end": 120.18
+  "text": "memberikan",
+  "start": 124.28,
+  "end": 124.76
  },
  {
   "id": "w304",
-  "text": "tahu",
-  "start": 120.18,
-  "end": 120.36
+  "text": "mabat",
+  "start": 124.76,
+  "end": 125.38
  },
  {
   "id": "w305",
-  "text": "apa",
-  "start": 120.36,
-  "end": 120.72
+  "text": "dan",
+  "start": 125.38,
+  "end": 126.08
  },
  {
   "id": "w306",
-  "text": "yang",
-  "start": 120.72,
-  "end": 120.86
+  "text": "memberikan",
+  "start": 126.08,
+  "end": 126.66
  },
  {
   "id": "w307",
   "text": "kita",
-  "start": 120.86,
-  "end": 121.18
+  "start": 126.66,
+  "end": 127.04
  },
  {
   "id": "w308",
-  "text": "perlukan",
-  "start": 121.18,
-  "end": 121.54
+  "text": "ini",
+  "start": 127.04,
+  "end": 127.32
  },
  {
   "id": "w309",
-  "text": "dalam",
-  "start": 121.54,
-  "end": 122.0
+  "text": "bertambah",
+  "start": 127.32,
+  "end": 127.72
  },
  {
   "id": "w310",
-  "text": "kehidupan",
-  "start": 122.0,
-  "end": 122.56
+  "text": "rasa",
+  "start": 127.72,
+  "end": 128.0
  },
  {
   "id": "w311",
-  "text": "kita.",
-  "start": 122.56,
-  "end": 122.98
- },
- {
-  "id": "w312",
-  "text": "Jadi",
-  "start": 122.98,
-  "end": 124.2
- },
- {
-  "id": "w313",
-  "text": "semoga",
-  "start": 124.2,
-  "end": 125.44
- },
- {
-  "id": "w314",
-  "text": "apa",
-  "start": 125.44,
-  "end": 125.84
- },
- {
-  "id": "w315",
-  "text": "yang",
-  "start": 125.84,
-  "end": 126.24
- },
- {
-  "id": "w316",
-  "text": "saya",
-  "start": 126.24,
-  "end": 126.54
- },
- {
-  "id": "w317",
-  "text": "kongsikan",
-  "start": 126.54,
-  "end": 127.02
- },
- {
-  "id": "w318",
-  "text": "ini",
-  "start": 127.02,
-  "end": 127.42
- },
- {
-  "id": "w319",
-  "text": "memberikan",
-  "start": 127.42,
-  "end": 127.86
- },
- {
-  "id": "w320",
-  "text": "mabat",
-  "start": 127.86,
+  "text": "syukur",
+  "start": 128.0,
   "end": 128.48
  },
  {
-  "id": "w321",
-  "text": "dan",
-  "start": 128.48,
-  "end": 129.24
- },
- {
-  "id": "w322",
-  "text": "memberikan",
-  "start": 129.24,
-  "end": 129.76
- },
- {
-  "id": "w323",
-  "text": "kita",
-  "start": 129.76,
-  "end": 130.14
- },
- {
-  "id": "w324",
-  "text": "ini",
-  "start": 130.14,
-  "end": 130.42
- },
- {
-  "id": "w325",
-  "text": "bertambah",
-  "start": 130.42,
-  "end": 130.82
- },
- {
-  "id": "w326",
-  "text": "rasa",
-  "start": 130.82,
-  "end": 131.1
- },
- {
-  "id": "w327",
-  "text": "syukur",
-  "start": 131.1,
-  "end": 131.58
- },
- {
-  "id": "w328",
+  "id": "w312",
   "text": "kepada",
-  "start": 131.58,
-  "end": 131.94
+  "start": 128.48,
+  "end": 128.82
  },
  {
-  "id": "w329",
+  "id": "w313",
   "text": "Allah",
-  "start": 131.94,
-  "end": 132.36
+  "start": 128.82,
+  "end": 129.26
  },
  {
-  "id": "w330",
+  "id": "w314",
   "text": "Subhanahu",
-  "start": 132.36,
-  "end": 132.98
+  "start": 129.26,
+  "end": 129.88
  },
  {
-  "id": "w331",
-  "text": "Wa",
-  "start": 132.98,
-  "end": 133.02
+  "id": "w315",
+  "text": "wa",
+  "start": 129.88,
+  "end": 129.9
  },
  {
-  "id": "w332",
+  "id": "w316",
   "text": "Ta",
-  "start": 133.02,
-  "end": 133.16
+  "start": 129.9,
+  "end": 130.08
  },
  {
-  "id": "w333",
-  "text": "'ala.",
-  "start": 133.16,
-  "end": 133.46
+  "id": "w317",
+  "text": "'ala",
+  "start": 130.08,
+  "end": 130.34
  },
  {
-  "id": "w334",
-  "text": "InsyaAllah.",
-  "start": 133.6,
-  "end": 134.14
+  "id": "w318",
+  "text": "InsyaAllah",
+  "start": 130.34,
+  "end": 131.06
  }
 ]

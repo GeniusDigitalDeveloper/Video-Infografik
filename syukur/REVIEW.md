@@ -1,7 +1,7 @@
 # SYUKUR — Nota semakan (PREVIEW, belum render final)
 
 ## Keputusan kreatif
-- **Sumber**: suara asal sahaja (visual video asal tidak digunakan). 1080×1920, 30 fps, 2:15.6.
+- **Sumber**: suara asal sahaja (visual video asal tidak digunakan). 1080×1920, 30 fps, 2:12.5.
 - **Gaya**: infografik kinetik minimal, ikut *tatabahasa* video rujukan pengguna (bukan kandungannya): latar kelabu-putih bersih, tipografi Oswald 700 huruf besar hitam dengan satu aksen merah #E5402A untuk kata kunci/nombor, pil hitam dan pil putih bernombor merah, kad putih bulat dengan bayang lembut yang masuk condong 3D lalu rata, ikon pepejal ringkas, grid kad condong (babak 9), carta bar + kiraan nombor, garis masa menegak. Tiada watak manusia. Fon: Oswald (tajuk), Montserrat 800 (label), Amiri (Arab, `assets/fonts`).
 - **Struktur**: 16 babak ikut isi ceramah (lihat jadual). Teks besar ikut poin utama, bukan sari kata penuh.
 - **Peralihan**: blur-dissolve, zoom-blur dan rise-blur bergilir (seperti rujukan); setiap babak bertindih 0.35 s.
@@ -27,9 +27,14 @@
 | s16 penutup | 2:03 | Semoga memberi MANFAAT & menambah rasa SYUKUR · InsyaAllah |
 
 ## Bunyi
-- Suara: `assets/audio/voice.mp3` (disunting, −16 LUFS), volum 1.
-- Muzik latar: `assets/audio/bgm.mp3`, dijana secara lokal dengan MusicGen (pad ambien + piano lembut, ~70 bpm, tiada dram/vokal), di-loop dengan crossfade; volum 0.16 di bawah suara, fade-out 3 s.
-- SFX (Pixabay, bebas royalti, kredit di `assets/sfx/CREDITS.md`): whoosh pada setiap peralihan, pop bila ikon/chip muncul, sparkle pada ayat, "SYUKUR SAJA", "tambah nikmat" dan "SYUKUR" penutup, cinematic whoosh masuk ke ayat, bass impact pada "KUFUR". Jumlah 63 cue.
+- Suara: `assets/audio/voice.mp3`: jeda dipendekkan, "ketahuilah" berulang dan 5 filler (eee/emm/okey) dibuang, −16 LUFS, volum 1.
+- Muzik latar: `assets/audio/bgm.mp3`, MusicGen lokal dengan prompt "calm premium ambient corporate… soft warm synth pads, gentle felt piano arpeggio, light subtle pulse, no drums, no vocals, 80 bpm", di-loop dengan crossfade; volum 0.14 di bawah suara, fade-out 3 s.
+- SFX halus (Pixabay, kredit `assets/sfx/CREDITS.md`), ikut arahan pengguna:
+  - **whoosh** bila teks/kad masuk dan pada potongan babak (volum 0.14–0.18);
+  - **pop** bila poin utama keluar (0.22–0.4);
+  - **tick** (`click-soft`) setiap kali angka naik: 99% (s04) dan +1/+2/+3 (s10);
+  - **riser** sebelum 3 reveal: ayat Surah Ibrahim, "SYUKUR SAJA.", "SYUKUR" penutup.
+  - Tiada sparkle, impact atau cinematic whoosh lagi.
 - **Bunyi diukur, bukan didengar.** Semak sendiri baki muzik/SFX dalam preview.
 
 ## Diukur
@@ -41,4 +46,4 @@
 
 ## Cara jana semula
 `tools/build.py` menjana `index.html` + `compositions/*.html` Jika diedit di Studio, jangan jalankan semula, nanti edit tertimpa.
-`python3 tools/build.py .` dari folder projek (ikon SVG ada dalam fail itu sendiri). Versi flat-ilustrasi sebelum ini: `tools/build_v2_flat.py` + `tools/art.py`.
+`python3 tools/build.py .` dari folder projek (ikon SVG ada dalam fail itu sendiri). Komponen gaya dalam `templates/minimal-kinetic/kit.py`; versi lama (flat berwatak, 3D) ada dalam sejarah git.

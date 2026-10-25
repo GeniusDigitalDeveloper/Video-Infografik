@@ -1,0 +1,68 @@
+# Video-Infografik
+
+Repo for turning the user's voice recordings into 2D **infographic animation** videos for
+TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in Bahasa Melayu.
+
+## The user's standing rules (apply to every video)
+
+1. **Voice only.** Use the user's own voice from the recording; ignore the original visuals.
+   Never replace the voice with TTS.
+2. **No people, no characters, no 3D.** Only 2D infographic: big moving text, icons, cards,
+   charts, counters, timelines. (Rejected so far: flat scenes with characters, 3D cartoon.)
+3. **Clean the voice**: shorten pauses, cut repeated words/phrases and fillers
+   ("aaa", "emm", "eee", "haa", "okey" used as filler). Keep the original voice, no effects.
+4. **Big key-point text** inside the TikTok safe zone (y 200–1330, x 90–990), not full captions.
+5. **Music**: calm, premium, ambient-corporate bed, low under the voice (volume ≈ 0.14).
+6. **SFX subtle, never overdone**: whoosh when text enters, pop when a main point lands,
+   tick when a number counts up, riser before an important reveal.
+7. **Preview first.** Show a draft render (`-q draft`) and wait for approval; render the
+   final quality only when the user says so.
+8. When the user sends a **style reference** (link or video), copy its *style grammar*
+   (palette, type, components, motion, transitions), never its content, logo or layout,
+   and save it as a new template (below).
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `templates/<style>/` | one folder per approved style: `STYLE.md` (the grammar) + `kit.py` (components, icons, motion helpers, project writer) |
+| `pipeline/` | voice pipeline: download, transcribe, pauses, fillers, clean, music (see `pipeline/README.md`) |
+| `<film>/` | one HyperFrames project per video (e.g. `syukur/`); `tools/build.py` holds that film's scenes |
+
+### Style library
+
+| Style | Folder | Status | Example |
+| --- | --- | --- | --- |
+| minimal-kinetic | `templates/minimal-kinetic/` | approved direction (preview stage) | `syukur/` |
+
+Add a row for every new style the user gives.
+
+## Workflow for a new video
+
+1. Download the recording (Drive: `drive.usercontent.google.com/download?id=…&confirm=t`).
+2. `pipeline/`: transcribe → find pauses/repeats → cut → find + cut fillers → clean → music.
+   Save `TRANSKRIP.md` in the film folder.
+3. Scaffold: `npx hyperframes@0.8.198 init <film> --example blank --resolution portrait --non-interactive --skip-transcribe`,
+   copy SFX from the hyperframes media-use bundle into `<film>/assets/sfx/` (whoosh, whoosh-short, pop, click-soft, riser + CREDITS.md),
+   fonts into `<film>/assets/fonts/`.
+4. Write `<film>/tools/build.py` with the chosen template's `kit.py` (`Film`, `scene`, helpers);
+   time every reveal to the spoken word.
+5. `python3 tools/build.py .` → `npx hyperframes check --json` (fix all) → `npx hyperframes snapshot --at …`
+   and look at the frames → draft render to `<film>/preview/` (git-ignored) → send it to the user.
+6. Write `<film>/REVIEW.md` (creative calls, what was measured, weakest parts). Commit and push.
+
+## Adding a new style template
+
+1. Get frames from the reference (uploaded file: `ffmpeg -vf fps=2`; TikTok link: open
+   `https://www.tiktok.com/player/v1/<video_id>` in Playwright and screenshot; yt-dlp is blocked).
+2. Write down the grammar as numbers: palette hex, fonts/weights/sizes, components, layout zone,
+   entrances/transitions, pacing, SFX.
+3. Create `templates/<style>/STYLE.md` + `kit.py` (start from an existing kit), add it to the table above.
+
+## Environment gotchas
+
+- Render on this machine is CPU only: a 2:15 draft takes ~4 min; snapshots are fast.
+- `faster-whisper` + PyAV 19: pass a numpy array, not a path (see `pipeline/transcribe.py`).
+- Whisper never writes fillers; find them acoustically (`pipeline/find_fillers.py`).
+- No HeyGen account: music comes from local MusicGen (`pipeline/musicgen.py`, ~2.5 min / 29 s).
+- GSAP on SVG `<g>` gives wrong transform origins; animate HTML wrappers instead.
