@@ -6,7 +6,7 @@
 .bgfill{position:absolute;inset:0}
 .art{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36;text-shadow:0 3px 14px rgba(255,255,255,0.35)}
+.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
 .hd .w{display:inline-block;position:relative}
 .hd .hi b{position:relative;z-index:1;font-weight:900}
 .hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
@@ -16,16 +16,23 @@
 .badge span{font-weight:900;font-size:36px;color:#1D2B36;margin-top:2px}
 .card{position:absolute;background:#FFFFFF;border-radius:36px;box-shadow:0 14px 0 rgba(0,0,0,0.15)}
 
+#root .bgfill{background:#2C2238}
 #s12-h1 .mk,#s12-h2 .mk{background:#D94A3D}
   </style>
   <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
     <div id="s12-wrap" class="wrap">
+      <div class="bgfill"></div>
+      <svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><path d="M0,1370 Q270,1270 560,1360 Q820,1440 1080,1320 L1080,1920 L0,1920Z" fill="#3A2C45"/><path d="M0,1500 Q300,1400 600,1500 Q860,1580 1080,1480 L1080,1920 L0,1920Z" fill="#2A1F33"/></svg>
+      <div id="s12-scale" class="layer" style="transform-origin:540px 1330px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1330) scale(0.95)"><g class="bob"><rect x="-14" y="-420" width="28" height="420" rx="10" fill="#1D2B36"/><path d="M-110,0 L110,0 L80,-40 L-80,-40Z" fill="#1D2B36"/></g></g></svg></div>
+      <div id="s12-beam" class="layer" style="transform-origin:540px 931px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,931) scale(0.95)"><g class="bob"><rect x="-260" y="-12" width="520" height="24" rx="12" fill="#1D2B36"/><circle cx="0" cy="0" r="26" fill="#F2B33D"/><g transform="translate(-250,0)"><line x1="-70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><line x1="70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><path d="M-100,140 Q0,200 100,140Z" fill="#F2B33D"/><g transform="translate(0,138)"><g transform="scale(0.8)"><path transform="scale(0.8)" d="M0,30 C-70,-20 -60,-80 -18,-80 C-4,-80 0,-66 0,-58 C0,-66 4,-80 18,-80 C60,-80 70,-20 0,30Z" fill="#6FA77F"/></g></g></g><g transform="translate(250,0)"><line x1="-70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><line x1="70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><path d="M-100,140 Q0,200 100,140Z" fill="#F2B33D"/><g transform="translate(0,138)"><g transform="translate(0,-10) scale(0.5)"><path d="M-110,-20 Q-130,-130 -40,-170 Q60,-200 110,-120 Q150,-40 90,0 Q0,30 -110,-20Z" fill="#7C7F8C"/><path d="M-60,-120 Q-20,-150 30,-130" stroke="#5E6170" stroke-width="10" fill="none" stroke-linecap="round"/></g></g></g></g></g></svg></div>
+      <div id="s12-earth" class="layer" style="transform-origin:540px 1301px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1180) scale(0.55)"><g class="bob"><circle cx="0" cy="0" r="220" fill="#4F8FC0"/><path d="M-150,-120 Q-90,-170 -40,-130 Q-10,-90 -60,-60 Q-120,-40 -150,-120Z M20,-170 Q90,-180 140,-120 Q160,-60 110,-50 Q60,-90 20,-170Z M-120,30 Q-60,10 -30,60 Q-20,130 -80,160 Q-140,120 -120,30Z M40,20 Q120,0 170,60 Q150,140 70,150 Q30,90 40,20Z" fill="#9CC9A6"/><circle cx="0" cy="0" r="220" fill="none" stroke="#1D2B36" stroke-opacity="0.18" stroke-width="10"/></g></g></svg></div>
+      <div id="s12-rock" class="layer" style="transform-origin:540px 1080px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1080) scale(0.8)"><g class="bob"><path d="M-110,-20 Q-130,-130 -40,-170 Q60,-200 110,-120 Q150,-40 90,0 Q0,30 -110,-20Z" fill="#7C7F8C"/><path d="M-60,-120 Q-20,-150 30,-130" stroke="#5E6170" stroke-width="10" fill="none" stroke-linecap="round"/></g></g></svg></div>
       <div id="s12-h1" class="hd" style="font-size:110px;top:230px;color:#FFF4E0;"><span class="w">Balasan</span> <span class="w">dosa</span> <span class="w">di</span> <span class="w hi"><i class="mk"></i><b>AKHIRAT</b></span></div><div id="s12-h2" class="hd" style="font-size:110px;top:230px;color:#FFF4E0;"><span class="w">atau</span> <span class="w hi"><i class="mk"></i><b>DIUJI</b></span> <span class="w">di</span> <span class="w">dunia</span></div>
     </div>
   </div>
   <script>
 const SID = "s12";
-const T0 = 96.4;
+const T0 = 96.05;
 
 const tl = gsap.timeline({ paused: true });
 const at = (t) => Math.max(0, t - T0);
@@ -58,17 +65,17 @@ const H = {
 };
 
 
+// scene entrance
+tl.fromTo("#s12-wrap", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }, 0);
 H.words("#s12-h1", 96.55, "blur", 98.65);
-
-
-H.out("#s12-h1", 99.15);
+H.popB("#s12-scale", 96.9, 0.6); H.pop("#s12-beam", 97.0, 0.5);
+tl.to("#s12-beam", { rotation: 12, duration: 1.2, ease: "bounce.out" }, at(97.6));
+H.out("#s12-h1", 99.15); tl.to("#s12-scale", { opacity: 0, duration: 0.25 }, at(99.15)); tl.to("#s12-beam", { opacity: 0, duration: 0.25 }, at(99.15));
 H.words("#s12-h2", 99.3, "pop", 101.8);
-
-
-
-
-// leave with the camera whip
-tl.to("#s12-wrap", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 7.97);
+H.pop("#s12-earth", 99.6, 0.5);
+H.drop("#s12-rock", 101.75);
+tl.to("#s12-earth", { scaleY: 0.88, duration: 0.2, ease: "power2.out" }, at(102.2));
+tl.to("#s12-earth", { scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.4)" }, at(102.4));
 
 window.__timelines["s12"] = tl;
   </script>

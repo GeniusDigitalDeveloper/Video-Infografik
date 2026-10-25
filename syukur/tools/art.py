@@ -249,3 +249,59 @@ def thought(content):
 # small HTML icons (viewBox -100 -100 200 200)
 def icon(body, vb="-100 -140 200 200"):
     return f'<svg viewBox="{vb}" width="150" height="150">{body}</svg>'
+
+
+# ---------------------------------------------------------------- infographic icons (no people)
+def eye(open_=True, iris=C["teal2"]):
+    if not open_:
+        return (f'<path d="M-120,0 Q0,90 120,0" fill="none" stroke="{C["ink"]}" stroke-width="16" stroke-linecap="round"/>'
+                + "".join(f'<path d="M{x},{y} l{dx},{dy}" stroke="{C["ink"]}" stroke-width="12" stroke-linecap="round"/>'
+                          for x, y, dx, dy in ((-80, 30, -20, 34), (-28, 44, -6, 38), (28, 44, 6, 38), (80, 30, 20, 34))))
+    return (f'<path d="M-130,0 Q0,-120 130,0 Q0,120 -130,0Z" fill="{C["white"]}" stroke="{C["ink"]}" stroke-width="12"/>'
+            f'<circle cx="18" cy="0" r="52" fill="{iris}"/><circle cx="18" cy="0" r="24" fill="{C["ink"]}"/>'
+            f'<circle cx="34" cy="-16" r="10" fill="{C["white"]}"/>')
+
+
+def binoculars():
+    return (f'<rect x="-150" y="-70" width="120" height="150" rx="40" fill="{C["ink"]}"/>'
+            f'<rect x="30" y="-70" width="120" height="150" rx="40" fill="{C["ink"]}"/>'
+            f'<rect x="-40" y="-40" width="80" height="60" rx="14" fill="#2E3E4E"/>'
+            f'<circle cx="-90" cy="60" r="50" fill="{C["blue"]}" stroke="{C["ink"]}" stroke-width="12"/>'
+            f'<circle cx="90" cy="60" r="50" fill="{C["blue"]}" stroke="{C["ink"]}" stroke-width="12"/>'
+            f'<circle cx="-105" cy="45" r="13" fill="{C["white"]}" opacity="0.8"/><circle cx="75" cy="45" r="13" fill="{C["white"]}" opacity="0.8"/>')
+
+
+def mosque(col=C["teal2"], dome=C["gold"]):
+    return (f'<rect x="-120" y="-150" width="240" height="150" rx="10" fill="{col}"/>'
+            f'<path d="M-95,-150 Q-95,-290 0,-300 Q95,-290 95,-150Z" fill="{dome}"/>'
+            f'<rect x="-4" y="-345" width="8" height="50" fill="{dome}"/>'
+            f'<g transform="translate(0,-360)">{crescent(dome, 18)}</g>'
+            f'<rect x="150" y="-260" width="44" height="260" rx="8" fill="{col}"/><path d="M146,-260 L172,-310 L198,-260Z" fill="{dome}"/>'
+            f'<path d="M-30,0 L-30,-70 Q0,-105 30,-70 L30,0Z" fill="{C["cream"]}"/>'
+            + "".join(f'<path d="M{x},-90 L{x},-120 Q{x+15},-138 {x+30},-120 L{x+30},-90Z" fill="{C["cream"]}"/>' for x in (-95, 65)))
+
+
+def two_hearts():
+    return (f'<g transform="translate(-38,10) scale(1.05) rotate(-12)">{heart(C["coral"])}</g>'
+            f'<g transform="translate(40,-4) scale(0.95) rotate(12)">{heart(C["red"])}</g>')
+
+
+def heart_half(side, col=C["red"]):
+    if side == "L":
+        return f'<path d="M0,30 C-70,-20 -60,-80 -18,-80 C-4,-80 0,-66 0,-58 L-12,-30 L6,-8 L-10,12Z" fill="{col}"/>'
+    return f'<path d="M0,-58 C0,-66 4,-80 18,-80 C60,-80 70,-20 0,30 L10,12 L-6,-8 L12,-30Z" fill="{col}"/>'
+
+
+def check_badge(col=C["gold"]):
+    return (f'<circle r="150" fill="{col}"/><circle r="122" fill="none" stroke="{C["white"]}" stroke-width="10" stroke-dasharray="14 12"/>'
+            f'<path d="M-62,4 L-16,50 L70,-52" fill="none" stroke="{C["white"]}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def pin(col=C["coral"]):
+    return (f'<path d="M0,0 C-10,-26 -44,-50 -44,-86 A44,44 0 1,1 44,-86 C44,-50 10,-26 0,0Z" fill="{col}"/>'
+            f'<circle cx="0" cy="-86" r="17" fill="{C["white"]}"/>')
+
+
+def emblem():
+    return (f'<circle r="190" fill="{C["gold2"]}" opacity="0.25"/><circle r="150" fill="{C["teal2"]}" stroke="{C["gold"]}" stroke-width="12"/>'
+            f'<g transform="translate(-22,0)">{crescent(C["gold"], 92)}</g><g transform="translate(58,-40)">{star4(C["gold2"], 34)}</g>')
