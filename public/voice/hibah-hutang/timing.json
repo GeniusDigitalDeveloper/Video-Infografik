@@ -1,0 +1,98 @@
+{
+  "voiceId": "nPczCjzI2devNBz1zQrb",
+  "modelId": "eleven_multilingual_v2",
+  "scenes": [
+    {
+      "hash": "2e797fc0308b",
+      "text": "Arwah tinggalkan hutang. Boleh ke guna harta hibah? Sebenarnya jawapannya...",
+      "audio": "voice/hibah-hutang/scene-1.mp3",
+      "duration": 5.062,
+      "captions": [
+        {
+          "text": "Arwah tinggalkan hutang.",
+          "at": 0
+        },
+        {
+          "text": "Boleh ke guna harta hibah?",
+          "at": 1.695
+        },
+        {
+          "text": "Sebenarnya jawapannya...",
+          "at": 3.274
+        }
+      ]
+    },
+    {
+      "hash": "aaf46ebe1b86",
+      "text": "Hutang dibayar dari harta pusaka arwah sebelum harta dibahagi kepada waris.",
+      "audio": "voice/hibah-hutang/scene-2.mp3",
+      "duration": 4.551,
+      "captions": [
+        {
+          "text": "Hutang dibayar dari harta pusaka arwah",
+          "at": 0
+        },
+        {
+          "text": "sebelum harta dibahagi kepada waris.",
+          "at": 2.45
+        }
+      ]
+    },
+    {
+      "hash": "35917791bf91",
+      "text": "Hibah yang sempurna semasa hidup sudah jadi milik penerima. Pemiutang tak boleh tuntut harta itu.",
+      "audio": "voice/hibah-hutang/scene-3.mp3",
+      "duration": 6.641,
+      "captions": [
+        {
+          "text": "Hibah yang sempurna semasa hidup",
+          "at": 0
+        },
+        {
+          "text": "sudah jadi milik penerima.",
+          "at": 2.218
+        },
+        {
+          "text": "Pemiutang tak boleh tuntut harta itu.",
+          "at": 4.249
+        }
+      ]
+    },
+    {
+      "hash": "566fad4fb25c",
+      "text": "Waris tak wajib guna harta sendiri, tapi sangat digalakkan membantu supaya hutang arwah selesai.",
+      "audio": "voice/hibah-hutang/scene-4.mp3",
+      "duration": 6.269,
+      "captions": [
+        {
+          "text": "Waris tak wajib guna harta sendiri,",
+          "at": 0
+        },
+        {
+          "text": "tapi sangat digalakkan membantu",
+          "at": 2.519
+        },
+        {
+          "text": "supaya hutang arwah selesai.",
+          "at": 4.493
+        }
+      ]
+    },
+    {
+      "hash": "4e736a5d2d00",
+      "text": "Rujuk peguam syarie atau perunding hibah. Follow untuk info pusaka seterusnya!",
+      "audio": "voice/hibah-hutang/scene-5.mp3",
+      "duration": 4.737,
+      "captions": [
+        {
+          "text": "Rujuk peguam syarie atau perunding hibah.",
+          "at": 0
+        },
+        {
+          "text": "Follow untuk info pusaka seterusnya!",
+          "at": 2.67
+        }
+      ]
+    }
+  ]
+}

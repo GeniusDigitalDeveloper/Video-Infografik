@@ -29,8 +29,19 @@ export type SceneSpec = {
   titleItalic?: string;
   visual: Visual;
   captions: Caption[];
-  // Tempoh babak dalam saat.
+  // Tempoh babak dalam saat. Bila ada suara latar, dikira semula dari audio.
   duration: number;
+  // Teks suara latar. Kosong = gabungan teks sari kata.
+  voice?: string;
+  // Diisi automatik dari public/voice/<slug>/timing.json.
+  audio?: string;
+};
+
+// Output scripts/voiceover.ts: satu entri setiap babak, masa dalam saat dari mula audio.
+export type VoiceTiming = {
+  voiceId: string;
+  modelId: string;
+  scenes: { hash: string; text: string; audio: string; duration: number; captions: Caption[] }[];
 };
 
 export type VideoSpec = {

@@ -1,9 +1,10 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Html5Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TornPaper } from "./components/TornPaper";
 import { CaptionPill, Headline, Kicker, SceneNumber } from "./components/Text";
 import { colors } from "./theme";
 import type { SceneSpec } from "./types";
+import { VOICE_LEAD } from "./voice";
 import { VisualView } from "./visuals/Visuals";
 
 export const CARD = { left: 50, top: 300, width: 980, height: 1050 };
@@ -39,6 +40,11 @@ export const Scene: React.FC<{ scene: SceneSpec; index: number; durationInFrames
 
   return (
     <>
+      {scene.audio && (
+        <Sequence from={Math.round(VOICE_LEAD * fps)} name="Suara">
+          <Html5Audio src={staticFile(scene.audio)} />
+        </Sequence>
+      )}
       <div
         style={{
           position: "absolute",

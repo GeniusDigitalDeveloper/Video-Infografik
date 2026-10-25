@@ -4,6 +4,7 @@ import { Infografik, totalFrames } from "./Infografik";
 import { VIDEO } from "./theme";
 import type { VideoSpec } from "./types";
 import { videos } from "./videos";
+import { withVoice } from "./voice";
 
 // Setiap video dalam src/videos/index.ts didaftarkan sebagai satu komposisi (id = nama render).
 export const RemotionRoot: React.FC = () => (
@@ -18,9 +19,10 @@ export const RemotionRoot: React.FC = () => (
         fps={VIDEO.fps}
         durationInFrames={totalFrames(v.scenes)}
         defaultProps={v}
-        calculateMetadata={({ props }: { props: VideoSpec }) => ({
-          durationInFrames: totalFrames(props.scenes),
-        })}
+        calculateMetadata={async ({ props }: { props: VideoSpec }) => {
+          const voiced = await withVoice(props);
+          return { durationInFrames: totalFrames(voiced.scenes), props: voiced };
+        }}
       />
     ))}
   </>

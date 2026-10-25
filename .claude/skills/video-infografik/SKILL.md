@@ -19,7 +19,16 @@ jangan ubah komponen kecuali pengguna minta gaya baru.
 2. **Tulis data** dalam `src/videos/<slug>.ts` (ikut `src/videos/hibah-hutang.ts`)
    dan daftarkan dalam `src/videos/index.ts`. `id` = slug = nama komposisi.
 3. **Semak jenis:** `npm run typecheck`
-4. **Semak frame pegun** sebelum render penuh (render penuh ambil masa ~5 minit
+4. **Jana suara latar** (ElevenLabs, key `ELEVENLABS_API_KEY` sudah ada dalam environment):
+   ```bash
+   npm run voiceover -- <slug>
+   ```
+   Naratif setiap babak = medan `voice`, atau gabungan teks `captions` jika
+   `voice` kosong. Skrip ini simpan MP3 dan `timing.json` dalam
+   `public/voice/<slug>/`, kemudian tempoh babak dan masa sari kata diselaraskan
+   dengan suara secara automatik. Babak yang tak berubah tidak dijana semula.
+   Commit fail suara supaya render semula tak guna kuota.
+5. **Semak frame pegun** sebelum render penuh (render penuh ambil masa ~5 minit
    bagi 30 saat):
    ```bash
    npx remotion still <slug> out/f100.png --frame=100
@@ -27,13 +36,13 @@ jangan ubah komponen kecuali pengguna minta gaya baru.
    Ambil satu frame lewat setiap babak (babak N bermula pada jumlah tempoh babak
    sebelumnya × 30 − 12 × N frame). Buka gambar dan semak teks tak terkeluar
    kad, sari kata tak lebih 2 baris, dan watak tak bertindih tajuk.
-5. **Render:**
+6. **Render:**
    ```bash
    npx remotion render <slug> out/<slug>.mp4
    ```
-6. **Hantar MP4 kepada pengguna** (SendUserFile). Folder `out/` ada dalam
+7. **Hantar MP4 kepada pengguna** (SendUserFile). Folder `out/` ada dalam
    `.gitignore`, jadi jangan commit MP4.
-7. **Posting:** guna template "MCP" dalam repo `Video-Claude`. Ia jadualkan ke
+8. **Posting:** guna template "MCP" dalam repo `Video-Claude`. Ia jadualkan ke
    kelima-lima platform melalui Metricool. Video perlu link awam yang boleh
    dimuat turun terus.
 
@@ -71,8 +80,18 @@ tambah jenis baru dalam `Visual` (`src/types.ts`) dan `VisualView`
 (`src/visuals/Visuals.tsx`), atau prop baru dalam `src/components/Props.tsx`.
 Lukis dengan bentuk asas SVG dan palet sedia ada supaya gaya kekal sama.
 
-## Suara latar (belum disambung)
+## Suara latar
 
-Sekarang video tiada suara, cuma sari kata. Bila `ELEVENLABS_API_KEY` ada dalam
-environment, suara boleh dijana dan masa `captions` diselaraskan dengan audio.
-Jangan minta pengguna tampal key dalam chat.
+- Suara lalai: **Brian** (suara bawaan ElevenLabs). Akaun pengguna pelan free,
+  jadi API hanya benarkan suara bawaan.
+- Suara Melayu **Faizal** (`Wc6X61hTD7yucJMheuLN`) ada dalam akaun, tetapi perlu
+  pelan berbayar. Bila pengguna sudah naik taraf, guna
+  `ELEVENLABS_VOICE_ID=Wc6X61hTD7yucJMheuLN npm run voiceover -- <slug>` atau
+  tukar `VOICE_ID` lalai dalam `scripts/voiceover.ts`.
+- Pelan free ElevenLabs: kuota 10,000 aksara sebulan (~400 aksara setiap video).
+  Lesen pelan free tidak termasuk penggunaan komersial.
+- Ejaan memberi kesan kepada sebutan. Kalau sebutan salah, isi medan `voice`
+  dengan ejaan fonetik dan biarkan `captions` dengan ejaan betul.
+- Video tanpa suara: jangan jalankan `voiceover`. Tempoh dan masa sari kata
+  diambil dari data.
+- Jangan minta pengguna tampal key dalam chat.
