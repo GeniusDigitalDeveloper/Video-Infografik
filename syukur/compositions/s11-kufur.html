@@ -6,7 +6,7 @@
 .bgfill{position:absolute;inset:0}
 .art{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
+.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36;text-shadow:0 3px 14px rgba(255,255,255,0.35)}
 .hd .w{display:inline-block;position:relative}
 .hd .hi b{position:relative;z-index:1;font-weight:900}
 .hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
@@ -16,21 +16,16 @@
 .badge span{font-weight:900;font-size:36px;color:#1D2B36;margin-top:2px}
 .card{position:absolute;background:#FFFFFF;border-radius:36px;box-shadow:0 14px 0 rgba(0,0,0,0.15)}
 
-#root .bgfill{background:#241A2B}
 #s11-h1 .mk{background:#D94A3D}
   </style>
   <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
     <div id="s11-wrap" class="wrap">
-      <div class="bgfill"></div>
-      <svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><rect id="s11-flash" width="1080" height="1920" fill="#FFFFFF" opacity="0"/><path d="M0,1370 Q270,1270 560,1360 Q820,1440 1080,1320 L1080,1920 L0,1920Z" fill="#3A2C45"/><path d="M0,1500 Q300,1400 600,1500 Q860,1580 1080,1480 L1080,1920 L0,1920Z" fill="#2A1F33"/></svg>
-      <div id="s11-storm" class="layer" style="transform-origin:540px 830px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,830) scale(1.05)"><g class="bob"><g transform="scale(1.6)"><circle cx="-60" cy="0" r="46" fill="#4A3F57"/><circle cx="0" cy="-26" r="62" fill="#4A3F57"/><circle cx="64" cy="0" r="48" fill="#4A3F57"/><rect x="-106" y="0" width="216" height="46" rx="23" fill="#4A3F57"/></g><path id="s11-bolt" d="M-10,60 L-60,170 L-10,170 L-40,280 L60,130 L6,130 L36,60Z" fill="#F2B33D"/><path d="M-140,80 l-18,46" stroke="#8FA7C9" stroke-width="7" stroke-linecap="round"/><path d="M-100,100 l-18,46" stroke="#8FA7C9" stroke-width="7" stroke-linecap="round"/><path d="M80,80 l-18,46" stroke="#8FA7C9" stroke-width="7" stroke-linecap="round"/><path d="M120,100 l-18,46" stroke="#8FA7C9" stroke-width="7" stroke-linecap="round"/><path d="M160,80 l-18,46" stroke="#8FA7C9" stroke-width="7" stroke-linecap="round"/></g></g></svg></div>
-      <div id="s11-me" class="layer" style="transform-origin:760px 1380px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(760,1380) scale(0.85)"><g class="bob"><rect x="-34" y="-152" width="30" height="150" rx="15" fill="#1D2B36"/><rect x="4" y="-152" width="30" height="150" rx="15" fill="#1D2B36"/><ellipse cx="-22" cy="-4" rx="26" ry="11" fill="#1D2B36"/><ellipse cx="22" cy="-4" rx="26" ry="11" fill="#1D2B36"/><path d="M-64,-140 Q-70,-292 0,-296 Q70,-292 64,-140 Z" fill="#B9C2C9"/><path d="M-58,-268 Q-84,-205 -74,-150" fill="none" stroke="#B9C2C9" stroke-width="26" stroke-linecap="round"/><circle cx="-74" cy="-146" r="15" fill="#F1C79E"/><path d="M58,-268 Q84,-205 74,-150" fill="none" stroke="#B9C2C9" stroke-width="26" stroke-linecap="round"/><circle cx="74" cy="-146" r="15" fill="#F1C79E"/><rect x="-13" y="-312" width="26" height="24" fill="#F1C79E"/><circle cx="0" cy="-346" r="46" fill="#F1C79E"/><rect x="-42" y="-404" width="84" height="38" rx="10" fill="#FFFFFF"/><rect x="-42" y="-378" width="84" height="8" fill="#E6DCC8"/></g></g></svg></div>
       <div id="s11-h1" class="hd" style="font-size:100px;top:230px;color:#FFF4E0;"><span class="w">Kalau</span> <span class="w hi"><i class="mk"></i><b>KUFUR…</b></span></div><div id="s11-k" class="sub" style="top:390px;font-size:60px;color:#FFF4E0">ketahuilah, azab Allah</div><div id="s11-big" class="sub" style="top:470px;font-size:104px;font-weight:900;color:#FF7A66">SANGAT PEDIH</div><div id="s11-s" class="sub" style="top:600px;font-size:46px;color:#C9BBD6">Kita kena tahu.</div>
     </div>
   </div>
   <script>
 const SID = "s11";
-const T0 = 87.7;
+const T0 = 88.05;
 
 const tl = gsap.timeline({ paused: true });
 const at = (t) => Math.max(0, t - T0);
@@ -63,19 +58,19 @@ const H = {
 };
 
 
-// scene entrance
-tl.fromTo("#s11-wrap", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 0);
 H.words("#s11-h1", 88.75, "pop", 88.95);
-H.rise("#s11-storm", 88.4, 0.8);
-H.popB("#s11-me", 88.6, 0.5);
-tl.to("#s11-me", { scale: 0.92, duration: 0.6, ease: "power2.out" }, at(91.7));
+
+
+
 H.words("#s11-k", 90.9, "line");
 tl.fromTo("#s11-big", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, at(92.45));
-tl.fromTo("#s11-bolt", { opacity: 0 }, { opacity: 1, duration: 0.05, yoyo: true, repeat: 5 }, at(92.45));
-tl.fromTo("#s11-flash", { opacity: 0 }, { opacity: 0.35, duration: 0.05, yoyo: true, repeat: 1 }, at(92.45));
+
+
 H.shake("#s11-big", 92.75);
 H.rise("#s11-s", 93.6, 0.5);
-H.drift("#s11-storm .bob", 88.4, 96.8, -40);
+
+// leave with the camera whip
+tl.to("#s11-wrap", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 8.17);
 
 window.__timelines["s11"] = tl;
   </script>

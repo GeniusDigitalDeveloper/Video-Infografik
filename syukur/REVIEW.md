@@ -2,9 +2,10 @@
 
 ## Keputusan kreatif
 - **Sumber**: suara asal sahaja (visual video asal tidak digunakan). 1080×1920, 30 fps, 2:15.6.
-- **Gaya**: flat illustration (pilihan saya, kerana gaya dalam brief dibiarkan kosong). Watak tanpa wajah (faceless), lazim untuk kandungan dakwah. Palet: krim #FFF4E0, teal #13534F, emas #F2B33D, koral #E8664A, malam #10233F. Fon Nunito 900 (bundled) + Amiri (Arab, `assets/fonts`).
+- **Gaya**: kartun 3D (ditukar daripada flat 2D atas permintaan). Satu dunia Three.js (`compositions/s00-stage.html`, sumber `tools/stage.js`) di bawah semua teks: watak chibi kepala besar dengan mata, pipi dan senyuman; prop 3D lembut (rumah, kereta, syiling, hadiah, neraca, glob, rehal + Al-Quran, bulan sabit, tanglung, jam pasir, pintu syurga); cahaya hangat + rim light, bayang lembut di bawah objek, kabus ke langit. Palet: krim #FFF4E0, teal #13534F, emas #F2B33D, koral #E8664A, malam #10233F. Fon Nunito 900 + Amiri (Arab, `assets/fonts`).
+- **Seni bina**: `s00` (3D, sepanjang filem) + `s01`–`s16` (teks/chip sahaja, lutsinar). Objek 3D diletak ikut koordinat skrin supaya selari dengan susun atur teks.
 - **Struktur**: 16 babak ikut isi ceramah (lihat jadual). Teks besar ikut poin utama, bukan sari kata penuh.
-- **Peralihan**: iris, whip, wipe-up dan blur bergilir; setiap babak bertindih 0.35 s supaya tiada bingkai kosong.
+- **Peralihan**: kamera "whip pan" 3D + blur pada setiap potongan babak, teks lama kabur keluar; whoosh pada puncak whip.
 - **Safe zone TikTok**: semua teks antara y 200–1330 px dan x 90–990 px; bawah 1330 px hanya bukit/hiasan.
 
 | Babak | Masa | Poin di skrin |
@@ -33,14 +34,14 @@
 - **Bunyi diukur, bukan didengar.** Semak sendiri baki muzik/SFX dalam preview.
 
 ## Diukur
-- `hyperframes check`: 0 ralat. Lint, runtime, layout, kontras: bersih.
-- Amaran yang dikekalkan: `line_unread` pada baris senarai semak s04 (Rumah besar / Kereta mewah / Gaji tinggi / Segalanya…). Baris ini kelihatan ~2 s; alat semakan mengira tanda ✗ yang menutupnya sebagai "hilang". Disengajakan.
+- `hyperframes check`: 0 ralat; kontras teks lulus.
+- Amaran dikekalkan: `composition_file_too_large` (s00-stage ~670 baris; sumber sebenar ialah `tools/stage.js`), `dead_stretch` 0.45–4.3 s (pemeriksa tak nampak gerakan dalam kanvas 3D; watak bernafas/berkelip di situ), mesej prestasi WebGL ReadPixels (render tanpa GPU).
 
 ## Paling lemah / boleh diperbaiki
-- Ilustrasi agak kecil berbanding bingkai dalam s05, s09 dan s13 (ruang kosong antara tajuk dan watak).
-- Neraca (s03, s12): piring ikut condong bersama palang (tidak tergantung tegak).
+- Watak dibina daripada bentuk asas (sfera/kapsul), tiada animasi jalan atau mulut bercakap; gaya "mainan" bukan Pixar penuh.
+- Tanah dan bukit masih ringkas; batu laluan di s14 kecil.
 - Muzik MusicGen berkualiti "cukup"; muzik sebenar (HeyGen catalog atau trek sendiri) akan lebih baik.
 
 ## Cara jana semula
-`tools/build.py` menjana `index.html` + `compositions/*.html` (jika diedit di Studio, jangan jalankan semula, nanti edit tertimpa).
-`python3 tools/build.py .` dari folder projek (perlukan `tools/art.py`).
+`tools/build.py` menjana `index.html` + `compositions/*.html` (termasuk `s00-stage.html` daripada `tools/stage.js`). Jika diedit di Studio, jangan jalankan semula, nanti edit tertimpa.
+`python3 tools/build.py .` dari folder projek (perlukan `tools/art.py`, sisa versi 2D yang masih diimport).

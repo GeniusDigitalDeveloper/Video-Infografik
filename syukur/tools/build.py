@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from art import *  # noqa
 
 P = sys.argv[1]
-OVER = 0.35
+OVER = 0.0
 END = 135.6
 W, H = 1080, 1920
 
@@ -41,7 +41,7 @@ BASE_CSS = """
 .bgfill{position:absolute;inset:0}
 .art{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
+.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36;text-shadow:0 3px 14px rgba(255,255,255,0.35)}
 .hd .w{display:inline-block;position:relative}
 .hd .hi b{position:relative;z-index:1;font-weight:900}
 .hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
@@ -102,7 +102,7 @@ scene("hook", C["cream"],
       place("s01-me", 440, 1400, person(shirt=C["teal2"], pose="look"), s=1.1) +
       place("s01-think", 640, 760, thought(f'<g transform="translate(-50,30) scale(0.8)">{coins(4)}</g><g transform="translate(60,40) scale(0.55)">{car(C["gold"])}</g>'), s=0.85),
       html=headline("s01-h1", "Kenapa tak pernah rasa *CUKUP?*", size=104, top=230) +
-      f'<div id="s01-sub" class="sub" style="top:590px;font-size:54px;color:{C["coral"]}">Asyik pandang rezeki orang…</div>',
+      f'<div id="s01-sub" class="sub" style="top:590px;font-size:54px;color:#B83E22">Asyik pandang rezeki orang…</div>',
       js="""
 tl.fromTo("#s01-h1", { scale: 0.94 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
 H.words("#s01-h1", 0, "none", 4.35);
@@ -115,10 +115,10 @@ H.drift("#s01-cloud", 0, 9.9, 90);
 # frame 0: headline words fully visible (words "none" mode -> set visible)
 
 # ---------------------------------------------------------------- S02 nampak
-B2 = [("s02-b1", f'<g transform="translate(0,20) scale(0.52)">{house(C["white"], C["coral"])}</g>', "Rumah", 220, 830, 12.1),
-      ("s02-b2", f'<g transform="translate(0,25) scale(0.8)">{family()}</g>', "Keluarga", 830, 830, 12.9),
-      ("s02-b3", f'<g transform="translate(0,-40) scale(1.25)">{heart()}</g>', "Kesihatan", 220, 1110, 14.1),
-      ("s02-b4", f'<g transform="translate(0,-10) scale(0.85)">{bowl()}</g>', "Rezeki", 830, 1110, 15.0)]
+B2 = [("s02-b1", "", "Rumah", 220, 990, 12.1),
+      ("s02-b2", "", "Keluarga", 840, 1030, 12.9),
+      ("s02-b3", "", "Kesihatan", 220, 1215, 14.1),
+      ("s02-b4", "", "Rezeki", 840, 1255, 15.0)]
 scene("nampak", "#EAF4E4",
       svg=hills(C["sage"], C["sage2"]) +
       place("s02-me", 540, 1390, person(shirt=C["teal2"], pose="look"), s=0.95) +
@@ -126,12 +126,12 @@ scene("nampak", "#EAF4E4",
             f'<g transform="translate(-95,50) scale(0.55)">{car(C["red"])}</g><g transform="translate(95,40) scale(0.85)">{coins(3)}</g>', s=0.85),
       html=headline("s02-h1", "Kita tak nampak apa yang *KITA ADA*", size=96, top=230) +
       headline("s02-h2", "Tapi asyik tengok milik *ORANG*", size=96, top=230) +
-      "".join(badge(b, body, lab, x, y) for b, body, lab, x, y, _ in B2),
+      "".join(f'<div id="{b}" class="chip" style="left:{x-110}px;top:{y}px;width:220px;text-align:center;background:#FFFFFF;color:#1D2B36;font-size:36px">{lab}</div>' for b, body, lab, x, y, _ in B2),
       js="""
 H.enter("whip");
 H.words("#s02-h1", 9.85, "blur", 11.15);
 H.popB("#s02-me", 9.9, 0.5); H.bob("#s02-me .bob", 10.4, 20.9, 5, 1.8);
-H.pop("#s02-b1", 12.1); H.pop("#s02-b2", 12.9); H.pop("#s02-b3", 14.1); H.pop("#s02-b4", 15.0);
+H.pop("#s02-b1", 12.25); H.pop("#s02-b2", 13.05); H.pop("#s02-b3", 14.25); H.pop("#s02-b4", 15.15);
 H.out("#s02-h1", 17.45);
 H.words("#s02-h2", 17.6, "pop", 20.28);
 H.dim("#s02-b1", 17.7); H.dim("#s02-b2", 17.7); H.dim("#s02-b3", 17.7); H.dim("#s02-b4", 17.7);
@@ -296,7 +296,7 @@ scene("syukursaja", C["teal"],
       html=f'<div id="s09-k" class="sub" style="top:230px;font-size:62px;color:{C["cream"]}">Apa yang Allah bagi…</div>' +
       f'<div id="s09-big" class="sub" style="top:330px;font-size:170px;font-weight:900;letter-spacing:-0.02em;color:{C["gold"]};line-height:1">SYUKUR</div>' +
       f'<div id="s09-saja" class="sub" style="top:510px;font-size:96px;font-weight:900;color:{C["cream"]}">SAJA.</div>' +
-      f'<div id="s09-s" class="sub" style="top:650px;font-size:48px;color:{C["sage"]}">Kita kena syukur.</div>',
+      f'<div id="s09-s" class="sub" style="top:650px;font-size:52px;font-weight:900;color:{C["cream"]}">Kita kena syukur.</div>',
       js="""
 H.enter("iris");
 H.words("#s09-k", 74.0, "line");
@@ -409,10 +409,10 @@ tl.to("#s13-hg", { rotation: 180, duration: 0.6, ease: "power2.inOut" }, at(111.
 """, sfx=[("pop", 104.82, 0.35), ("pop", 106.12, 0.3), ("pop", 106.52, 0.3), ("pop", 108.52, 0.4), ("pop", 110.92, 0.4)])
 
 # ---------------------------------------------------------------- S14 masa
-NODES = [("s14-n1", 230, 1230, hourglass(), 0.55, "Masa hadapan", 114.4),
-         ("s14-n2", 540, 1010, f'<g transform="translate(0,-90)"><rect x="-80" y="-70" width="160" height="150" rx="16" fill="{C["white"]}"/><rect x="-80" y="-70" width="160" height="40" rx="12" fill="{C["coral"]}"/>'
+NODES = [("s14-n1", 240, 1230, hourglass(), 0.55, "Masa hadapan", 114.4),
+         ("s14-n2", 560, 1010, f'<g transform="translate(0,-90)"><rect x="-80" y="-70" width="160" height="150" rx="16" fill="{C["white"]}"/><rect x="-80" y="-70" width="160" height="40" rx="12" fill="{C["coral"]}"/>'
           f'<text y="50" font-family="Nunito" font-weight="900" font-size="80" fill="{C["ink"]}" text-anchor="middle">7</text></g>', 0.9, "Akan datang", 115.6),
-         ("s14-n3", 820, 900, gate(), 0.58, "Syurga", 116.8)]
+         ("s14-n3", 810, 900, gate(), 0.58, "Syurga", 116.8)]
 path_d = "M110,1300 C300,1290 300,1120 540,1080 C760,1040 740,920 960,900"
 scene("masa", "#FDE7C8",
       svg=f'<defs><radialGradient id="s14-g" cx="80%" cy="40%" r="70%"><stop offset="0" stop-color="#FFF4E0"/><stop offset="1" stop-color="#F7CFA0"/></radialGradient></defs>'
@@ -421,8 +421,8 @@ scene("masa", "#FDE7C8",
       "".join(place(i, x, y, b, s=s) for i, x, y, b, s, _, _ in NODES),
       html=f'<div id="s14-k" class="sub" style="top:230px;font-size:62px;color:{C["ink"]}">Mungkin Allah beri…</div>' +
       headline("s14-h1", "di masa hadapan, atau dalam *SYURGA*", size=86, top=320) +
-      "".join(f'<div id="{i}-l" class="chip" style="left:{x-150}px;top:{y+20}px;width:300px;text-align:center;background:{C["white"]};color:{C["ink"]};font-size:38px">{lab}</div>'
-              for i, x, y, b, s, lab, _ in NODES),
+      "".join(f'<div id="{i}-l" class="chip" style="left:{x-150}px;top:{ly}px;width:300px;text-align:center;background:{C["white"]};color:{C["ink"]};font-size:38px">{lab}</div>'
+              for (i, x, y, b, s, lab, _), ly in zip(NODES, (1075, 965, 1100))),
       css="#s14-n3-l{background:#F2B33D!important}",
       js="""
 H.enter("whip");
@@ -466,8 +466,8 @@ scene("penutup", C["teal"],
       headline("s16-h1", "memberi *MANFAAT*", size=92, top=320, color=C["cream"]) +
       f'<div id="s16-k2" class="sub" style="top:470px;font-size:58px;color:{C["cream"]}">&amp; menambah rasa</div>' +
       f'<div id="s16-big" class="sub" style="top:560px;font-size:190px;font-weight:900;letter-spacing:-0.02em;color:{C["gold"]};line-height:1">SYUKUR</div>' +
-      f'<div id="s16-ins" class="sub" style="top:790px;font-size:54px;color:{C["sage"]}">InsyaAllah.</div>',
-      css="#s16-h1 .mk{background:#E8664A}",
+      f'<div id="s16-ins" class="sub" style="top:790px;font-size:56px;font-weight:900;color:{C["cream"]}">InsyaAllah.</div>',
+      css="#s16-h1 .mk{background:#E8664A} #s16-wrap .sub,#s16-wrap .hd{text-shadow:0 3px 16px rgba(8,40,36,0.75)}",
       js="""
 H.enter("iris");
 H.words("#s16-k", 124.2, "line");
@@ -501,7 +501,7 @@ for i, sc in enumerate(SCENES):
     sid = f"s{i+1:02d}"
     real = STARTS[i]
     hstart = 0 if i == 0 else round(real - OVER, 3)
-    nxt = STARTS[i + 1] + 0.2 if i + 1 < len(SCENES) else END
+    nxt = STARTS[i + 1] if i + 1 < len(SCENES) else END
     hdur = round(nxt - hstart, 3)
     sc["sid"], sc["hstart"], sc["hdur"] = sid, hstart, hdur
     js = sc["js"]
@@ -511,20 +511,27 @@ for i, sc in enumerate(SCENES):
         "wipeup": 'tl.fromTo("#{w}", {{ clipPath: "inset(100% 0% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }}, 0);',
         "blur": 'tl.fromTo("#{w}", {{ opacity: 0, filter: "blur(14px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }}, 0);',
     }
-    js = re.sub(r'H\.enter\("(\w+)"\);', lambda m: "// scene entrance\n" + ENTER_JS[m.group(1)].format(w=sid + "-wrap"), js)
+    js = re.sub(r'H\.enter\("(\w+)"\);\n', "", js)
+    # the 2D art now lives in the 3D stage: drop tweens whose targets are not in this overlay
+    def keep_stmt(st):
+        m = re.search(r'\(\s*"([#.])([\w-]+)', st)
+        if not m:
+            return True
+        name = m.group(2)
+        return (f'id="{name}"' in sc["html"]) if m.group(1) == "#" else (name in sc["html"])
+    js = "\n".join(" ".join(s.strip() + ";" for s in re.split(r";\s*", line) if s.strip() and keep_stmt(s)) for line in js.split("\n"))
+    if i + 1 < len(SCENES):
+        js += f'// leave with the camera whip\ntl.to("#{sid}-wrap", {{ opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }}, {round(hdur - 0.18, 3)});\n'
     if i == 0:
         js = js.replace('H.words("#s01-h1", 0, "none", 4.35);', 'tl.fromTo("#s01-h1 .mk", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out" }, at(4.35));')
     fname = f"{sid}-{sc['name']}.html"
     html = f"""<template>
   <style>
 {BASE_CSS}
-#root .bgfill{{background:{sc['bg']}}}
 {sc['css']}
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}">
     <div id="{sid}-wrap" class="wrap">
-      <div class="bgfill"></div>
-      {art_layers(sc['svg'])}
       {sc['html']}
     </div>
   </div>
@@ -540,7 +547,7 @@ window.__timelines["{sid}"] = tl;
     open(f"{P}/compositions/{fname}", "w").write(html)
     hosts.append(f'      <div id="{sid}" class="clip" data-composition-id="{sid}" data-composition-src="compositions/{fname}" '
                  f'data-start="{hstart}" data-duration="{hdur}" data-track-index="{1}" data-track-kind="graphics" '
-                 f'data-width="{W}" data-height="{H}" style="z-index:{i+1}"></div>')
+                 f'data-width="{W}" data-height="{H}" style="z-index:{i+2}"></div>')
     for k, s in enumerate(sc["sfx"]):
         name, t = s[0], s[1]
         vol = s[2] if len(s) > 2 else 0.4
@@ -549,7 +556,7 @@ window.__timelines["{sid}"] = tl;
 for i, sc in enumerate(SCENES):
     if i == 0 or sc["sid"] == "s06":
         continue
-    audio.append(("whoosh" if i % 2 else "whoosh-short", sc["hstart"] + 0.02, 0.28 if i % 2 else 0.22))
+    audio.append(("whoosh" if i % 2 else "whoosh-short", round(sc["hstart"] - 0.15, 2), 0.28 if i % 2 else 0.22))
 DUR = {"whoosh": 0.575, "whoosh-short": 0.575, "whoosh-cinematic": 5.544, "pop": 0.72, "sparkle": 1.802,
        "impact-bass-2": 2.592, "click-soft": 0.366, "riser": 10.032}
 sfx_html = []
@@ -577,6 +584,7 @@ index = f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="{W}" data-height="{H}">
+      <div id="s00" class="clip" data-composition-id="s00" data-composition-src="compositions/s00-stage.html" data-start="0" data-duration="{END}" data-track-index="0" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:1"></div>
 {chr(10).join(hosts)}
       <audio id="voice" class="clip" src="assets/audio/voice.mp3" data-start="0" data-duration="134.46" data-track-index="2" data-volume="1"></audio>
       <audio id="bgm" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="135.6" data-track-index="3" data-volume="0.16" data-fade-out="3"></audio>
@@ -590,4 +598,29 @@ index = f"""<!doctype html>
 </html>
 """
 open(f"{P}/index.html", "w").write(index)
+stage_js = open(os.path.join(os.path.dirname(__file__), "stage.js")).read()
+cuts = STARTS[1:]
+blur = "".join(f'tl.to("#stage-canvas", {{ filter: "blur(10px)", duration: 0.18, ease: "power2.in" }}, {c - 0.18:.2f});\n'
+               f'tl.to("#stage-canvas", {{ filter: "blur(0px)", duration: 0.32, ease: "power2.out" }}, {c:.2f});\n' for c in cuts)
+stage = f"""<template>
+  <style>
+#root{{position:absolute;inset:0;overflow:hidden;background:#FFF4E0}}
+#stage-canvas{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
+  </style>
+  <div id="root" data-composition-id="s00" data-width="{W}" data-height="{H}">
+    <canvas id="stage-canvas" width="{W}" height="{H}"></canvas>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script>
+{stage_js}
+// GSAP drives the 3D world: the proxy's value is film time, so any seek redraws that exact frame.
+const tl = gsap.timeline({{ paused: true }});
+const clock = {{ t: 0 }};
+tl.set("#stage-canvas", {{ filter: "blur(0px)" }}, 0);
+tl.fromTo(clock, {{ t: 0 }}, {{ t: {END}, duration: {END}, ease: "none", onUpdate: () => window.__stageRender(clock.t) }}, 0);
+{blur}window.__timelines["s00"] = tl;
+  </script>
+</template>
+"""
+open(f"{P}/compositions/s00-stage.html", "w").write(stage)
 print("scenes", len(SCENES), "sfx", len(audio))
