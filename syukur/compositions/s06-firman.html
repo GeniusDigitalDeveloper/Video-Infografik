@@ -30,7 +30,7 @@
 const T0 = 46.31;
 
 const tl = gsap.timeline({ paused: true });
-const CUTS = [[2.78, 3.3], [23.58, 24.12], [25.28, 26.06], [76.38, 76.98], [123.16, 123.82]];
+const CUTS = [[2.78, 3.3], [23.58, 24.12], [25.28, 26.06], [76.38, 76.98], [78.9, 79.98], [123.16, 123.82]];
 const rm = (t) => CUTS.reduce((o, [a, b]) => (t >= b ? o - (b - a) : t > a ? o - (t - a) : o), t);
 const at = (t) => Math.max(0, rm(t) - T0);
 const H = {
@@ -53,7 +53,7 @@ const H = {
   bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
   shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
   stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
-  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
   spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
   floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
 };

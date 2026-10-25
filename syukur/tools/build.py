@@ -10,8 +10,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from kit import *  # noqa: E402,F401,F403
 
 STARTS = [0, 9.6, 20.75, 32.45, 39.5, 48.5, 58.0, 66.85, 74.0, 80.0, 88.05, 96.4, 104.55, 112.45, 118.05, 122.85]
-FILLER_CUTS = [(2.78, 3.30), (23.58, 24.12), (25.28, 26.06), (76.38, 76.98), (123.16, 123.82)]
-film = Film("SYUKUR", STARTS, end=135.6, voice_dur=131.4, cuts=FILLER_CUTS, bgm_volume=0.14, no_cut_whoosh={"s06"})
+# fillers (eee/emm/okey) + the phrase "kita kena syukur" at 1:16 that the user asked to drop
+FILLER_CUTS = [(2.78, 3.30), (23.58, 24.12), (25.28, 26.06), (76.38, 76.98), (78.90, 79.98), (123.16, 123.82)]
+film = Film("SYUKUR", STARTS, end=135.6, voice_dur=130.28, cuts=FILLER_CUTS, bgm_volume=0.14, no_cut_whoosh={"s06"})
 scene = film.scene
 
 # ---------------------------------------------------------------- S01 hook (frame 0 = the hook)
@@ -208,8 +209,7 @@ scene("syukursaja",
       card("s09-card", 230, 560, 620, 420,
            f'<div id="s09-big" style="font-family:var(--fd);font-weight:700;font-size:200px;line-height:1;color:{INK}">SYUKUR</div>'
            f'<div id="s09-saja" style="font-family:var(--fd);font-weight:700;font-size:110px;line-height:1;color:{RED}">SAJA.</div>',
-           extra=CENTER) +
-      pill("s09-p", "Kita kena syukur", 1060, dark=True, size=42),
+           extra=CENTER),
       enter="blur",
       css=".grid{display:grid;grid-template-columns:repeat(5,200px);gap:44px;padding:40px}"
           ".tile{width:200px;height:200px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,0.10)}",
@@ -218,7 +218,6 @@ tl.fromTo("#s09-grid .tile", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1,
 tl.fromTo("#s09-grid", { y: 0 }, { y: -260, duration: 6.6, ease: "none" }, at(74.0));
 H.line("#s09-k", 74.0);
 H.card("#s09-card", 76.5); H.punch("#s09-big", 76.75); H.pop("#s09-saja", 77.55, 0.4);
-H.pop("#s09-p", 78.35, 0.45);
 """, sfx=[RISER(76.75), ("pop", 77.57, 0.3)])
 
 # ---------------------------------------------------------------- S10 tambah (bar chart + counter)
@@ -238,10 +237,10 @@ H.line("#s10-k", 80.15);
 H.card("#s10-chart", 80.9);
 H.growY("#s10-c0", 81.4); H.words("#s10-a", 82.2, "rise");
 H.growY("#s10-c1", 82.6); H.growY("#s10-c2", 83.45); H.growY("#s10-c3", 84.6);
-H.count("#s10-n", 81.4, 0, 3, 3.3, (v) => "+" + v);
+H.count("#s10-n", 82.6, 0, 1, 0.2, (v) => "+" + v); H.count("#s10-n", 83.45, 1, 2, 0.2, (v) => "+" + v); H.count("#s10-n", 84.6, 2, 3, 0.2, (v) => "+" + v);
 H.bump("#s10-n", 84.75);
 H.words("#s10-sub", 85.8);
-""", sfx=[("whoosh-short", 80.92, 0.14)] + TICKS(81.4, 3.3, 3, 1) + [("pop", 84.67, 0.35)])
+""", sfx=[("whoosh-short", 80.92, 0.14)] + [("click-soft", 82.62, 0.3), ("click-soft", 83.47, 0.3), ("click-soft", 84.62, 0.3)] + [("pop", 84.67, 0.35)])
 
 # ---------------------------------------------------------------- S11 kufur
 scene("kufur",
