@@ -1,77 +1,72 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
 .wrap{position:absolute;inset:0;overflow:hidden}
-.bgfill{position:absolute;inset:0}
-.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
-.hd .w{display:inline-block;position:relative}
-.hd .hi b{position:relative;z-index:1;font-weight:900}
-.hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
-.sub{position:absolute;left:110px;width:860px;text-align:center;font-weight:800;line-height:1.15}
-.chip{position:absolute;padding:12px 30px;border-radius:999px;font-weight:900;white-space:nowrap;letter-spacing:0.02em}
-.badge{position:absolute;width:220px;height:230px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(29,43,54,0.12)}
-.badge span{font-weight:900;font-size:36px;color:#1D2B36;margin-top:2px}
-.card{position:absolute;background:#FFFFFF;border-radius:36px;box-shadow:0 14px 0 rgba(0,0,0,0.15)}
+.stage{position:absolute;inset:0;transform:translateY(100px)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
+.ln .w{display:inline-block}
+.sm{font-weight:800!important;letter-spacing:0.02em}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:#141414;color:#FFFFFF}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
+.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.card .ic{display:flex}
+.bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
 
-#root .bgfill{background:#13534F}
-.card{overflow:hidden}
+
   </style>
   <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
     <div id="s04-wrap" class="wrap">
       <div class="bgfill"></div>
-      <svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><path d="M0,1370 Q270,1270 560,1360 Q820,1440 1080,1320 L1080,1920 L0,1920Z" fill="#1E7A70"/><path d="M0,1500 Q300,1400 600,1500 Q860,1580 1080,1480 L1080,1920 L0,1920Z" fill="#0C3B38"/></svg>
-      <div id="s04-sun" class="layer" style="transform-origin:900px 1300px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(900,1300) scale(1.0)"><g class="bob"><circle r="120" fill="#F2B33D" opacity="0.9"/></g></g></svg></div>
-      <div id="s04-h1" class="hd" style="font-size:100px;top:220px;color:#FFF4E0;"><span class="w">Bahagia</span> <span class="w hi"><i class="mk"></i><b>BUKAN</b></span> <span class="w">tunggu</span> <span class="w">segalanya</span> <span class="w">ada</span></div><div id="s04-card" class="card" style="left:190px;top:640px;width:700px;height:560px"><div id="s04-r0" style="position:absolute;left:50px;top:50px;display:flex;align-items:center;gap:26px;font-size:46px;font-weight:800;color:#1D2B36"><span style="width:66px;height:66px;border-radius:16px;border:6px solid #1E7A70;display:flex;align-items:center;justify-content:center;color:#1E7A70;font-weight:900"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,21 L17,30 L33,10" fill="none" stroke="#1E7A70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rumah besar</div><div id="s04-r1" style="position:absolute;left:50px;top:150px;display:flex;align-items:center;gap:26px;font-size:46px;font-weight:800;color:#1D2B36"><span style="width:66px;height:66px;border-radius:16px;border:6px solid #1E7A70;display:flex;align-items:center;justify-content:center;color:#1E7A70;font-weight:900"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,21 L17,30 L33,10" fill="none" stroke="#1E7A70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kereta mewah</div><div id="s04-r2" style="position:absolute;left:50px;top:250px;display:flex;align-items:center;gap:26px;font-size:46px;font-weight:800;color:#1D2B36"><span style="width:66px;height:66px;border-radius:16px;border:6px solid #1E7A70;display:flex;align-items:center;justify-content:center;color:#1E7A70;font-weight:900"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M8,21 L17,30 L33,10" fill="none" stroke="#1E7A70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gaji tinggi</div><div id="s04-r3" style="position:absolute;left:50px;top:350px;display:flex;align-items:center;gap:26px;font-size:46px;font-weight:800;color:#1D2B36"><span style="width:66px;height:66px;border-radius:16px;border:6px solid #E8664A;display:flex;align-items:center;justify-content:center;color:#E8664A;font-weight:900">?</span>Segalanya…</div><div style="position:absolute;left:50px;top:460px;width:600px;height:40px;border-radius:20px;background:#E7E2D6"><div id="s04-bar" style="width:100%;height:100%;border-radius:20px;background:#F2B33D"></div></div><div id="s04-pct" style="position:absolute;right:40px;top:398px;font-size:40px;font-weight:900;color:#E8664A">Bahagia? 99%</div></div><svg id="s04-x" data-layout-allow-occlusion viewBox="-100 -100 200 200" style="position:absolute;left:290px;top:670px;width:500px;height:500px"><path d="M-70,-70 L70,70 M70,-70 L-70,70" stroke="#D94A3D" stroke-width="30" stroke-linecap="round"/></svg>
+      <div class="stage"><div class="row" style="top:260px"><span id="s04-a" class="ln " style="font-family:var(--fd);font-size:150px;color:#141414">Bahagia</span></div><div class="row" style="top:400px"><span id="s04-b" class="ln " style="font-family:var(--fd);font-size:150px;color:#E5402A">Bukan</span></div><div class="row" style="top:570px"><span id="s04-c" class="ln sm" style="font-family:var(--fs);font-size:50px;color:#141414"><span class="w">Tunggu</span> <span class="w">segalanya</span> <span class="w">ada</span></span></div><div id="s04-card" class="card" style="left:170px;top:680px;width:740px;height:500px;background:#FFFFFF;"><div id="s04-r0" style="position:absolute;left:56px;top:46px;display:flex;align-items:center;gap:24px;font-family:var(--fs);font-weight:800;font-size:40px;text-transform:uppercase;color:#141414"><span style="width:58px;height:58px;border-radius:14px;background:#141414;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:40px"><svg viewBox="0 0 40 40" width="38" height="38"><path d="M8 21 L17 30 L33 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Rumah besar</div><div id="s04-r1" style="position:absolute;left:56px;top:134px;display:flex;align-items:center;gap:24px;font-family:var(--fs);font-weight:800;font-size:40px;text-transform:uppercase;color:#141414"><span style="width:58px;height:58px;border-radius:14px;background:#141414;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:40px"><svg viewBox="0 0 40 40" width="38" height="38"><path d="M8 21 L17 30 L33 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kereta mewah</div><div id="s04-r2" style="position:absolute;left:56px;top:222px;display:flex;align-items:center;gap:24px;font-family:var(--fs);font-weight:800;font-size:40px;text-transform:uppercase;color:#141414"><span style="width:58px;height:58px;border-radius:14px;background:#141414;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:40px"><svg viewBox="0 0 40 40" width="38" height="38"><path d="M8 21 L17 30 L33 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gaji tinggi</div><div id="s04-r3" style="position:absolute;left:56px;top:310px;display:flex;align-items:center;gap:24px;font-family:var(--fs);font-weight:800;font-size:40px;text-transform:uppercase;color:#E5402A"><span style="width:58px;height:58px;border-radius:14px;background:#E5402A;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:40px">?</span>Segalanya…</div><div class="bar" style="left:56px;top:420px;width:540px;background:#ECEBE8"></div><div id="s04-bar" class="bar" style="left:56px;top:420px;width:540px;background:#E5402A"></div><div id="s04-pct" style="position:absolute;right:46px;top:404px;font-family:var(--fd);font-weight:700;font-size:58px;color:#E5402A">0%</div></div><span id="s04-belum" class="pill dark" style="position:absolute;left:380px;top:1205px;font-size:36px">Belum cukup?</span></div>
     </div>
   </div>
   <script>
-const SID = "s04";
 const T0 = 32.1;
 
 const tl = gsap.timeline({ paused: true });
 const at = (t) => Math.max(0, t - T0);
 const H = {
-  words(sel, t, mode, markT) {
+  // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
+  words(sel, t, mode = "blur") {
     const w = sel + " .w";
-    if (mode === "pop") tl.fromTo(w, { opacity: 0, scale: 0.55, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)", stagger: 0.08 }, at(t));
-    else if (mode === "ink") tl.fromTo(w, { opacity: 0.12 }, { opacity: 1, duration: 0.18, ease: "none", stagger: 0.09 }, at(t));
-    else if (mode === "line") tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at(t));
-    else tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power1.out", stagger: 0.07 }, at(t));
-    if (markT !== undefined) tl.fromTo(sel + " .mk", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out" }, at(markT));
+    if (mode === "rise") tl.fromTo(w, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, at(t));
+    else tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power1.out", stagger: 0.07 }, at(t));
   },
-  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at(t)); },
-  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  popB(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  drop(sel, t) { tl.fromTo(sel, { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.75, ease: "bounce.out" }, at(t)); },
-  rise(sel, t, d = 0.7) { tl.fromTo(sel, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
-  slide(sel, t, dx = -600) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.6, ease: "power4.out" }, at(t)); },
-  fade(sel, t, d = 0.4, to = 1) { tl.fromTo(sel, { opacity: 0 }, { opacity: to, duration: d, ease: "power1.out" }, at(t)); },
-  grow(sel, t, d = 0.5) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power3.out" }, at(t)); },
-  growX(sel, t, d = 0.5) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.out" }, at(t)); },
-  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.32, ease: "power4.out" }, at(t)); },
-  dim(sel, t, to = 0.3) { tl.to(sel, { opacity: to, duration: 0.3, ease: "power1.out" }, at(t)); },
-  bob(sel, t0, t1, amp = 10, per = 1.6) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  sway(sel, t0, t1, deg = 4, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.fromTo(sel, { rotation: -deg }, { rotation: deg, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  drift(sel, t0, t1, dx = 120) { tl.fromTo(sel, { x: 0 }, { x: dx, duration: t1 - t0, ease: "none" }, at(t0)); },
-  spin(sel, t0, t1, deg = 40) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
-  twinkle(sel, t0, t1) { const n = Math.max(1, Math.floor((t1 - t0) / 1.2)); tl.fromTo(sel, { opacity: 0.35 }, { opacity: 1, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, stagger: { each: 0.23 } }, at(t0)); },
-  shake(sel, t) { tl.fromTo(sel, { x: -14 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" }, at(t)); },
+  line(sel, t) { tl.fromTo(sel, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.24, ease: "power2.out" }, at(t)); },
+  punch(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, at(t)); },
+  card(sel, t, d = 0.75) { tl.fromTo(sel, { opacity: 0, y: 140, rotationX: 38, transformPerspective: 1400, filter: "blur(8px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at(t)); },
+  rise(sel, t, d = 0.6) { tl.fromTo(sel, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
+  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at(t)); },
+  slide(sel, t, dx = -120) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at(t)); },
+  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, at(t)); },
+  dim(sel, t, to = 0.22) { tl.to(sel, { opacity: to, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, at(t)); },
+  growX(sel, t, to = 1, d = 0.7) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: to, duration: d, ease: "expo.out" }, at(t)); },
+  growY(sel, t, d = 0.6) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "expo.out" }, at(t)); },
+  bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
+  shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
+  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
+  floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
 };
 
-
 // scene entrance
-tl.fromTo("#s04-wrap", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }, 0);
-H.words("#s04-h1", 32.7, "ink", 34.85);
-H.rise("#s04-card", 35.4);
-H.slide("#s04-r0", 36.4, -300); H.slide("#s04-r1", 36.95, -300); H.slide("#s04-r2", 37.5, -300); H.slide("#s04-r3", 38.2, -300);
-tl.fromTo("#s04-bar", { scaleX: 0 }, { scaleX: 0.99, duration: 2.2, ease: "power2.out", transformOrigin: "0% 50%" }, at(36.4));
-H.fade("#s04-pct", 38.5, 0.3); H.shake("#s04-r3", 38.75);
-H.stamp("#s04-x", 38.95);
-H.bob("#s04-sun", 32.5, 39.9, 8, 2.4);
-
+tl.fromTo("#s04-wrap", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0);
+H.line("#s04-a", 32.7);
+H.punch("#s04-b", 34.8);
+H.words("#s04-c", 35.4);
+H.card("#s04-card", 35.7);
+H.slide("#s04-r0", 36.4); H.slide("#s04-r1", 36.95); H.slide("#s04-r2", 37.5); H.slide("#s04-r3", 38.2);
+H.growX("#s04-bar", 36.4, 0.99, 2.3);
+H.count("#s04-pct", 36.4, 0, 99, 2.3, (v) => v + "%");
+H.shake("#s04-r3", 38.7);
+H.stamp("#s04-belum", 38.85);
 window.__timelines["s04"] = tl;
   </script>
 </template>

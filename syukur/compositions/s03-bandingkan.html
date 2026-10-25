@@ -1,82 +1,70 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
 .wrap{position:absolute;inset:0;overflow:hidden}
-.bgfill{position:absolute;inset:0}
-.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
-.hd .w{display:inline-block;position:relative}
-.hd .hi b{position:relative;z-index:1;font-weight:900}
-.hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
-.sub{position:absolute;left:110px;width:860px;text-align:center;font-weight:800;line-height:1.15}
-.chip{position:absolute;padding:12px 30px;border-radius:999px;font-weight:900;white-space:nowrap;letter-spacing:0.02em}
-.badge{position:absolute;width:220px;height:230px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(29,43,54,0.12)}
-.badge span{font-weight:900;font-size:36px;color:#1D2B36;margin-top:2px}
-.card{position:absolute;background:#FFFFFF;border-radius:36px;box-shadow:0 14px 0 rgba(0,0,0,0.15)}
+.stage{position:absolute;inset:0;transform:translateY(100px)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
+.ln .w{display:inline-block}
+.sm{font-weight:800!important;letter-spacing:0.02em}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:#141414;color:#FFFFFF}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
+.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.card .ic{display:flex}
+.bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
 
-#root .bgfill{background:#FFE9D2}
 
   </style>
   <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
     <div id="s03-wrap" class="wrap">
       <div class="bgfill"></div>
-      <svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><path d="M0,1370 Q270,1270 560,1360 Q820,1440 1080,1320 L1080,1920 L0,1920Z" fill="#F4C9A0"/><path d="M0,1500 Q300,1400 600,1500 Q860,1580 1080,1480 L1080,1920 L0,1920Z" fill="#E9A979"/></svg>
-      <div id="s03-scale" class="layer" style="transform-origin:540px 1330px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1330) scale(1.0)"><g class="bob"><rect x="-14" y="-420" width="28" height="420" rx="10" fill="#1D2B36"/><path d="M-110,0 L110,0 L80,-40 L-80,-40Z" fill="#1D2B36"/></g></g></svg></div>
-      <div id="s03-beam" class="layer" style="transform-origin:540px 910px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,910) scale(1.0)"><g class="bob"><rect x="-260" y="-12" width="520" height="24" rx="12" fill="#1D2B36"/><circle cx="0" cy="0" r="26" fill="#F2B33D"/><g transform="translate(-250,0)"><line x1="-70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><line x1="70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><path d="M-100,140 Q0,200 100,140Z" fill="#F2B33D"/><g transform="translate(0,138)"><g transform="scale(0.5)"><rect x="-120" y="-200" width="240" height="200" rx="8" fill="#FFFFFF"/><path d="M-150,-200 L0,-310 L150,-200 Z" fill="#E8664A"/><rect x="-26" y="-96" width="52" height="96" rx="6" fill="#1E7A70"/><rect x="-94" y="-150" width="50" height="46" rx="6" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/><rect x="44" y="-150" width="50" height="46" rx="6" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/></g></g></g><g transform="translate(250,0)"><line x1="-70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><line x1="70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><path d="M-100,140 Q0,200 100,140Z" fill="#F2B33D"/><g transform="translate(0,138)"><g transform="scale(0.42)"><rect x="-170" y="-330" width="340" height="330" rx="8" fill="#FFFFFF"/><path d="M-205,-330 L0,-470 L205,-330 Z" fill="#1E7A70"/><rect x="-30" y="-120" width="60" height="120" rx="6" fill="#1E7A70"/><rect x="-130" y="-290" width="64" height="58" rx="6" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/><rect x="-130" y="-190" width="64" height="58" rx="6" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/><rect x="66" y="-290" width="64" height="58" rx="6" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/><rect x="66" y="-190" width="64" height="58" rx="6" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/><rect x="-32" y="-290" width="64" height="58" rx="6" fill="#FFD27A" stroke="#1D2B36" stroke-width="5"/></g></g></g></g></g></svg></div>
-      <div id="s03-no" class="layer" style="transform-origin:540px 1010px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1010) scale(1.0)"><g class="bob"><circle r="300" fill="none" stroke="#D94A3D" stroke-width="44"/><line x1="-212" y1="-212" x2="212" y2="212" stroke="#D94A3D" stroke-width="44" stroke-linecap="round"/></g></g></svg></div>
-      <div id="s03-chip" class="chip" style="left:270px;top:230px;background:#13534F;color:#FFF4E0;font-size:44px">NASIHAT &amp; PESANAN</div><div id="s03-h1" class="hd" style="font-size:104px;top:340px;"><span class="w">Jangan</span> <span class="w hi"><i class="mk"></i><b>BANDINGKAN</b></span></div><div id="s03-sub" class="sub" style="top:600px;font-size:52px;color:#1D2B36">dengan rezeki &amp; hidup orang lain</div><div id="s03-l1" class="chip" style="left:120px;top:690px;background:#FFFFFF;color:#1D2B36;font-size:38px">Hidup kita</div><div id="s03-l2" class="chip" style="left:640px;top:690px;background:#FFFFFF;color:#1D2B36;font-size:38px">Hidup orang</div>
+      <div class="stage"><div class="row" style="top:280px"><span id="s03-p" class="pill dark" style="font-size:40px"><i class="num">!</i>Nasihat &amp; pesanan</span></div><div class="row" style="top:380px"><span id="s03-a" class="ln " style="font-family:var(--fd);font-size:120px;color:#141414"><span class="w">Jangan</span></span></div><div class="row" style="top:500px"><span id="s03-b" class="ln " style="font-family:var(--fd);font-size:170px;color:#E5402A">Bandingkan</span></div><div id="s03-c1" class="card" style="left:110px;top:760px;width:380px;height:320px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic"><svg viewBox="0 0 100 100" width="130" height="130" fill="#141414"><path d="M50 12 L90 46 L80 46 L80 88 L58 88 L58 64 L42 64 L42 88 L20 88 L20 46 L10 46 Z"/></svg></div><span class="lab">Hidup kita</span></div><div id="s03-c2" class="card" style="left:590px;top:760px;width:380px;height:320px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="ic" style="gap:10px"><svg viewBox="0 0 100 100" width="130" height="130" fill="#141414"><path d="M50 12 L90 46 L80 46 L80 88 L58 88 L58 64 L42 64 L42 88 L20 88 L20 46 L10 46 Z"/></svg><svg viewBox="0 0 100 100" width="110" height="110" fill="#141414"><path d="M8 66 L8 52 L22 48 L32 32 L66 32 L78 48 L92 52 L92 66Z"/><path d="M36 38 L48 38 L48 48 L28 48Z M54 38 L64 38 L72 48 L54 48Z" fill="#fff"/><circle cx="28" cy="68" r="10" fill="#fff"/><circle cx="28" cy="68" r="6"/><circle cx="72" cy="68" r="10" fill="#fff"/><circle cx="72" cy="68" r="6"/></svg></div><span class="lab">Hidup orang</span></div><div id="s03-vs" style="position:absolute;left:480px;top:860px;width:120px;height:120px;border-radius:50%;background:#141414;color:#fff;font-family:var(--fd);font-weight:700;font-size:54px;display:flex;align-items:center;justify-content:center">VS</div><div id="s03-x" style="position:absolute;left:90px;top:900px;width:900px;height:40px;border-radius:20px;background:#E5402A"></div><div class="row" style="top:1150px"><span id="s03-sub" class="ln sm" style="font-family:var(--fs);font-size:44px;color:#8C8A86"><span class="w">Rezeki</span> <span class="w">&amp;</span> <span class="w">kehidupan</span> <span class="w">orang</span> <span class="w">lain</span></span></div></div>
     </div>
   </div>
   <script>
-const SID = "s03";
 const T0 = 20.4;
 
 const tl = gsap.timeline({ paused: true });
 const at = (t) => Math.max(0, t - T0);
 const H = {
-  words(sel, t, mode, markT) {
+  // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
+  words(sel, t, mode = "blur") {
     const w = sel + " .w";
-    if (mode === "pop") tl.fromTo(w, { opacity: 0, scale: 0.55, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)", stagger: 0.08 }, at(t));
-    else if (mode === "ink") tl.fromTo(w, { opacity: 0.12 }, { opacity: 1, duration: 0.18, ease: "none", stagger: 0.09 }, at(t));
-    else if (mode === "line") tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at(t));
-    else tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power1.out", stagger: 0.07 }, at(t));
-    if (markT !== undefined) tl.fromTo(sel + " .mk", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out" }, at(markT));
+    if (mode === "rise") tl.fromTo(w, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, at(t));
+    else tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power1.out", stagger: 0.07 }, at(t));
   },
-  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at(t)); },
-  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  popB(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  drop(sel, t) { tl.fromTo(sel, { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.75, ease: "bounce.out" }, at(t)); },
-  rise(sel, t, d = 0.7) { tl.fromTo(sel, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
-  slide(sel, t, dx = -600) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.6, ease: "power4.out" }, at(t)); },
-  fade(sel, t, d = 0.4, to = 1) { tl.fromTo(sel, { opacity: 0 }, { opacity: to, duration: d, ease: "power1.out" }, at(t)); },
-  grow(sel, t, d = 0.5) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power3.out" }, at(t)); },
-  growX(sel, t, d = 0.5) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.out" }, at(t)); },
-  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.32, ease: "power4.out" }, at(t)); },
-  dim(sel, t, to = 0.3) { tl.to(sel, { opacity: to, duration: 0.3, ease: "power1.out" }, at(t)); },
-  bob(sel, t0, t1, amp = 10, per = 1.6) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  sway(sel, t0, t1, deg = 4, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.fromTo(sel, { rotation: -deg }, { rotation: deg, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  drift(sel, t0, t1, dx = 120) { tl.fromTo(sel, { x: 0 }, { x: dx, duration: t1 - t0, ease: "none" }, at(t0)); },
-  spin(sel, t0, t1, deg = 40) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
-  twinkle(sel, t0, t1) { const n = Math.max(1, Math.floor((t1 - t0) / 1.2)); tl.fromTo(sel, { opacity: 0.35 }, { opacity: 1, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, stagger: { each: 0.23 } }, at(t0)); },
-  shake(sel, t) { tl.fromTo(sel, { x: -14 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" }, at(t)); },
+  line(sel, t) { tl.fromTo(sel, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.24, ease: "power2.out" }, at(t)); },
+  punch(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, at(t)); },
+  card(sel, t, d = 0.75) { tl.fromTo(sel, { opacity: 0, y: 140, rotationX: 38, transformPerspective: 1400, filter: "blur(8px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at(t)); },
+  rise(sel, t, d = 0.6) { tl.fromTo(sel, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
+  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at(t)); },
+  slide(sel, t, dx = -120) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at(t)); },
+  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, at(t)); },
+  dim(sel, t, to = 0.22) { tl.to(sel, { opacity: to, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, at(t)); },
+  growX(sel, t, to = 1, d = 0.7) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: to, duration: d, ease: "expo.out" }, at(t)); },
+  growY(sel, t, d = 0.6) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "expo.out" }, at(t)); },
+  bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
+  shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
+  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
+  floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
 };
 
-
 // scene entrance
-tl.fromTo("#s03-wrap", { clipPath: "circle(0% at 50% 48%)" }, { clipPath: "circle(120% at 50% 48%)", duration: 0.55, ease: "power2.inOut" }, 0);
-H.pop("#s03-chip", 22.1, 0.45);
-H.popB("#s03-scale", 23.3, 0.6); H.pop("#s03-beam", 23.45, 0.6);
-H.rise("#s03-l1", 24.3, 0.5); H.rise("#s03-l2", 24.9, 0.5);
-tl.to("#s03-beam", { rotation: 9, duration: 0.9, ease: "power2.inOut" }, at(25.0));
-H.words("#s03-h1", 26.2, "pop", 26.6);
-H.out("#s03-l1", 26.5); H.out("#s03-l2", 26.5);
-H.stamp("#s03-no", 26.65);
-H.rise("#s03-sub", 29.9);
-tl.to("#s03-beam", { rotation: -9, duration: 1.2, ease: "power2.inOut" }, at(28.2));
-tl.to("#s03-beam", { rotation: 6, duration: 1.2, ease: "power2.inOut" }, at(30.2));
-
+tl.fromTo("#s03-wrap", { opacity: 0, y: 160, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+H.pop("#s03-p", 22.1, 0.45);
+H.slide("#s03-c1", 24.3, -160); H.slide("#s03-c2", 24.9, 160);
+H.pop("#s03-vs", 25.3, 0.4);
+H.words("#s03-a", 26.2); H.punch("#s03-b", 26.45);
+tl.fromTo("#s03-x", { scaleX: 0, rotation: -8 }, { scaleX: 1, rotation: -8, duration: 0.35, ease: "power4.out" }, at(26.7));
+H.dim("#s03-c1", 26.9, 0.5); H.dim("#s03-c2", 26.9, 0.5);
+H.words("#s03-sub", 29.9);
 window.__timelines["s03"] = tl;
   </script>
 </template>

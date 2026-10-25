@@ -2,10 +2,10 @@
 
 ## Keputusan kreatif
 - **Sumber**: suara asal sahaja (visual video asal tidak digunakan). 1080×1920, 30 fps, 2:15.6.
-- **Gaya**: infografik animasi 2D flat, **tiada watak manusia** (atas permintaan; versi 3D dan versi berwatak telah dibuang). Hanya teks besar bergerak + ikon infografik: mata, teropong, rumah, kereta, syiling, neraca, tanda larangan, senarai semak, masjid, hadiah, glob dengan pin, Al-Quran atas rehal, bulan sabit, ribut, hati retak, batu ujian, lencana ✓, jam pasir, laluan masa, pintu syurga, lambang bulan-bintang. Palet: krim #FFF4E0, teal #13534F, emas #F2B33D, koral #E8664A, malam #10233F. Fon Nunito 900 + Amiri (Arab, `assets/fonts`).
+- **Gaya**: infografik kinetik minimal, ikut *tatabahasa* video rujukan pengguna (bukan kandungannya): latar kelabu-putih bersih, tipografi Oswald 700 huruf besar hitam dengan satu aksen merah #E5402A untuk kata kunci/nombor, pil hitam dan pil putih bernombor merah, kad putih bulat dengan bayang lembut yang masuk condong 3D lalu rata, ikon pepejal ringkas, grid kad condong (babak 9), carta bar + kiraan nombor, garis masa menegak. Tiada watak manusia. Fon: Oswald (tajuk), Montserrat 800 (label), Amiri (Arab, `assets/fonts`).
 - **Struktur**: 16 babak ikut isi ceramah (lihat jadual). Teks besar ikut poin utama, bukan sari kata penuh.
-- **Peralihan**: iris, whip, wipe-up dan blur bergilir; setiap babak bertindih 0.35 s supaya tiada bingkai kosong.
-- **Safe zone TikTok**: semua teks antara y 200–1330 px dan x 90–990 px; bawah 1330 px hanya bukit/hiasan.
+- **Peralihan**: blur-dissolve, zoom-blur dan rise-blur bergilir (seperti rujukan); setiap babak bertindih 0.35 s.
+- **Safe zone TikTok**: semua teks antara y 200–1330 px dan x 90–990 px; bawah 1330 px kosong.
 
 | Babak | Masa | Poin di skrin |
 | --- | --- | --- |
@@ -33,13 +33,12 @@
 - **Bunyi diukur, bukan didengar.** Semak sendiri baki muzik/SFX dalam preview.
 
 ## Diukur
-- `hyperframes check`: 0 ralat (lint, runtime, layout, kontras).
-- Amaran dikekalkan: `line_unread` pada baris senarai semak s04 (kelihatan ~2 s; pemeriksa mengira tanda ✗ yang menutupnya sebagai "hilang").
+- `hyperframes check`: 0 ralat, 0 amaran (lint, runtime, layout, kontras, kraf).
 
 ## Paling lemah / boleh diperbaiki
-- Ruang kosong antara tajuk dan ikon dalam beberapa babak (s12, s13 separuh kedua, s15).
+- Rujukan banyak guna tangkapan skrin UI sebenar; isi ceramah tiada UI, jadi kad/ikon menggantikannya.
 - Muzik MusicGen berkualiti "cukup"; muzik sebenar (HeyGen catalog atau trek sendiri) akan lebih baik.
 
 ## Cara jana semula
 `tools/build.py` menjana `index.html` + `compositions/*.html` Jika diedit di Studio, jangan jalankan semula, nanti edit tertimpa.
-`python3 tools/build.py .` dari folder projek (perlukan `tools/art.py`, perpustakaan ikon SVG).
+`python3 tools/build.py .` dari folder projek (ikon SVG ada dalam fail itu sendiri). Versi flat-ilustrasi sebelum ini: `tools/build_v2_flat.py` + `tools/art.py`.

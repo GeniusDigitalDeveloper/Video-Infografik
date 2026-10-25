@@ -1,78 +1,68 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
 .wrap{position:absolute;inset:0;overflow:hidden}
-.bgfill{position:absolute;inset:0}
-.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
-.hd .w{display:inline-block;position:relative}
-.hd .hi b{position:relative;z-index:1;font-weight:900}
-.hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
-.sub{position:absolute;left:110px;width:860px;text-align:center;font-weight:800;line-height:1.15}
-.chip{position:absolute;padding:12px 30px;border-radius:999px;font-weight:900;white-space:nowrap;letter-spacing:0.02em}
-.badge{position:absolute;width:220px;height:230px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(29,43,54,0.12)}
-.badge span{font-weight:900;font-size:36px;color:#1D2B36;margin-top:2px}
-.card{position:absolute;background:#FFFFFF;border-radius:36px;box-shadow:0 14px 0 rgba(0,0,0,0.15)}
+.stage{position:absolute;inset:0;transform:translateY(100px)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
+.ln .w{display:inline-block}
+.sm{font-weight:800!important;letter-spacing:0.02em}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:#141414;color:#FFFFFF}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
+.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.card .ic{display:flex}
+.bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
 
-#root .bgfill{background:#FDE7C8}
-#s14-n3-l{background:#F2B33D!important}
+
   </style>
   <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
     <div id="s14-wrap" class="wrap">
       <div class="bgfill"></div>
-      <svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="s14-g" cx="80%" cy="40%" r="70%"><stop offset="0" stop-color="#FFF4E0"/><stop offset="1" stop-color="#F7CFA0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#s14-g)"/><path d="M0,1460 Q270,1360 560,1450 Q820,1530 1080,1410 L1080,1920 L0,1920Z" fill="#F4C9A0"/><path d="M0,1590 Q300,1490 600,1590 Q860,1670 1080,1570 L1080,1920 L0,1920Z" fill="#E9A979"/><path id="s14-path" d="M110,1300 C300,1290 300,1120 540,1080 C760,1040 740,920 960,900" fill="none" stroke="#1E7A70" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 34"/></svg>
-      <div id="s14-n1" class="layer" style="transform-origin:230px 1230px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(230,1230) scale(0.55)"><g class="bob"><rect x="-80" y="-250" width="160" height="22" rx="8" fill="#8A5A3B"/><rect x="-80" y="-22" width="160" height="22" rx="8" fill="#8A5A3B"/><path d="M-62,-228 L62,-228 Q60,-160 8,-125 Q60,-90 62,-22 L-62,-22 Q-60,-90 -8,-125 Q-60,-160 -62,-228Z" fill="#E3F0F4" stroke="#1D2B36" stroke-width="5"/><path d="M-40,-200 L40,-200 Q30,-160 0,-140 Q-30,-160 -40,-200Z" fill="#F2B33D"/><path d="M-46,-26 Q0,-80 46,-26Z" fill="#F2B33D"/></g></g></svg></div>
-      <div id="s14-n2" class="layer" style="transform-origin:540px 1010px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1010) scale(0.9)"><g class="bob"><g transform="translate(0,-90)"><rect x="-80" y="-70" width="160" height="150" rx="16" fill="#FFFFFF"/><rect x="-80" y="-70" width="160" height="40" rx="12" fill="#E8664A"/><text y="50" font-family="Nunito" font-weight="900" font-size="80" fill="#1D2B36" text-anchor="middle">7</text></g></g></g></svg></div>
-      <div id="s14-n3" class="layer" style="transform-origin:820px 900px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(820,900) scale(0.58)"><g class="bob"><circle cx="0" cy="-200" r="230" fill="#FFD27A" opacity="0.35"/><path d="M-130,0 L-130,-230 Q-130,-370 0,-390 Q130,-370 130,-230 L130,0Z" fill="#FFFFFF"/><path d="M-96,0 L-96,-220 Q-96,-330 0,-346 Q96,-330 96,-220 L96,0Z" fill="#FFD27A"/><path d="M-130,0 L-160,0 L-160,-240 Q-160,-400 0,-420 Q160,-400 160,-240 L160,0 L130,0 L130,-230 Q130,-370 0,-390 Q-130,-370 -130,-230Z" fill="#1E7A70"/><g transform="translate(-160,10)" transform="scale(0.9)"><circle cx="-60" cy="0" r="46" fill="#FFFFFF"/><circle cx="0" cy="-26" r="62" fill="#FFFFFF"/><circle cx="64" cy="0" r="48" fill="#FFFFFF"/><rect x="-106" y="0" width="216" height="46" rx="23" fill="#FFFFFF"/></g><g transform="translate(170,16)"><g transform="scale(0.8)"><circle cx="-60" cy="0" r="46" fill="#FFFFFF"/><circle cx="0" cy="-26" r="62" fill="#FFFFFF"/><circle cx="64" cy="0" r="48" fill="#FFFFFF"/><rect x="-106" y="0" width="216" height="46" rx="23" fill="#FFFFFF"/></g></g></g></g></svg></div>
-      <div id="s14-k" class="sub" style="top:230px;font-size:62px;color:#1D2B36">Mungkin Allah beri…</div><div id="s14-h1" class="hd" style="font-size:86px;top:320px;"><span class="w">di</span> <span class="w">masa</span> <span class="w">hadapan,</span> <span class="w">atau</span> <span class="w">dalam</span> <span class="w hi"><i class="mk"></i><b>SYURGA</b></span></div><div id="s14-n1-l" class="chip" style="left:80px;top:1250px;width:300px;text-align:center;background:#FFFFFF;color:#1D2B36;font-size:38px">Masa hadapan</div><div id="s14-n2-l" class="chip" style="left:390px;top:1030px;width:300px;text-align:center;background:#FFFFFF;color:#1D2B36;font-size:38px">Akan datang</div><div id="s14-n3-l" class="chip" style="left:670px;top:920px;width:300px;text-align:center;background:#FFFFFF;color:#1D2B36;font-size:38px">Syurga</div>
+      <div class="stage"><div class="row" style="top:270px"><span id="s14-k" class="ln sm" style="font-family:var(--fs);font-size:54px;color:#8C8A86">Mungkin Allah beri…</span></div><div id="s14-card" class="card" style="left:140px;top:380px;width:800px;height:760px;background:#FFFFFF;"><div id="s14-line" style="position:absolute;left:128px;top:90px;width:10px;height:520px;border-radius:5px;background:#141414;transform-origin:50% 0"></div><div id="s14-n1" style="position:absolute;left:58px;top:60px;display:flex;align-items:center;gap:34px"><div style="width:150px;height:150px;border-radius:50%;background:#F3F2EF;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="96" height="96" fill="#141414"><rect x="20" y="8" width="60" height="8" rx="3"/><rect x="20" y="84" width="60" height="8" rx="3"/><path d="M26 16 L74 16 C74 36 56 44 56 50 C56 56 74 64 74 84 L26 84 C26 64 44 56 44 50 C44 44 26 36 26 16Z" fill="none" stroke="#141414" stroke-width="5"/><path d="M34 24 L66 24 C64 34 54 40 50 44 C46 40 36 34 34 24Z M34 80 C38 70 46 66 50 64 C54 66 62 70 66 80Z" fill="#E5402A"/></svg></div><div style="font-family:var(--fd);font-weight:700;font-size:70px;white-space:nowrap;text-transform:uppercase;color:#141414">Masa hadapan</div></div><div id="s14-n2" style="position:absolute;left:58px;top:290px;display:flex;align-items:center;gap:34px"><div style="width:150px;height:150px;border-radius:50%;background:#F3F2EF;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="96" height="96" fill="#141414"><rect x="12" y="18" width="76" height="70" rx="8"/><rect x="12" y="18" width="76" height="20" rx="8" fill="#E5402A"/><rect x="26" y="8" width="8" height="18" rx="3"/><rect x="66" y="8" width="8" height="18" rx="3"/><g fill="#fff"><rect x="22" y="46" width="12" height="10"/><rect x="44" y="46" width="12" height="10"/><rect x="66" y="46" width="12" height="10"/><rect x="22" y="64" width="12" height="10"/><rect x="44" y="64" width="12" height="10"/></g></svg></div><div style="font-family:var(--fd);font-weight:700;font-size:70px;white-space:nowrap;text-transform:uppercase;color:#141414">Akan datang</div></div><div id="s14-n3" style="position:absolute;left:58px;top:520px;display:flex;align-items:center;gap:34px"><div style="width:150px;height:150px;border-radius:50%;background:#E5402A;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="96" height="96" fill="#FFFFFF"><path d="M18 92 L18 44 C18 20 82 20 82 44 L82 92Z" fill="#E5402A"/><path d="M28 92 L28 46 C28 30 72 30 72 46 L72 92Z" fill="#FFE2B8"/><path d="M50 30 L50 92" stroke="#E5402A" stroke-width="3"/></svg></div><div style="font-family:var(--fd);font-weight:700;font-size:82px;white-space:nowrap;text-transform:uppercase;color:#E5402A">Dalam syurga</div></div></div></div>
     </div>
   </div>
   <script>
-const SID = "s14";
 const T0 = 112.1;
 
 const tl = gsap.timeline({ paused: true });
 const at = (t) => Math.max(0, t - T0);
 const H = {
-  words(sel, t, mode, markT) {
+  // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
+  words(sel, t, mode = "blur") {
     const w = sel + " .w";
-    if (mode === "pop") tl.fromTo(w, { opacity: 0, scale: 0.55, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)", stagger: 0.08 }, at(t));
-    else if (mode === "ink") tl.fromTo(w, { opacity: 0.12 }, { opacity: 1, duration: 0.18, ease: "none", stagger: 0.09 }, at(t));
-    else if (mode === "line") tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at(t));
-    else tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power1.out", stagger: 0.07 }, at(t));
-    if (markT !== undefined) tl.fromTo(sel + " .mk", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out" }, at(markT));
+    if (mode === "rise") tl.fromTo(w, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, at(t));
+    else tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power1.out", stagger: 0.07 }, at(t));
   },
-  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at(t)); },
-  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  popB(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  drop(sel, t) { tl.fromTo(sel, { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.75, ease: "bounce.out" }, at(t)); },
-  rise(sel, t, d = 0.7) { tl.fromTo(sel, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
-  slide(sel, t, dx = -600) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.6, ease: "power4.out" }, at(t)); },
-  fade(sel, t, d = 0.4, to = 1) { tl.fromTo(sel, { opacity: 0 }, { opacity: to, duration: d, ease: "power1.out" }, at(t)); },
-  grow(sel, t, d = 0.5) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power3.out" }, at(t)); },
-  growX(sel, t, d = 0.5) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.out" }, at(t)); },
-  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.32, ease: "power4.out" }, at(t)); },
-  dim(sel, t, to = 0.3) { tl.to(sel, { opacity: to, duration: 0.3, ease: "power1.out" }, at(t)); },
-  bob(sel, t0, t1, amp = 10, per = 1.6) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  sway(sel, t0, t1, deg = 4, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.fromTo(sel, { rotation: -deg }, { rotation: deg, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  drift(sel, t0, t1, dx = 120) { tl.fromTo(sel, { x: 0 }, { x: dx, duration: t1 - t0, ease: "none" }, at(t0)); },
-  spin(sel, t0, t1, deg = 40) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
-  twinkle(sel, t0, t1) { const n = Math.max(1, Math.floor((t1 - t0) / 1.2)); tl.fromTo(sel, { opacity: 0.35 }, { opacity: 1, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, stagger: { each: 0.23 } }, at(t0)); },
-  shake(sel, t) { tl.fromTo(sel, { x: -14 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" }, at(t)); },
+  line(sel, t) { tl.fromTo(sel, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.24, ease: "power2.out" }, at(t)); },
+  punch(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, at(t)); },
+  card(sel, t, d = 0.75) { tl.fromTo(sel, { opacity: 0, y: 140, rotationX: 38, transformPerspective: 1400, filter: "blur(8px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at(t)); },
+  rise(sel, t, d = 0.6) { tl.fromTo(sel, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
+  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at(t)); },
+  slide(sel, t, dx = -120) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at(t)); },
+  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, at(t)); },
+  dim(sel, t, to = 0.22) { tl.to(sel, { opacity: to, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, at(t)); },
+  growX(sel, t, to = 1, d = 0.7) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: to, duration: d, ease: "expo.out" }, at(t)); },
+  growY(sel, t, d = 0.6) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "expo.out" }, at(t)); },
+  bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
+  shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
+  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
+  floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
 };
 
-
 // scene entrance
-tl.fromTo("#s14-wrap", { x: 1080, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0);
-H.words("#s14-k", 112.7, "line");
-tl.fromTo("#s14-path", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.8, ease: "power1.inOut" }, at(113.8));
-H.popB("#s14-n1", 114.4); H.rise("#s14-n1-l", 114.5, 0.5);
-H.popB("#s14-n2", 115.6); H.rise("#s14-n2-l", 115.7, 0.5);
-H.popB("#s14-n3", 116.75); H.rise("#s14-n3-l", 116.85, 0.5);
-H.words("#s14-h1", 114.3, "blur", 117.0);
-
+tl.fromTo("#s14-wrap", { opacity: 0, y: 160, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+H.line("#s14-k", 112.7);
+H.card("#s14-card", 113.0);
+H.growY("#s14-line", 113.8, 3.0);
+H.slide("#s14-n1", 114.4, 100); H.slide("#s14-n2", 115.6, 100); H.slide("#s14-n3", 116.75, 100);
+H.bump("#s14-n3", 117.3);
 window.__timelines["s14"] = tl;
   </script>
 </template>

@@ -1,82 +1,67 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif}
 .wrap{position:absolute;inset:0;overflow:hidden}
-.bgfill{position:absolute;inset:0}
-.art{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.hd{position:absolute;left:90px;width:900px;text-align:center;font-weight:900;line-height:1.04;letter-spacing:-0.01em;color:#1D2B36}
-.hd .w{display:inline-block;position:relative}
-.hd .hi b{position:relative;z-index:1;font-weight:900}
-.hd .mk{position:absolute;left:-10px;right:-10px;bottom:6%;height:42%;background:var(--mk,#F2B33D);border-radius:10px;z-index:0;transform-origin:0 50%}
-.sub{position:absolute;left:110px;width:860px;text-align:center;font-weight:800;line-height:1.15}
-.chip{position:absolute;padding:12px 30px;border-radius:999px;font-weight:900;white-space:nowrap;letter-spacing:0.02em}
-.badge{position:absolute;width:220px;height:230px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(29,43,54,0.12)}
-.badge span{font-weight:900;font-size:36px;color:#1D2B36;margin-top:2px}
-.card{position:absolute;background:#FFFFFF;border-radius:36px;box-shadow:0 14px 0 rgba(0,0,0,0.15)}
+.stage{position:absolute;inset:0;transform:translateY(100px)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,#FAF9F7 0%,#EFEEEB 55%,#E2E0DC 100%)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
+.ln .w{display:inline-block}
+.sm{font-weight:800!important;letter-spacing:0.02em}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:#FFFFFF;color:#141414;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:#141414;color:#FFFFFF}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#E5402A;color:#fff;font-style:normal;font-size:0.8em}
+.card{position:absolute;border-radius:40px;box-shadow:0 26px 60px rgba(0,0,0,0.10),0 4px 12px rgba(0,0,0,0.05)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:#141414;margin-top:8px}
+.card .ic{display:flex}
+.bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:#141414}
 
-#root .bgfill{background:#2C2238}
-#s12-h1 .mk,#s12-h2 .mk{background:#D94A3D}
+
   </style>
   <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
     <div id="s12-wrap" class="wrap">
       <div class="bgfill"></div>
-      <svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><path d="M0,1370 Q270,1270 560,1360 Q820,1440 1080,1320 L1080,1920 L0,1920Z" fill="#3A2C45"/><path d="M0,1500 Q300,1400 600,1500 Q860,1580 1080,1480 L1080,1920 L0,1920Z" fill="#2A1F33"/></svg>
-      <div id="s12-scale" class="layer" style="transform-origin:540px 1330px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1330) scale(0.95)"><g class="bob"><rect x="-14" y="-420" width="28" height="420" rx="10" fill="#1D2B36"/><path d="M-110,0 L110,0 L80,-40 L-80,-40Z" fill="#1D2B36"/></g></g></svg></div>
-      <div id="s12-beam" class="layer" style="transform-origin:540px 931px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,931) scale(0.95)"><g class="bob"><rect x="-260" y="-12" width="520" height="24" rx="12" fill="#1D2B36"/><circle cx="0" cy="0" r="26" fill="#F2B33D"/><g transform="translate(-250,0)"><line x1="-70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><line x1="70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><path d="M-100,140 Q0,200 100,140Z" fill="#F2B33D"/><g transform="translate(0,138)"><g transform="scale(0.8)"><path transform="scale(0.8)" d="M0,30 C-70,-20 -60,-80 -18,-80 C-4,-80 0,-66 0,-58 C0,-66 4,-80 18,-80 C60,-80 70,-20 0,30Z" fill="#6FA77F"/></g></g></g><g transform="translate(250,0)"><line x1="-70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><line x1="70" y1="140" x2="0" y2="0" stroke="#1D2B36" stroke-width="5"/><path d="M-100,140 Q0,200 100,140Z" fill="#F2B33D"/><g transform="translate(0,138)"><g transform="translate(0,-10) scale(0.5)"><path d="M-110,-20 Q-130,-130 -40,-170 Q60,-200 110,-120 Q150,-40 90,0 Q0,30 -110,-20Z" fill="#7C7F8C"/><path d="M-60,-120 Q-20,-150 30,-130" stroke="#5E6170" stroke-width="10" fill="none" stroke-linecap="round"/></g></g></g></g></g></svg></div>
-      <div id="s12-earth" class="layer" style="transform-origin:540px 1301px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1180) scale(0.55)"><g class="bob"><circle cx="0" cy="0" r="220" fill="#4F8FC0"/><path d="M-150,-120 Q-90,-170 -40,-130 Q-10,-90 -60,-60 Q-120,-40 -150,-120Z M20,-170 Q90,-180 140,-120 Q160,-60 110,-50 Q60,-90 20,-170Z M-120,30 Q-60,10 -30,60 Q-20,130 -80,160 Q-140,120 -120,30Z M40,20 Q120,0 170,60 Q150,140 70,150 Q30,90 40,20Z" fill="#9CC9A6"/><circle cx="0" cy="0" r="220" fill="none" stroke="#1D2B36" stroke-opacity="0.18" stroke-width="10"/></g></g></svg></div>
-      <div id="s12-rock" class="layer" style="transform-origin:540px 1080px"><svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><g transform="translate(540,1080) scale(0.8)"><g class="bob"><path d="M-110,-20 Q-130,-130 -40,-170 Q60,-200 110,-120 Q150,-40 90,0 Q0,30 -110,-20Z" fill="#7C7F8C"/><path d="M-60,-120 Q-20,-150 30,-130" stroke="#5E6170" stroke-width="10" fill="none" stroke-linecap="round"/></g></g></svg></div>
-      <div id="s12-h1" class="hd" style="font-size:110px;top:230px;color:#FFF4E0;"><span class="w">Balasan</span> <span class="w">dosa</span> <span class="w">di</span> <span class="w hi"><i class="mk"></i><b>AKHIRAT</b></span></div><div id="s12-h2" class="hd" style="font-size:110px;top:230px;color:#FFF4E0;"><span class="w">atau</span> <span class="w hi"><i class="mk"></i><b>DIUJI</b></span> <span class="w">di</span> <span class="w">dunia</span></div>
+      <div class="stage"><div class="row" style="top:280px"><span id="s12-k" class="ln " style="font-family:var(--fd);font-size:120px;color:#141414">Balasan kufur</span></div><div id="s12-r1" class="card" style="left:110px;top:470px;width:860px;height:290px;background:#FFFFFF;"><div style="position:absolute;left:40px;top:45px" id="s12-r1-ic"><svg viewBox="0 0 100 100" width="200" height="200" fill="#141414"><rect x="47" y="18" width="6" height="64"/><rect x="30" y="82" width="40" height="8" rx="3"/><rect x="12" y="24" width="76" height="6" rx="3"/><path d="M8 56 L20 30 L32 56Z M68 56 L80 30 L92 56Z" fill="none" stroke="#141414" stroke-width="3"/><path d="M6 56 C10 68 30 68 34 56Z"/><path d="M66 56 C70 68 90 68 94 56Z" fill="#E5402A"/></svg></div><div style="position:absolute;left:280px;top:56px"><span class="pill dark" style="font-size:36px;padding:8px 22px"><i class="num">1</i>Balasan</span></div><div id="s12-r1-t" style="position:absolute;left:280px;top:136px;font-family:var(--fd);font-weight:700;font-size:70px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#141414">Dosa di <span style="color:#E5402A">akhirat</span></div></div><div id="s12-r2" class="card" style="left:110px;top:820px;width:860px;height:290px;background:#FFFFFF;"><div style="position:absolute;left:40px;top:45px" id="s12-r2-ic"><svg viewBox="0 0 100 100" width="200" height="200" fill="#141414"><path d="M34 34 C34 16 66 16 66 34" fill="none" stroke="#141414" stroke-width="9"/><path d="M22 40 L78 40 L88 88 L12 88Z"/><text x="50" y="76" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="24" fill="#fff">UJIAN</text></svg></div><div style="position:absolute;left:280px;top:56px"><span class="pill dark" style="font-size:36px;padding:8px 22px"><i class="num">2</i>Balasan</span></div><div id="s12-r2-t" style="position:absolute;left:280px;top:136px;font-family:var(--fd);font-weight:700;font-size:70px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#141414">Diuji <span style="color:#E5402A">di dunia</span></div></div></div>
     </div>
   </div>
   <script>
-const SID = "s12";
 const T0 = 96.05;
 
 const tl = gsap.timeline({ paused: true });
 const at = (t) => Math.max(0, t - T0);
 const H = {
-  words(sel, t, mode, markT) {
+  // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
+  words(sel, t, mode = "blur") {
     const w = sel + " .w";
-    if (mode === "pop") tl.fromTo(w, { opacity: 0, scale: 0.55, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)", stagger: 0.08 }, at(t));
-    else if (mode === "ink") tl.fromTo(w, { opacity: 0.12 }, { opacity: 1, duration: 0.18, ease: "none", stagger: 0.09 }, at(t));
-    else if (mode === "line") tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at(t));
-    else tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power1.out", stagger: 0.07 }, at(t));
-    if (markT !== undefined) tl.fromTo(sel + " .mk", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out" }, at(markT));
+    if (mode === "rise") tl.fromTo(w, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, at(t));
+    else tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power1.out", stagger: 0.07 }, at(t));
   },
-  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at(t)); },
-  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  popB(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.7)" }, at(t)); },
-  drop(sel, t) { tl.fromTo(sel, { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.75, ease: "bounce.out" }, at(t)); },
-  rise(sel, t, d = 0.7) { tl.fromTo(sel, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
-  slide(sel, t, dx = -600) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.6, ease: "power4.out" }, at(t)); },
-  fade(sel, t, d = 0.4, to = 1) { tl.fromTo(sel, { opacity: 0 }, { opacity: to, duration: d, ease: "power1.out" }, at(t)); },
-  grow(sel, t, d = 0.5) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power3.out" }, at(t)); },
-  growX(sel, t, d = 0.5) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.out" }, at(t)); },
-  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.32, ease: "power4.out" }, at(t)); },
-  dim(sel, t, to = 0.3) { tl.to(sel, { opacity: to, duration: 0.3, ease: "power1.out" }, at(t)); },
-  bob(sel, t0, t1, amp = 10, per = 1.6) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  sway(sel, t0, t1, deg = 4, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.fromTo(sel, { rotation: -deg }, { rotation: deg, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
-  drift(sel, t0, t1, dx = 120) { tl.fromTo(sel, { x: 0 }, { x: dx, duration: t1 - t0, ease: "none" }, at(t0)); },
-  spin(sel, t0, t1, deg = 40) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
-  twinkle(sel, t0, t1) { const n = Math.max(1, Math.floor((t1 - t0) / 1.2)); tl.fromTo(sel, { opacity: 0.35 }, { opacity: 1, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, stagger: { each: 0.23 } }, at(t0)); },
-  shake(sel, t) { tl.fromTo(sel, { x: -14 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" }, at(t)); },
+  line(sel, t) { tl.fromTo(sel, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.24, ease: "power2.out" }, at(t)); },
+  punch(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, at(t)); },
+  card(sel, t, d = 0.75) { tl.fromTo(sel, { opacity: 0, y: 140, rotationX: 38, transformPerspective: 1400, filter: "blur(8px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at(t)); },
+  rise(sel, t, d = 0.6) { tl.fromTo(sel, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
+  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at(t)); },
+  slide(sel, t, dx = -120) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at(t)); },
+  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, at(t)); },
+  dim(sel, t, to = 0.22) { tl.to(sel, { opacity: to, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, at(t)); },
+  growX(sel, t, to = 1, d = 0.7) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: to, duration: d, ease: "expo.out" }, at(t)); },
+  growY(sel, t, d = 0.6) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "expo.out" }, at(t)); },
+  bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
+  shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
+  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
+  floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
 };
 
-
 // scene entrance
-tl.fromTo("#s12-wrap", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }, 0);
-H.words("#s12-h1", 96.55, "blur", 98.65);
-H.popB("#s12-scale", 96.9, 0.6); H.pop("#s12-beam", 97.0, 0.5);
-tl.to("#s12-beam", { rotation: 12, duration: 1.2, ease: "bounce.out" }, at(97.6));
-H.out("#s12-h1", 99.15); tl.to("#s12-scale", { opacity: 0, duration: 0.25 }, at(99.15)); tl.to("#s12-beam", { opacity: 0, duration: 0.25 }, at(99.15));
-H.words("#s12-h2", 99.3, "pop", 101.8);
-H.pop("#s12-earth", 99.6, 0.5);
-H.drop("#s12-rock", 101.75);
-tl.to("#s12-earth", { scaleY: 0.88, duration: 0.2, ease: "power2.out" }, at(102.2));
-tl.to("#s12-earth", { scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.4)" }, at(102.4));
-
+tl.fromTo("#s12-wrap", { opacity: 0, y: 160, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+H.line("#s12-k", 96.5);
+H.card("#s12-r1", 96.9); H.line("#s12-r1-t", 98.6);
+H.card("#s12-r2", 99.3); H.line("#s12-r2-t", 101.75);
+tl.fromTo("#s12-r2-ic", { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "bounce.out" }, at(101.75));
 window.__timelines["s12"] = tl;
   </script>
 </template>
