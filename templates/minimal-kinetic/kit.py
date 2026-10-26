@@ -67,6 +67,15 @@ THEMES = {
                   num_bg="#FF4A2E", num_fg="#1A0A07", nums_bg="#1A0A07", nums_fg="#FF4A2E",
                   shadow="0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(255,74,46,0.22)",
                   grad="linear-gradient(180deg,#FFC27A 0%,#FF6A3D 50%,#D12A1A 100%)"),
+    # money habits, salary, budgeting, fintech: midnight-navy stage, mint "growth" accent, amber second accent
+    # (gold objects stay gold); reads well over speaker footage (first used: simpan-gaji/)
+    "midnight": dict(stage1="#17254F", stage2="#0B1430", stage3="#050A1C", ink="#F2F7FF", acc="#5EF2C0", acc2="#FFB547",
+                     hot="#FF5A5F", mut="#93A2C8", card="#121D3D", cut="#121D3D", card2="#5EF2C0", on2="#06122B",
+                     track="#26355F", soft="#18254A", line="#26355F", tone2="#4A5A8A",
+                     pill_bg="#18254A", pill_fg="#F2F7FF", pills_bg="#5EF2C0", pills_fg="#06122B",
+                     num_bg="#5EF2C0", num_fg="#06122B", nums_bg="#06122B", nums_fg="#5EF2C0",
+                     shadow="0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(94,242,192,0.18)",
+                     grad="linear-gradient(180deg,#DDFFF3 0%,#72F5CB 48%,#1FBF8F 100%)"),
     # tech, health, knowledge, trust: cool light stage, navy type, blue accent, teal second accent
     "ocean": dict(stage1="#F7FAFD", stage2="#EAF1F8", stage3="#D9E4EF", ink="#0F1E33", acc="#1E6BFF", acc2="#14B8A6",
                   hot="#E5402A", mut="#7C8BA0", card="#FFFFFF", cut="#FFFFFF", card2="#0F1E33", on2="#FFFFFF",

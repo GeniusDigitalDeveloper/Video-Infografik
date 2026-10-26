@@ -22,6 +22,7 @@ look like molten gold, a calm mosque or a warning siren. Choose for beauty and p
 | `gold-light` | gold topics when a bright look is wanted (`pg-tutorial/`) | cream/champagne `#FFFDF7→#EEDFBE` | dark brown `#2A2014` | deep gold `#A87512` + gradient |
 | `ember` | hell, punishment, sin, warning, danger | charcoal red `#2B1512→#0A0505` | warm white | fire red `#FF4A2E` + gradient |
 | `ocean` | tech, health, knowledge, trust | cool light `#F7FAFD→#D9E4EF` | navy `#0F1E33` | blue `#1E6BFF`, teal `#14B8A6` |
+| `midnight` | money habits, salary, budgeting, fintech; great over speaker footage (`simpan-gaji/`) | midnight navy `#17254F→#050A1C` | ice white `#F2F7FF` | mint `#5EF2C0` + gradient, amber `#FFB547` |
 
 - A talk can change mood: keep the film theme and switch only the scene that needs it
   (e.g. an `emerald` religious talk with an `ember` scene about the punishment).

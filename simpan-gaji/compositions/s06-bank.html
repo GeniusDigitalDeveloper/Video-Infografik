@@ -1,0 +1,129 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;--stage1:#17254F;--stage2:#0B1430;--stage3:#050A1C;--ink:#F2F7FF;--acc:#5EF2C0;--acc2:#FFB547;--hot:#FF5A5F;--mut:#93A2C8;--card:#121D3D;--cut:#121D3D;--card2:#5EF2C0;--on2:#06122B;--track:#26355F;--soft:#18254A;--line:#26355F;--tone2:#4A5A8A;--pill-bg:#18254A;--pill-fg:#F2F7FF;--pills-bg:#5EF2C0;--pills-fg:#06122B;--num-bg:#5EF2C0;--num-fg:#06122B;--nums-bg:#06122B;--nums-fg:#5EF2C0;--shadow:0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(94,242,192,0.18);--grad:linear-gradient(180deg,#DDFFF3 0%,#72F5CB 48%,#1FBF8F 100%)}
+.wrap{position:absolute;inset:0;overflow:hidden}
+.stage{position:absolute;inset:0;transform:translateY(100px)}
+.bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,var(--stage1) 0%,var(--stage2) 55%,var(--stage3) 100%)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.ln{display:inline-block;font-weight:700;text-transform:uppercase;line-height:1.0;letter-spacing:0.005em;white-space:nowrap}
+.ln .w{display:inline-block}
+.sm{font-weight:800!important;letter-spacing:0.02em}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:var(--pill-bg);color:var(--pill-fg);font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.10)}
+.pill.dark{background:var(--pills-bg);color:var(--pills-fg)}
+.pill .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--num-bg);color:var(--num-fg);font-style:normal;font-size:0.8em}
+.pill.dark .num{background:var(--nums-bg);color:var(--nums-fg)}
+.card{position:absolute;border-radius:40px;box-shadow:var(--shadow)}
+.card .lab{font-family:var(--fs);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink);margin-top:8px}
+.card .ic{display:flex}
+.bar{position:absolute;height:34px;border-radius:17px;transform-origin:0 50%}
+.cap{position:absolute;font-family:var(--fs);font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink)}
+.cam{position:absolute;inset:0;transform-origin:50% 40%}
+.mk{background:linear-gradient(color-mix(in srgb,var(--acc) 38%,transparent),color-mix(in srgb,var(--acc) 38%,transparent)) no-repeat 0 92%/0% 0.42em;padding:0 0.06em}
+.acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+#s06-wrap{--hx:540px;--hy:790px;--hr:1300px}.bgfill{-webkit-mask:radial-gradient(circle var(--hr) at var(--hx) var(--hy),transparent 98.5%,#000 100%);mask:radial-gradient(circle var(--hr) at var(--hx) var(--hy),transparent 98.5%,#000 100%)}.bring{position:absolute;border-radius:50%;left:calc(var(--hx) - var(--hr) - 9px);top:calc(var(--hy) - var(--hr) - 109px);width:calc(var(--hr) * 2 + 18px);height:calc(var(--hr) * 2 + 18px);border:7px solid var(--acc);box-shadow:0 0 34px color-mix(in srgb,var(--acc) 55%,transparent),inset 0 0 24px rgba(0,0,0,0.35)}
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div id="s06-wrap" class="wrap">
+      <div class="bgfill"></div>
+      <div class="stage" data-layout-allow-overflow><div id="s06-cam" class="cam"><div class="bring" data-layout-ignore></div><div id="s06-i" style="position:absolute;left:120px;top:418px"><svg viewBox="0 0 100 100" width="110" height="110" fill="var(--ink)"><path d="M50 6 L94 30 L6 30Z"/><rect x="6" y="84" width="88" height="10" rx="3"/><g fill="var(--acc)"><rect x="16" y="38" width="12" height="40" rx="3"/><rect x="44" y="38" width="12" height="40" rx="3"/><rect x="72" y="38" width="12" height="40" rx="3"/></g></svg></div><div class="row" style="top:430px"><span id="s06-a" class="ln " style="font-family:var(--fd);font-size:84px;color:var(--ink)"><span class="w">Duit</span> <span class="w">dalam</span> <span class="w acc" style="color:var(--acc)">bank</span></span></div><div id="s06-g" style="position:absolute;left:237px;top:597px;width:606px;height:406px"><svg viewBox="0 0 606 356" width="606" height="356" style="position:absolute;left:0;top:0;overflow:visible"><path d="M 33.0 303.0 A 270 270 0 0 1 573.0 303.0" fill="none" stroke="var(--track)" stroke-width="46"/><path class="gv" d="M 33.0 303.0 A 270 270 0 0 1 573.0 303.0" fill="none" stroke="var(--hot)" stroke-width="46" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/><line x1="70.0" y1="303.0" x2="96.0" y2="303.0" stroke="var(--mut)" stroke-width="6" stroke-linecap="round"/><line x1="81.4" y1="231.0" x2="92.8" y2="234.7" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="114.5" y1="166.0" x2="124.2" y2="173.1" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="166.0" y1="114.5" x2="173.1" y2="124.2" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="231.0" y1="81.4" x2="234.7" y2="92.8" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="303.0" y1="70.0" x2="303.0" y2="96.0" stroke="var(--mut)" stroke-width="6" stroke-linecap="round"/><line x1="375.0" y1="81.4" x2="371.3" y2="92.8" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="440.0" y1="114.5" x2="432.9" y2="124.2" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="491.5" y1="166.0" x2="481.8" y2="173.1" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="524.6" y1="231.0" x2="513.2" y2="234.7" stroke="var(--mut)" stroke-width="4" stroke-linecap="round"/><line x1="536.0" y1="303.0" x2="510.0" y2="303.0" stroke="var(--mut)" stroke-width="6" stroke-linecap="round"/></svg><div class="nd" style="position:absolute;left:295px;top:86px;width:16px;height:217px;border-radius:8px;background:var(--ink);transform-origin:50% 100%;transform:rotate(-90deg)"></div><div style="position:absolute;left:273px;top:273px;width:60px;height:60px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 12px var(--card)"></div><span class="cap" style="left:0;top:325px;font-size:30px;color:var(--mut)">Tahan</span><span class="cap" style="right:0;top:325px;font-size:30px;color:var(--mut)">Tergoda</span></div><span id="s06-t1" class="pill" style="position:absolute;left:80px;top:620px;font-size:36px;transform:rotate(-8deg);background:var(--acc2);color:var(--on2)">Sale!</span><span id="s06-t2" class="pill" style="position:absolute;left:830px;top:600px;font-size:36px;transform:rotate(7deg);background:var(--acc2);color:var(--on2)">Baru</span><span id="s06-t3" class="pill" style="position:absolute;left:70px;top:990px;font-size:36px;transform:rotate(-5deg);background:var(--acc2);color:var(--on2)">Promo</span><div class="row" style="top:1010px"><span id="s06-b" class="ln sm" style="font-family:var(--fs);font-size:64px;color:var(--ink)">Mudah tergoda</span></div><div class="row" style="top:1090px"><span id="s06-s" class="ln" style="font-family:var(--fd);font-size:128px;color:var(--hot);display:inline-flex;align-items:center;gap:22px"><span style="display:inline-flex;color:var(--hot)"><svg viewBox="0 0 100 100" width="112" height="112" fill="var(--hot)"><path d="M6 14 L20 14 L30 62 L80 62 L90 28 L26 28" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="36" cy="80" r="8"/><circle cx="74" cy="80" r="8"/></svg></span>Beli!</span></div></div></div>
+    </div>
+  </div>
+  <script>
+const T0 = 21.93;
+const CAM = "#s06-cam";
+
+const tl = gsap.timeline({ paused: true });
+const CUTS = [[5.76, 6.02], [9.3, 10.3], [12.86, 13.18], [20.48, 20.72]];
+const rm = (t) => CUTS.reduce((o, [a, b]) => (t >= b ? o - (b - a) : t > a ? o - (t - a) : o), t);
+const at = (t) => Math.max(0, rm(t) - T0);
+const H = {
+  // headline entrances: per-word blur-in, per-word rise, whole-line blur, punch-in
+  words(sel, t, mode = "blur") {
+    const w = sel + " .w";
+    if (mode === "rise") tl.fromTo(w, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, at(t));
+    else tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power1.out", stagger: 0.07 }, at(t));
+  },
+  line(sel, t) { tl.fromTo(sel, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.24, ease: "power2.out" }, at(t)); },
+  punch(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 1.8, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, at(t)); },
+  card(sel, t, d = 0.75) { tl.fromTo(sel, { opacity: 0, y: 140, rotationX: 38, transformPerspective: 1400, filter: "blur(8px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at(t)); },
+  rise(sel, t, d = 0.6) { tl.fromTo(sel, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, at(t)); },
+  pop(sel, t, d = 0.5) { tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at(t)); },
+  slide(sel, t, dx = -120) { tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, at(t)); },
+  out(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, at(t)); },
+  dim(sel, t, to = 0.22) { tl.to(sel, { opacity: to, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, at(t)); },
+  growX(sel, t, to = 1, d = 0.7) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: to, duration: d, ease: "expo.out" }, at(t)); },
+  growY(sel, t, d = 0.6) { tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "expo.out" }, at(t)); },
+  bump(sel, t) { tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)", immediateRender: false }, at(t)); },
+  shake(sel, t) { tl.fromTo(sel, { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(1, 0.3)", immediateRender: false }, at(t)); },
+  stamp(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.out" }, at(t)); },
+  count(sel, t, from, to, d, fmt) { const o = { v: from }; const el = document.querySelector(sel); tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, at(t)); },
+  spin(sel, t0, t1, deg) { tl.fromTo(sel, { rotation: 0 }, { rotation: deg, duration: t1 - t0, ease: "none" }, at(t0)); },
+  floaty(sel, t0, t1, amp = 10, per = 2.4) { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.to(sel, { y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, at(t0)); },
+  // ---- advanced devices (see the matching Python helpers)
+  ring(sel, t, pct, d = 1.4, fmt = (v) => v + "%") { tl.fromTo(sel + " .rv", { strokeDashoffset: 100 }, { strokeDashoffset: 100 - pct, duration: d, ease: "power2.out" }, at(t)); H.count(sel + " .rnum", t, 0, pct, d, fmt); },
+  gauge(sel, t, pct, d = 1.6) { tl.fromTo(sel + " .gv", { strokeDashoffset: 100 }, { strokeDashoffset: 100 - pct, duration: d, ease: "power3.out" }, at(t)); tl.fromTo(sel + " .nd", { rotation: -90 }, { rotation: -90 + 1.8 * pct, duration: d, ease: "back.out(1.4)" }, at(t)); },
+  chart(sel, t, d = 1.8) {
+    const p = document.querySelector(sel + " .ll"), dot = document.querySelector(sel + " .ld"), L = p.getTotalLength(), o = { v: 0 };
+    const put = () => { const q = p.getPointAtLength(L * o.v); dot.setAttribute("cx", q.x); dot.setAttribute("cy", q.y); };
+    tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, at(t));
+    tl.fromTo(o, { v: 0 }, { v: 1, duration: d, ease: "power1.inOut", immediateRender: false, onUpdate: put }, at(t)); put();
+    tl.fromTo(sel + " .ld", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at(t));
+    tl.fromTo(sel + " .la", { opacity: 0 }, { opacity: 0.16, duration: 0.8 }, at(t) + d * 0.5);
+    if (document.querySelector(sel + " .lv")) tl.fromTo(sel + " .lv", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, at(t) + d);
+  },
+  waffle(sel, t, d = 1.4) { tl.fromTo(sel + " .c", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: { amount: 0.5, from: "start" } }, at(t)); tl.fromTo(sel + " .f", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.2)", stagger: { amount: d } }, at(t) + 0.45); },
+  globe(sel, t0, t1, speed = 30) {
+    const svg = document.querySelector(sel + " svg"), r = +svg.dataset.r, c = +svg.dataset.o, o = { a: 0 }, R = Math.PI / 180;
+    const mers = [...svg.querySelectorAll(".mer")], pins = [...svg.querySelectorAll(".pin")], sat = svg.querySelector(".sat");
+    const put = () => {
+      mers.forEach((m) => m.setAttribute("rx", Math.abs(r * Math.sin((+m.dataset.lon + o.a) * R)).toFixed(1)));
+      pins.forEach((g) => { const la = +g.dataset.lat * R, lo = (+g.dataset.lon + o.a) * R, z = Math.cos(la) * Math.cos(lo);
+        g.setAttribute("transform", `translate(${(c + r * Math.cos(la) * Math.sin(lo)).toFixed(1)} ${(c - r * Math.sin(la)).toFixed(1)})`);
+        g.style.opacity = z > 0.05 ? 1 : 0; });
+      if (sat) { const b = o.a * 2 * R; sat.setAttribute("cx", (c + sat.dataset.rx * Math.cos(b)).toFixed(1)); sat.setAttribute("cy", (c + sat.dataset.ry * Math.sin(b)).toFixed(1)); }
+    };
+    tl.fromTo(o, { a: 0 }, { a: speed * (t1 - t0), duration: t1 - t0, ease: "none", immediateRender: false, onUpdate: put }, at(t0)); put();
+  },
+  pins(sel, t, step = 0.25) { document.querySelectorAll(sel + " .pin").forEach((g, k) => { tl.fromTo(g.querySelector(".pc"), { attr: { r: 0 } }, { attr: { r: 16 }, duration: 0.4, ease: "back.out(3)" }, at(t) + k * step); tl.fromTo(g.querySelector(".pr"), { attr: { r: 0 }, opacity: 0.5 }, { attr: { r: 60 }, opacity: 0, duration: 1.0, ease: "power2.out" }, at(t) + k * step); }); },
+  venn(sel, t) { tl.fromTo(sel + " .vc", { x: (i, el) => +el.dataset.dx * 2.2, opacity: 0 }, { x: 0, opacity: 0.9, duration: 0.9, ease: "expo.out" }, at(t)); tl.fromTo(sel + " .vl", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, at(t) + 0.5); if (document.querySelector(sel + " .vm")) tl.fromTo(sel + " .vm", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, at(t) + 0.9); },
+  funnel(sel, t, step = 0.3) { tl.fromTo(sel + " .fl", { opacity: 0, y: -60, scaleX: 0.7 }, { opacity: 1, y: 0, scaleX: 1, duration: 0.5, ease: "expo.out", stagger: step }, at(t)); },
+  flow(sel, times) {
+    const segs = document.querySelectorAll(sel + " .fs"), nodes = document.querySelectorAll(sel + " .fn"), labs = document.querySelectorAll(sel + " .fb");
+    times.forEach((tt, k) => { tl.fromTo(nodes[k], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, at(tt));
+      tl.fromTo(labs[k], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, at(tt) + 0.1);
+      if (k && segs[k - 1]) tl.fromTo(segs[k - 1], { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, Math.max(0, at(tt) - 0.45)); });
+  },
+  roll(sel, t, d = 1.3) { tl.fromTo(sel + " .strip", { y: 0 }, { y: (i, el) => -(10 + +el.dataset.d) * +el.dataset.h, duration: d, ease: "power3.out", stagger: 0.1 }, at(t)); },
+  orbit(sel, t, step = 0.12) { tl.fromTo(sel + " .oh", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, at(t)); tl.fromTo(sel + " .os", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: step }, at(t) + 0.3); tl.fromTo(sel + " .oc", { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.3 }, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", stagger: step }, at(t) + 0.3); },
+  burst(sel, t) { tl.fromTo(sel + " .bp", { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.2, rotation: 0 }, { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, opacity: 1, scale: 1, rotation: (i, el) => +el.dataset.r, duration: 0.9, ease: "power3.out" }, at(t)); tl.to(sel + " .bp", { opacity: 0, duration: 0.5, ease: "power1.in" }, at(t) + 0.7); },
+  type(sel, t, cps = 24) { const el = document.querySelector(sel), s = el.dataset.text, o = { n: 0 }; const put = () => { el.textContent = s.slice(0, Math.round(o.n)); };
+    tl.fromTo(o, { n: 0 }, { n: s.length, duration: s.length / cps, ease: "none", immediateRender: false, onUpdate: put }, at(t)); put(); },
+  mark(sel, t, d = 0.45) { tl.fromTo(sel + " .mk", { backgroundSize: "0% 0.42em" }, { backgroundSize: "100% 0.42em", duration: d, ease: "power2.inOut", stagger: 0.15 }, at(t)); },
+  wipe(sel, t, d = 0.55) { tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, at(t)); },
+  draw(sel, t, d = 0.8) { tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at(t)); },
+  tap(sel, t) { tl.fromTo(sel + " .td", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at(t)); tl.fromTo(sel + " .tr", { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 1.9, duration: 0.6, ease: "power2.out" }, at(t) + 0.08); tl.to(sel + " .td", { opacity: 0, duration: 0.25 }, at(t) + 0.45); },
+  chat(sel, t, step = 0.6) { tl.fromTo(sel + " .cb", { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", stagger: step }, at(t)); },
+  cells(sel, t, d = 1.0) { tl.fromTo(sel + " .cm", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)", stagger: d / 12 }, at(t)); },
+  rail(sel, t) { tl.fromTo(sel + " .rk", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, at(t)); },
+  // camera on the scene's .cam layer: slow push-in, pan, or a zoom into a region
+  cam(t, vars, d = 1.2, ease = "power2.inOut") { tl.to(CAM, Object.assign({ duration: d, ease }, vars), at(t)); },
+};
+
+// scene entrance
+tl.fromTo("#s06-wrap", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power2.out" }, 0);
+tl.fromTo("#s06-wrap", { "--hr": "1300px", "--hy": "790px" }, { "--hr": "140px", "--hy": "330px", duration: 0.7, ease: "power3.inOut" }, 22.28 - T0);
+tl.to("#s06-wrap", { "--hr": "1300px", "--hy": "790px", duration: 0.55, ease: "power3.inOut" }, 28.83 - T0);
+tl.to("#s06-wrap .stage", { opacity: 0, duration: 0.3, ease: "power1.in" }, 28.83 - T0);
+
+H.pop("#s06-i", 24.90, 0.45);
+H.words("#s06-a", 25.02);
+H.pop("#s06-g", 25.70, 0.5);
+H.gauge("#s06-g", 26.40, 88, 1.4);
+H.line("#s06-b", 26.50);
+H.pop("#s06-t1", 28.44, 0.4); H.pop("#s06-t2", 28.70, 0.4); H.pop("#s06-t3", 29.00, 0.4);
+H.stamp("#s06-s", 29.62);
+H.shake("#s06-g", 29.66);
+window.__timelines["s06"] = tl;
+  </script>
+</template>
