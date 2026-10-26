@@ -16,6 +16,8 @@ STARTS = [0, 4.40, 6.80, 10.40, 14.00, 17.60, 21.20, 24.80, 28.40, 32.00, 35.60,
 film = Film("PG TUTORIAL", STARTS, end=44.5, voice_dur=43.464, bgm_volume=1.0, theme="gold")
 scene = film.scene
 LINK = "pg2u.my/PG02634238"
+# typing runs pre-mixed from click-soft (assets/sfx/type*.mp3) so the film keeps few audio clips
+SFX_DUR.update({"type4": 0.65, "type6": 0.92, "type12": 1.25})
 
 
 def txt(text, x, y, size=28, color=INK, font="s", extra=""):
@@ -82,7 +84,7 @@ H.pop("#s03-chip", 8.40, 0.45);
 H.tap("#s03-t", 9.10);
 H.bump("#s03-chip", 9.15);
 H.cam(7.3, { scale: 1.04 }, 3.2, "none");
-""", sfx=[("whoosh-short", 7.30, 0.10), ("pop", 9.12, 0.22)])
+""", sfx=[("whoosh-short", 7.10, 0.20), ("whoosh-short", 7.30, 0.16), ("pop", 8.42, 0.24), ("pop", 9.12, 0.36)])
 
 # ---------------------------------------------------------------- S04 L2: website opens, 4 easy steps (flow)
 scene("website", enter="rise",
@@ -98,7 +100,7 @@ H.words("#s04-a", 10.60);
 H.type("#s04-u", 10.90, 26);
 H.line("#s04-k", 11.50);
 H.flow("#s04-f", [11.55, 12.05, 12.55, 13.05]);
-""", sfx=[("whoosh-short", 11.55, 0.10), ("pop", 13.07, 0.25)])
+""", sfx=[("whoosh-short", 10.60, 0.20)] + [("type6", 10.92, 0.14)] + [("pop", 11.57, 0.26), ("pop", 12.07, 0.24), ("pop", 12.57, 0.24), ("pop", 13.07, 0.34)])
 
 
 # ---------------------------------------------------------------- S05 L3: choose the adult account (choice cards + tap)
@@ -125,7 +127,7 @@ H.tap("#s05-c1-t", 15.40);
 H.dim("#s05-c2", 16.10, 0.4);
 H.pop("#s05-c1 .bd", 15.60, 0.45); H.bump("#s05-c1", 15.60);
 H.words("#s05-b", 16.20); H.mark("#s05-b", 16.70);
-""", sfx=[("whoosh-short", 14.50, 0.10), ("pop", 15.42, 0.24)])
+""", sfx=[("whoosh-short", 14.20, 0.20), ("whoosh-short", 14.50, 0.16), ("pop", 15.42, 0.36), ("pop", 15.62, 0.24)])
 
 # ---------------------------------------------------------------- S06 L4: fill in the registration form (typed fields)
 FIELDS = [("Nama penuh (ikut IC)", "Nama anda"), ("Tarikh lahir", "DD-MM-YYYY"), ("E-mel", "anda@email.com"),
@@ -152,7 +154,7 @@ tl.fromTo("#s06-ph .ff", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0
 H.type("#s06-v0", 18.40, 30); H.type("#s06-v1", 18.85, 30); H.type("#s06-v2", 19.30, 30); H.type("#s06-v3", 19.80, 30); H.type("#s06-v4", 20.25, 30);
 H.pop("#s06-btn", 20.30, 0.4);
 H.tap("#s06-t", 20.80);
-""", sfx=[("whoosh-short", 18.00, 0.10), ("pop", 20.82, 0.22)])
+""", sfx=[("whoosh-short", 17.80, 0.20), ("whoosh-short", 18.00, 0.14)] + [("type4", 18.42, 0.14)] + [("type4", 18.87, 0.14)] + [("type4", 19.32, 0.14)] + [("type4", 19.82, 0.14)] + [("type4", 20.27, 0.14)] + [("pop", 20.32, 0.22), ("pop", 20.82, 0.36)])
 
 # ---------------------------------------------------------------- S07 L5: download the app (progress ring)
 scene("app", enter="zoom",
@@ -167,7 +169,7 @@ H.pop("#s07-g", 21.70, 0.5);
 H.ring("#s07-g", 21.90, 100, 1.8);
 H.bump("#s07-g", 23.75);
 H.pop("#s07-p", 23.90, 0.45);
-""", sfx=TICKS(21.90, 1.8, 100, 25, 0.24) + [("pop", 23.92, 0.30)])
+""", sfx=[("whoosh-short", 21.40, 0.20)] + TICKS(21.90, 1.8, 100, 10, 0.24) + [("pop", 23.92, 0.38)])
 
 # ---------------------------------------------------------------- S08 L6: log in with the IC number (12 boxes)
 login = (txt("Username", 60, 50, 34, INK) + cells("s08-u", 430, 108, 12, 54, 8) +
@@ -190,8 +192,8 @@ H.cells("#s08-p", 26.80, 1.0);
 H.rise("#s08-n", 27.40, 0.5);
 tl.fromTo("#s08-x", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power4.out" }, at(27.70));
 H.tap("#s08-t", 28.05);
-""", sfx=[("click-soft", 26.10, 0.16), ("click-soft", 26.50, 0.16), ("click-soft", 27.10, 0.16), ("click-soft", 27.50, 0.16),
-          ("pop", 28.07, 0.22)])
+""", sfx=[("whoosh-short", 25.00, 0.20), ("whoosh-short", 25.30, 0.14)] + [("type12", 25.82, 0.16)] + [("type12", 26.82, 0.16)] + [("pop", 27.72, 0.22),
+          ("pop", 28.07, 0.36)])
 
 # ---------------------------------------------------------------- S09 L7: buy gold GAP from RM100 (odometer + ingots)
 scene("beli", enter="iris",
@@ -210,7 +212,7 @@ H.line("#s09-o", 28.90); H.roll("#s09-o", 28.90, 1.3);
 tl.fromTo("#s09-g", { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: 0.7, ease: "bounce.out" }, at(29.90));
 H.words("#s09-b", 30.25);
 H.line("#s09-n", 30.45);
-""", sfx=ROLL_TICKS(28.90, 1.3, 3) + [("pop", 30.22, 0.30)])
+""", sfx=[("whoosh-short", 28.60, 0.20)] + ROLL_TICKS(28.90, 1.3, 3, 0.3) + [("pop", 30.22, 0.38)])
 
 # ---------------------------------------------------------------- S10 L8: confirm & pay FPX (checklist + coin burst)
 CHECKS = ["Isi pengakuan bayaran", "Pilih bank (FPX)", "Tekan bayar"]
@@ -233,7 +235,7 @@ H.card("#s10-card", 32.50);
 H.slide("#s10-r0", 32.80); H.slide("#s10-r1", 33.20); H.slide("#s10-r2", 33.60);
 H.pop("#s10-c0", 33.00, 0.4); H.pop("#s10-c1", 33.40, 0.4); H.pop("#s10-c2", 33.80, 0.4);
 H.burst("#s10-b", 34.40); H.stamp("#s10-s", 34.40);
-""", sfx=[("whoosh-short", 32.50, 0.10), RISER(34.40, 0.12), ("pop", 34.42, 0.36)])
+""", sfx=[("whoosh-short", 32.20, 0.20), ("whoosh-short", 32.50, 0.14), ("pop", 33.02, 0.24), ("pop", 33.42, 0.24), ("pop", 33.82, 0.24), RISER(34.40, 0.18), ("pop", 34.42, 0.42)])
 
 # ---------------------------------------------------------------- S11 "Macam mana? Senang kan?" (recap orbit)
 hub = '<span style="font-family:var(--fd);font-weight:700;font-size:56px;line-height:1;text-transform:uppercase;text-align:center">GAP<br>emas</span>'
