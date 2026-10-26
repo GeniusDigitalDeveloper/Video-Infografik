@@ -1,4 +1,4 @@
-"""PG TUTORIAL: "Macam mana nak mula simpan emas" — voice intro, the real screen-recorded tutorial
+"""PG TUTORIAL: "Macam mana nak mula simpan emas" — voice intro on the speaker's own footage, the real screen-recorded tutorial
 (cropped to the phone screen, assets/video/tutorial.mp4, 8 steps slowed to ~75 % speed) in a phone frame on the left
 with a step-by-step text explanation on the right, voice outro. minimal-kinetic kit, "gold-light" theme.
 
@@ -31,13 +31,27 @@ def button(bid, text, x, y, w, h=76, size=32):
             f'{CENTER};font-family:var(--fs);font-weight:800;font-size:{size}px;text-transform:uppercase;letter-spacing:0.03em;color:{ON2}">{text}</div>')
 
 
+# ---------------------------------------------------------------- voiced parts: the speaker's own footage behind the infographic
+# (user request, v7): in the voiced intro/outro the original recording of the speaker plays full-frame under the
+# scenes (index overlays at z-index 0); those scenes drop their stage fill for a dark top/bottom scrim, use the dark
+# "gold" theme (ivory + bright gold reads on the footage) and keep text in the sky (top) and on the body (bottom),
+# never over the face. Intro clip: src 0–4.46 + 5.16–7.70 (same "Ok" cut as the voice, burned-in title blurred);
+# outro clip: src 49.74–56.9 then the last frame held.
+film.overlay('      <video id="spk1" class="clip" src="assets/video/spk_intro.mp4" data-start="0" data-duration="7.0" data-track-index="18" '
+             'muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0"></video>\n')
+film.overlay('      <video id="spk2" class="clip" src="assets/video/spk_outro.mp4" data-start="59.2" data-duration="9.3" data-track-index="19" '
+             'muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0"></video>\n')
+ON_FOOTAGE = (".bgfill{background:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.15) 26%,rgba(0,0,0,0) 38%,"
+              "rgba(0,0,0,0.28) 46%,rgba(0,0,0,0.55) 54%,rgba(0,0,0,0.74) 100%)!important}"
+              ".row{filter:drop-shadow(0 4px 14px rgba(0,0,0,0.55))}")
+
 # ---------------------------------------------------------------- S01 hook: many people ask (frame 0 = question)
-scene("hook",
-      html=line("s01-k", "Ramai yang tanya saya…", 170, 50, GREY, font="s", cls="sm") +
-      chatstack("s01-c", 160, 280, [("A", "Macam mana nak mula simpan emas?"), ("S", "Nak start simpan emas, macam mana ya?"),
-                                    ("N", "Cara nak mula simpan emas?")]) +
-      words("s01-a", "Macam mana nak mula", 860, 70) +
-      line("s01-b", "Simpan emas?", 950, 170, ACC),
+scene("hook", theme="gold", css=ON_FOOTAGE,
+      html=line("s01-k", "Ramai yang tanya saya…", 150, 48, INK, font="s", cls="sm") +
+      chatstack("s01-c", 60, 230, [("A", "Macam mana nak mula simpan emas?"), ("S", "Nak start simpan emas, macam mana ya?"),
+                                   ("N", "Cara nak mula simpan emas?")], w=960, size=34) +
+      words("s01-a", "Macam mana nak mula", 1010, 56) +
+      line("s01-b", "Simpan emas?", 1080, 140, ACC),
       js="""
 tl.fromTo("#s01-k", { scale: 0.94 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
 tl.fromTo("#s01-c .cb:first-child", { scale: 0.94 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
@@ -47,14 +61,13 @@ H.punch("#s01-b", 3.38);
 """, sfx=[("pop", 0.92, 0.14), ("pop", 1.62, 0.14), ("pop", 3.40, 0.35)])
 
 # ---------------------------------------------------------------- S02 one simple way
-scene("caranya", enter="zoom",
-      html=line("s02-k", "Saya tunjuk", 290, 56, GREY, font="s", cls="sm") +
-      line("s02-n", "1", 370, 380, ACC) +
-      words("s02-a", "Cara *simple*", 790, 140),
+scene("caranya", enter="zoom", theme="gold", css=ON_FOOTAGE,
+      html=line("s02-k", "Saya tunjuk", 1020, 50, INK, font="s", cls="sm") +
+      words("s02-a", "*1* cara *simple*", 1085, 140),
       js="""
 H.line("#s02-k", 4.50);
-H.punch("#s02-n", 4.98);
-H.words("#s02-a", 5.30, "rise");
+H.words("#s02-a", 4.98, "rise");
+H.bump("#s02-a", 5.40);
 """, sfx=[("pop", 5.00, 0.35), RISER(6.80, 0.12)])
 
 # ---------------------------------------------------------------- tutorial (no voice): real recording + explanation
@@ -75,7 +88,7 @@ LX, RX, COLW = 90, 750, 240                   # side columns (left of / right of
 RC = RX + COLW // 2                            # right column centre
 
 
-def tstep(sid, k, title, icon, caption, t_cap, t0, extra="", extra_js="", sfx=(), css="", caption2=None):
+def tstep(sid, k, title, icon, caption, t_cap, t0, extra="", extra_js="", sfx=(), css="", caption2=None, enter="blur"):
     num = (f'<div id="{sid}-n" class="acc" style="position:absolute;left:{LX}px;top:380px;width:{COLW}px;text-align:center;font-family:var(--fd);'
            f'font-weight:700;font-size:130px;line-height:1;color:{ACC}">{k:02d}</div>')
     ico = icard(f"{sid}-i", icon, LX + COLW // 2, 640, 170, None, 0.6)
@@ -89,7 +102,7 @@ def tstep(sid, k, title, icon, caption, t_cap, t0, extra="", extra_js="", sfx=()
         cap2_js = f'H.out("#{sid}-c", {round(t2 - 0.25, 2)});\nH.words("#{sid}-c2", {t2});\n'
         cap2_sfx = [("whoosh-short", round(t2, 2), 0.12)]
     wrap = "white-space:normal!important;max-width:930px;line-height:1.18!important"
-    scene(f"langkah{k}", enter="blur", css=css + f"#{sid}-c,#{sid}-c2{{{wrap}}}",
+    scene(f"langkah{k}", enter=enter, css=css + f"#{sid}-c,#{sid}-c2{{{wrap}}}",
           html=rail(f"{sid}-r", 100, 8, k) + words(f"{sid}-a", title, 168, 68) + FRAME + num + ico + cap + cap2 + extra,
           js=(f'H.rail("#{sid}-r", {t0 + 0.15});\nH.words("#{sid}-a", {t0 + 0.2});\nH.rise("#{sid}-n", {t0 + 0.3}, 0.5);\n'
               f'H.pop("#{sid}-i", {t0 + 0.45}, 0.45);\nH.words("#{sid}-c", {t_cap});\n' + cap2_js + extra_js),
@@ -109,7 +122,7 @@ def rcard(rid, inner, y, h):
 
 
 # L1 link in bio (src 7.6–10.6 → 6.8–10.8)
-tstep("s03", 1, "Tekan *link* di bio", "link", "Buka profil TikTok → tekan *link di bio* → Open", 7.4, 6.8,
+tstep("s03", 1, "Tekan *link* di bio", "link", "Buka profil TikTok → tekan *link di bio* → Open", 7.4, 6.8, enter="iris",
       extra=rcard("s03-x", f'<span style="font-family:var(--fs);font-weight:800;font-size:32px;color:{GREY}">pg2u.my/</span>'
                   f'<span class="acc" style="font-family:var(--fd);font-weight:700;font-size:40px;line-height:1.1;color:{ACC}">PG02634238</span>', 560, 150),
       extra_js='H.card("#s03-x", 8.6, 0.6); H.bump("#s03-x", 9.9);\n', sfx=[("pop", 8.62, 0.28)])
@@ -183,30 +196,35 @@ tstep("s10", 8, "Sahkan &amp; *bayar*", "bank", "Tanda *bayar sendiri*, setuju �
       extra=burst("s10-x", RC, 600, n=12, radius=200, shape="coin", size=46) + rtxt("s10-s", "SIAP!", 540, 100, ACC, "d"),
       extra_js='H.burst("#s10-x", 58.2); H.stamp("#s10-s", 58.2);\n', sfx=[RISER(58.2, 0.18), ("pop", 58.22, 0.42)])
 
-# ---------------------------------------------------------------- S11 "Macam mana? Senang kan?" (recap orbit)
-hub = '<span style="font-family:var(--fd);font-weight:700;font-size:56px;line-height:1;text-transform:uppercase;text-align:center">GAP<br>emas</span>'
-scene("senang", enter="blur",
-      html=words("s11-a", "Macam mana?", 200, 96) +
-      orbit("s11-o", 540, 680, ["Daftar", "Download", "Login", "Beli GAP", "Bayar"], rx=340, ry=230, hub=hub, hub_size=230) +
-      line("s11-b", "Senang kan?", 975, 150, ACC) +
-      pill("s11-p", "Akaun emas GAP Public Gold", 1150, dark=True, size=34),
+# ---------------------------------------------------------------- S11 "Macam mana? Senang kan?" (on the speaker footage)
+STEPS5 = ["Daftar", "Download", "Login", "Beli GAP", "Bayar"]
+def recap_pill(k, t):
+    cls = "pill dark" if k == 4 else "pill"
+    return f'<span id="s11-p{k}" class="{cls}" style="font-size:36px"><i class="num">{k + 1}</i>{t}</span>'
+
+
+recap = "".join(f'<div class="row" style="top:{y}px;display:flex;justify-content:center;gap:22px">'
+                + "".join(recap_pill(k, STEPS5[k]) for k in ks) + "</div>" for y, ks in ((270, (0, 1, 2)), (372, (3, 4))))
+scene("senang", enter="iris", theme="gold", css=ON_FOOTAGE,
+      html=words("s11-a", "Macam mana?", 140, 96) + recap +
+      line("s11-b", "Senang kan?", 1000, 140, ACC) +
+      pill("s11-g", "Akaun emas GAP Public Gold", 1158, dark=True, size=32),
       js="""
 H.words("#s11-a", 59.80);
-H.orbit("#s11-o", 59.90, 0.12);
-H.punch("#s11-b", 60.42);
-H.pop("#s11-p", 61.40, 0.45);
-""", sfx=[("pop", 60.44, 0.35)])
+""" + "".join(f'H.pop("#s11-p{k}", {round(59.95 + k * 0.12, 2)}, 0.4);\n' for k in range(5)) + """H.punch("#s11-b", 60.42);
+H.pop("#s11-g", 61.00, 0.45);
+""", sfx=[("pop", 60.44, 0.35), ("whoosh-short", 59.95, 0.12)])
 
 # ---------------------------------------------------------------- S12 CTA: "Apa tunggu lagi? Jom daftar sekarang. Bye!"
-cta = (f'<div style="display:flex">{ic(ICON["goldstack"], 150)}</div>'
-       f'<div style="font-family:var(--fd);font-weight:700;font-size:58px;line-height:1.1;color:{INK}">{LINK}</div>'
-       f'<div style="font-family:var(--fs);font-weight:800;font-size:32px;letter-spacing:0.03em;text-transform:uppercase;color:{ACC};margin-top:6px">Link di bio</div>')
-scene("cta", enter="iris",
-      html=words("s12-a", "Apa tunggu lagi?", 220, 96) +
-      line("s12-b", "Jom daftar", 350, 170, ACC) +
-      line("s12-c", "sekarang!", 530, 120) +
-      card("s12-card", 170, 720, 740, 340, cta, extra=CENTER) +
-      line("s12-d", "Bye!", 1110, 80, GREY),
+cta = (f'<div style="display:flex;align-items:center;gap:26px">{ic(ICON["goldstack"], 120)}'
+       f'<div><div style="font-family:var(--fd);font-weight:700;font-size:54px;line-height:1.1;color:{INK}">{LINK}</div>'
+       f'<div style="font-family:var(--fs);font-weight:800;font-size:32px;letter-spacing:0.03em;text-transform:uppercase;color:{ACC};margin-top:6px">Link di bio</div></div></div>')
+scene("cta", enter="blur", theme="gold", css=ON_FOOTAGE,
+      html=words("s12-a", "Apa tunggu lagi?", 130, 90) +
+      line("s12-b", "Jom daftar", 240, 150, ACC) +
+      line("s12-c", "sekarang!", 395, 100) +
+      card("s12-card", 150, 960, 780, 200, cta, extra=CENTER) +
+      line("s12-d", "Bye!", 520, 70),
       js="""
 H.words("#s12-a", 63.32);
 H.punch("#s12-b", 64.56);

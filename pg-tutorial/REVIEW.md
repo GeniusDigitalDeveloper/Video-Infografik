@@ -1,6 +1,11 @@
 # PG TUTORIAL — Nota semakan (PREVIEW, belum render final)
 
-## Keputusan kreatif (v2, ikut maklum balas pengguna)
+## Keputusan kreatif (v2–v7, ikut maklum balas pengguna)
+- **v7 — bahagian bercakap guna video asal penceramah** (permintaan pengguna): awal (0–6.6 s) dan akhir (59.2–68.5 s)
+  memaparkan rakaman asal penuh skrin di bawah infografik (`assets/video/spk_intro.mp4`, `spk_outro.mp4`), dengan potongan
+  "Ok" yang sama seperti suara, tajuk asal yang tercetak ditutup dengan tampalan langit bersih, lapisan gelap atas/bawah,
+  tema `gold` (teks gading + emas terang atas video), teks hanya di langit (atas) dan badan (bawah), tidak menutup muka.
+  Bahagian tutorial kekal latar cerah `gold-light`; peralihan ke/dari tutorial guna `iris`.
 - **Sumber**: suara asal di awal & akhir. Bahagian tanpa suara kini memaparkan **rakaman tutorial sebenar**
   (`assets/video/tutorial.mp4`, dikerat ke skrin telefon 504×1094; v4: **diperlahankan ke ~75 % kelajuan asal**
   supaya setiap tindakan jelas, 39 s asal (tolak skrin loading kosong) → 52.8 s; langkah panjang dapat 2 ayat penerangan)

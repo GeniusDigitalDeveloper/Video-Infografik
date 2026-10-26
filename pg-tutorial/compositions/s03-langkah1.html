@@ -111,7 +111,7 @@ const H = {
 };
 
 // scene entrance
-tl.fromTo("#s03-wrap", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power2.out" }, 0);
+tl.fromTo("#s03-wrap", { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(75% at 50% 45%)", duration: 0.5, ease: "power3.inOut" }, 0);
 H.rail("#s03-r", 6.95);
 H.words("#s03-a", 7.0);
 H.rise("#s03-n", 7.1, 0.5);

@@ -6,8 +6,11 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
 ## The user's standing rules (apply to every video)
 
 1. **Voice only.** Use the user's own voice from the recording; ignore the original visuals.
-   Never replace the voice with TTS.
-2. **No people, no characters, no 3D.** Only 2D infographic: big moving text, icons, cards,
+   Never replace the voice with TTS. **Exception the user asked for (pg-tutorial v7):** when a recording shows the
+   speaker talking to camera, the user may want that original footage kept full-frame behind the infographic in
+   the voiced parts (overlay `<video>` at z-index 0, dark top/bottom scrim, dark theme, text in the sky and on the
+   body, never over the face; cover burned-in titles with a clean sky patch). Ask if unsure; default is infographic only.
+2. **No drawn people, no characters, no 3D.** (Real speaker footage only under the exception in rule 1.) Only 2D infographic: big moving text, icons, cards,
    charts, counters, timelines. (Rejected so far: flat scenes with characters, 3D cartoon.)
 3. **Clean the voice**: shorten pauses, cut repeated words/phrases and fillers
    ("aaa", "emm", "eee", "haa", "okey" used as filler). Keep the original voice, no effects.

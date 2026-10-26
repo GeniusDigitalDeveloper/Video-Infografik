@@ -1,7 +1,7 @@
 <template>
   <style>
 
-#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;--stage1:#FFFDF7;--stage2:#FAF3E3;--stage3:#EEDFBE;--ink:#2A2014;--acc:#A87512;--acc2:#7E5A12;--hot:#D2402A;--mut:#8A7652;--card:#FFFFFF;--cut:#FFFFFF;--card2:#2A2014;--on2:#FBEFD0;--track:#EDE3CC;--soft:#F6EEDC;--line:#E6D8B8;--tone2:#B9A57E;--pill-bg:#FFFFFF;--pill-fg:#2A2014;--pills-bg:#2A2014;--pills-fg:#FBEFD0;--num-bg:#C9962B;--num-fg:#FFFFFF;--nums-bg:#C9962B;--nums-fg:#2A2014;--shadow:0 26px 60px rgba(90,60,10,0.12),0 4px 12px rgba(90,60,10,0.06),inset 0 0 0 2px rgba(201,150,43,0.20);--grad:linear-gradient(180deg,#D6A43C 0%,#A87512 55%,#7A5310 100%)}
+#root{position:absolute;inset:0;overflow:hidden;--fd:'Oswald',sans-serif;--fs:'Montserrat',sans-serif;--stage1:#2E261A;--stage2:#17130D;--stage3:#0B0907;--ink:#FFF6E0;--acc:#F2C14E;--acc2:#C99A3A;--hot:#E8503A;--mut:#A8987A;--card:#211B13;--cut:#211B13;--card2:#F2C14E;--on2:#17130D;--track:#3A3122;--soft:#2C251A;--line:#3A3122;--tone2:#7A6A4E;--pill-bg:#2C251A;--pill-fg:#FFF6E0;--pills-bg:#F2C14E;--pills-fg:#17130D;--num-bg:#F2C14E;--num-fg:#17130D;--nums-bg:#17130D;--nums-fg:#F2C14E;--shadow:0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(242,193,78,0.20);--grad:linear-gradient(180deg,#FFEBB0 0%,#F6CB55 46%,#C98F26 100%)}
 .wrap{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;inset:0;transform:translateY(100px)}
 .bgfill{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 42%,var(--stage1) 0%,var(--stage2) 55%,var(--stage3) 100%)}
@@ -21,12 +21,12 @@
 .cam{position:absolute;inset:0;transform-origin:50% 40%}
 .mk{background:linear-gradient(color-mix(in srgb,var(--acc) 38%,transparent),color-mix(in srgb,var(--acc) 38%,transparent)) no-repeat 0 92%/0% 0.42em;padding:0 0.06em}
 .acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
-
+.bgfill{background:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.15) 26%,rgba(0,0,0,0) 38%,rgba(0,0,0,0.28) 46%,rgba(0,0,0,0.55) 54%,rgba(0,0,0,0.74) 100%)!important}.row{filter:drop-shadow(0 4px 14px rgba(0,0,0,0.55))}
   </style>
   <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
     <div id="s11-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage" data-layout-allow-overflow><div id="s11-cam" class="cam"><div class="row" style="top:200px"><span id="s11-a" class="ln " style="font-family:var(--fd);font-size:96px;color:var(--ink)"><span class="w">Macam</span> <span class="w">mana?</span></span></div><div id="s11-o" style="position:absolute;inset:0"><svg width="1080" height="1920" style="position:absolute;left:0;top:0"><line class="os" x1="540" y1="680" x2="540.0" y2="450.0" stroke="var(--track)" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><line class="os" x1="540" y1="680" x2="863.4" y2="608.9" stroke="var(--track)" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><line class="os" x1="540" y1="680" x2="739.8" y2="866.1" stroke="var(--track)" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><line class="os" x1="540" y1="680" x2="340.2" y2="866.1" stroke="var(--track)" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><line class="os" x1="540" y1="680" x2="216.6" y2="608.9" stroke="var(--track)" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg><div class="oh" style="position:absolute;left:425px;top:565px;width:230px;height:230px;border-radius:50%;background:var(--card2);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--on2)"><span style="font-family:var(--fd);font-weight:700;font-size:56px;line-height:1;text-transform:uppercase;text-align:center">GAP<br>emas</span></div><span class="oc pill" data-dx="0" data-dy="230" style="position:absolute;left:540px;top:450px;transform:translate(-50%,-50%);font-size:34px">Daftar</span><span class="oc pill" data-dx="-323" data-dy="71" style="position:absolute;left:863px;top:609px;transform:translate(-50%,-50%);font-size:34px">Download</span><span class="oc pill" data-dx="-200" data-dy="-186" style="position:absolute;left:740px;top:866px;transform:translate(-50%,-50%);font-size:34px">Login</span><span class="oc pill" data-dx="200" data-dy="-186" style="position:absolute;left:340px;top:866px;transform:translate(-50%,-50%);font-size:34px">Beli GAP</span><span class="oc pill" data-dx="323" data-dy="71" style="position:absolute;left:217px;top:609px;transform:translate(-50%,-50%);font-size:34px">Bayar</span></div><div class="row" style="top:975px"><span id="s11-b" class="ln acc" style="font-family:var(--fd);font-size:150px;color:var(--acc)">Senang kan?</span></div><div class="row" style="top:1150px"><span id="s11-p" class="pill dark" style="font-size:34px">Akaun emas GAP Public Gold</span></div></div></div>
+      <div class="stage" data-layout-allow-overflow><div id="s11-cam" class="cam"><div class="row" style="top:140px"><span id="s11-a" class="ln " style="font-family:var(--fd);font-size:96px;color:var(--ink)"><span class="w">Macam</span> <span class="w">mana?</span></span></div><div class="row" style="top:270px;display:flex;justify-content:center;gap:22px"><span id="s11-p0" class="pill" style="font-size:36px"><i class="num">1</i>Daftar</span><span id="s11-p1" class="pill" style="font-size:36px"><i class="num">2</i>Download</span><span id="s11-p2" class="pill" style="font-size:36px"><i class="num">3</i>Login</span></div><div class="row" style="top:372px;display:flex;justify-content:center;gap:22px"><span id="s11-p3" class="pill" style="font-size:36px"><i class="num">4</i>Beli GAP</span><span id="s11-p4" class="pill dark" style="font-size:36px"><i class="num">5</i>Bayar</span></div><div class="row" style="top:1000px"><span id="s11-b" class="ln acc" style="font-family:var(--fd);font-size:140px;color:var(--acc)">Senang kan?</span></div><div class="row" style="top:1158px"><span id="s11-g" class="pill dark" style="font-size:32px">Akaun emas GAP Public Gold</span></div></div></div>
     </div>
   </div>
   <script>
@@ -111,11 +111,15 @@ const H = {
 };
 
 // scene entrance
-tl.fromTo("#s11-wrap", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power2.out" }, 0);
+tl.fromTo("#s11-wrap", { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(75% at 50% 45%)", duration: 0.5, ease: "power3.inOut" }, 0);
 H.words("#s11-a", 59.80);
-H.orbit("#s11-o", 59.90, 0.12);
+H.pop("#s11-p0", 59.95, 0.4);
+H.pop("#s11-p1", 60.07, 0.4);
+H.pop("#s11-p2", 60.19, 0.4);
+H.pop("#s11-p3", 60.31, 0.4);
+H.pop("#s11-p4", 60.43, 0.4);
 H.punch("#s11-b", 60.42);
-H.pop("#s11-p", 61.40, 0.45);
+H.pop("#s11-g", 61.00, 0.45);
 window.__timelines["s11"] = tl;
   </script>
 </template>

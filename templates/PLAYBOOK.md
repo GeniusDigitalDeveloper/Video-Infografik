@@ -68,6 +68,7 @@ Columns: **basic** (fine, but don't lean on it) · **better** · **wow**. Kit he
 | Scale / world / everyone / ummah | globe icon | `globe` with pins | `globe` spinning + orbit satellite + camera push; registry `world-map` |
 | Place / journey / route | map pin | path with a traveller | registry `nyc-paris-flight`-style route, `offset-path-traveler` |
 | Definition / concept / quote / ayat | big line | `typer` typewriter, `_marker_` highlight (`H.mark`) | mask wipe (`H.wipe`), registry `hw-write-title`, `text-shimmer`, Arabic card with progress bar |
+| Speaker on camera (user wants them kept) | — | footage full-frame under the scenes, scrim, dark theme | text in the sky + on the body, never the face; burned-in titles patched with clean sky (`pg-tutorial/` v7) |
 | Must-not-miss info (a code, a link, a PIN) | coloured chip | `HOT` red card | **red alert pop-up over the footage** (index overlay): bounce in, pulsing red glow, riser + pop, then dock beside the frame (`pg-tutorial/` dealer code) |
 | Warning / sin / punishment / danger | warn icon | `ember` theme scene, shake, `HOT` strike | `funnel` downward + `gauge` to red; registry `rgb-glitch-text` (sparingly) |
 | Reward / success / blessing | check icon | `ring` to 100 %, stamp | `burst` (coins, sparks), light/glow, camera pull-back |
