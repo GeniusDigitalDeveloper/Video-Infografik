@@ -61,8 +61,8 @@ H.words("#s02-a", 5.30, "rise");
 # The recording plays small in ONE fixed, centred phone frame across scenes s03–s10 (index overlay); those
 # scenes draw the same frame at the same place and only cross-fade ("blur" entrance). Around it: step number
 # + icon on the left, the key data on the right, and an animated sentence under the phone saying what happens.
-VW, VH = 330, 716                             # video box (504x1094 recording scaled), stage coordinates
-VX, VY = 540 - VW // 2, 338                   # index adds the 100 px stage shift
+VW, VH = 364, 790                             # video box (504x1094 recording scaled), stage coordinates
+VX, VY = 540 - VW // 2, 262                   # index adds the 100 px stage shift
 FRAME = (f'<div style="position:absolute;left:{VX - 18}px;top:{VY - 18}px;width:{VW + 36}px;height:{VH + 36}px;border-radius:58px;'
          f'background:{CARD};box-shadow:var(--shadow)"><div style="position:absolute;left:18px;top:18px;width:{VW}px;height:{VH}px;'
          f'border-radius:40px;background:{INK}"></div></div>')
@@ -71,12 +71,12 @@ film.overlay(f'      <video id="tut" class="clip" src="assets/video/tutorial.mp4
              f'border-radius:40px;z-index:40"></video>\n',
              'M.fromTo("#tut", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 6.8);\n'
              'M.to("#tut", { opacity: 0, duration: 0.3, ease: "power2.in" }, 59.3);')
-LX, RX, COLW = 90, 728, 262                   # side columns (left of / right of the phone)
+LX, RX, COLW = 90, 750, 240                   # side columns (left of / right of the phone)
 RC = RX + COLW // 2                            # right column centre
 
 
 def tstep(sid, k, title, icon, caption, t_cap, t0, extra="", extra_js="", sfx=(), css="", caption2=None):
-    num = (f'<div id="{sid}-n" class="acc" style="position:absolute;left:{LX}px;top:360px;width:{COLW}px;text-align:center;font-family:var(--fd);'
+    num = (f'<div id="{sid}-n" class="acc" style="position:absolute;left:{LX}px;top:380px;width:{COLW}px;text-align:center;font-family:var(--fd);'
            f'font-weight:700;font-size:130px;line-height:1;color:{ACC}">{k:02d}</div>')
     ico = icard(f"{sid}-i", icon, LX + COLW // 2, 640, 170, None, 0.6)
     cap = words(f"{sid}-c", caption, 1088, 50, INK, font="s", cls="sm").replace('white-space:nowrap', '')
@@ -90,7 +90,7 @@ def tstep(sid, k, title, icon, caption, t_cap, t0, extra="", extra_js="", sfx=()
         cap2_sfx = [("whoosh-short", round(t2, 2), 0.12)]
     wrap = "white-space:normal!important;max-width:930px;line-height:1.18!important"
     scene(f"langkah{k}", enter="blur", css=css + f"#{sid}-c,#{sid}-c2{{{wrap}}}",
-          html=rail(f"{sid}-r", 140, 8, k) + words(f"{sid}-a", title, 205, 80) + FRAME + num + ico + cap + cap2 + extra,
+          html=rail(f"{sid}-r", 100, 8, k) + words(f"{sid}-a", title, 168, 68) + FRAME + num + ico + cap + cap2 + extra,
           js=(f'H.rail("#{sid}-r", {t0 + 0.15});\nH.words("#{sid}-a", {t0 + 0.2});\nH.rise("#{sid}-n", {t0 + 0.3}, 0.5);\n'
               f'H.pop("#{sid}-i", {t0 + 0.45}, 0.45);\nH.words("#{sid}-c", {t_cap});\n' + cap2_js + extra_js),
           sfx=[("whoosh-short", round(t0 + 0.2, 2), 0.2), ("pop", round(t0 + 0.47, 2), 0.16)]
@@ -111,14 +111,14 @@ def rcard(rid, inner, y, h):
 # L1 link in bio (src 7.6–10.6 → 6.8–10.8)
 tstep("s03", 1, "Tekan *link* di bio", "link", "Buka profil TikTok → tekan *link di bio* → Open", 7.4, 6.8,
       extra=rcard("s03-x", f'<span style="font-family:var(--fs);font-weight:800;font-size:32px;color:{GREY}">pg2u.my/</span>'
-                  f'<span class="acc" style="font-family:var(--fd);font-weight:700;font-size:46px;line-height:1.1;color:{ACC}">PG02634238</span>', 560, 150),
+                  f'<span class="acc" style="font-family:var(--fd);font-weight:700;font-size:40px;line-height:1.1;color:{ACC}">PG02634238</span>', 560, 150),
       extra_js='H.card("#s03-x", 8.6, 0.6); H.bump("#s03-x", 9.9);\n', sfx=[("pop", 8.62, 0.28)])
 
 # L2 website + 4 easy steps (src 12.8–15.0 → 10.8–14.4)
 rows4 = "".join(f'<div id="s04-p{k}" style="position:absolute;left:{RX}px;top:{470 + k * 92}px;display:flex;align-items:center;gap:14px">'
                 f'<span style="flex:none;width:52px;height:52px;border-radius:50%;background:{ACC if k == 0 else CARD2};color:{ON2 if k else "#FFFFFF"};'
                 f'{CENTER};font-family:var(--fd);font-weight:700;font-size:32px">{k + 1}</span>'
-                f'<span style="font-family:var(--fs);font-weight:800;font-size:31px;line-height:1.05;text-transform:uppercase;color:{INK};width:196px">{t}</span></div>'
+                f'<span style="font-family:var(--fs);font-weight:800;font-size:29px;line-height:1.05;text-transform:uppercase;color:{INK};width:172px">{t}</span></div>'
                 for k, t in enumerate(["Daftar akaun", "Download app", "Penge&shy;sahan", "Penga&shy;ktifan"]))
 tstep("s04", 2, "Buka *website*", "globe", "Laman dealer dibuka: ikut *4 langkah mudah*", 11.4, 10.8,
       extra=rows4, extra_js="".join(f'H.slide("#s04-p{k}", {round(12.7 + k * 0.3, 2)}, 80);\n' for k in range(4)),
@@ -131,10 +131,27 @@ tstep("s05", 3, "Pilih akaun *dewasa*", "idcard", "Pilih *Akaun Dewasa* (bawah 1
 
 # L4 registration form (src 17.8–23.6 → 18.2–25.8)
 tstep("s06", 4, "Isi *borang*", "plan", "Isi nama ikut IC, tarikh lahir, e-mel &amp; telefon", 18.7, 18.2, caption2=("Masukkan *kod dealer* PG02634238 → Proceed", 22.4),
-      extra=rcard("s06-k", f'<span style="font-family:var(--fs);font-weight:800;font-size:32px;text-transform:uppercase;color:{GREY}">Kod dealer</span>'
-                  f'<span class="acc" style="font-family:var(--fd);font-weight:700;font-size:46px;line-height:1.1;color:{ACC}">PG02634238</span>', 560, 150),
-      extra_js='H.card("#s06-k", 22.5, 0.6); H.bump("#s06-k", 24.4);\n',
-      sfx=[("type6", 21.2, 0.14), ("type6", 22.2, 0.14), ("pop", 22.52, 0.3)])
+      sfx=[("type6", 21.2, 0.14), ("type6", 22.2, 0.14), RISER(22.4, 0.16), ("pop", 22.42, 0.45), ("whoosh-short", 24.1, 0.16)])
+
+# dealer-code ALERT: a red pop-up over the phone (index overlay, above the video) that bounces in with a pulsing
+# glow when the code is typed, then flies to the right column and stays there until the step ends
+TK = theme_tokens(film.theme)
+film.overlay(
+    f'      <div id="kod-pop" style="position:absolute;left:230px;top:600px;width:620px;height:330px;z-index:50;opacity:0;transform-origin:50% 50%">'
+    f'<div class="kp-glow" style="position:absolute;inset:-14px;border-radius:50px;background:{TK["hot"]};opacity:0"></div>'
+    f'<div style="position:absolute;inset:0;border-radius:40px;background:#FFFFFF;box-shadow:0 0 0 7px {TK["hot"]},0 30px 70px rgba(150,20,10,0.35);'
+    f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">'
+    f'<div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;border-radius:50%;background:{TK["hot"]};color:#FFFFFF;'
+    f'display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;font-size:48px">!</span>'
+    f'<span class="kp-small" style="font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;letter-spacing:0.04em;color:{TK["hot"]}">PENTING · KOD DEALER</span></div>'
+    f'<div style="font-family:Oswald,sans-serif;font-weight:700;font-size:96px;line-height:1.05;letter-spacing:0.01em;color:{TK["hot"]}">PG02634238</div>'
+    f'<div class="kp-small" style="font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;color:{TK["ink"]}">Isi di ruang Introducer</div></div></div>\n',
+    'M.fromTo("#kod-pop", { opacity: 0, scale: 0.2, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2.2)" }, 22.4);\n'
+    'M.fromTo("#kod-pop .kp-glow", { opacity: 0.55, scale: 0.96 }, { opacity: 0, scale: 1.12, duration: 0.6, ease: "power2.out", repeat: 2 }, 22.6);\n'
+    'M.fromTo("#kod-pop", { x: -12 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)", immediateRender: false }, 23.0);\n'
+    'M.to("#kod-pop .kp-small", { opacity: 0, duration: 0.2 }, 24.0);\n'
+    'M.to("#kod-pop", { x: 330, y: 70, scale: 0.38, duration: 0.55, ease: "power3.inOut" }, 24.1);\n'
+    'M.to("#kod-pop", { opacity: 0, duration: 0.3 }, 25.55);')
 
 # L5 download the app (src 23.6–24.9 → 25.8–28.8)
 tstep("s07", 5, "Download *app*", "download", "Cari app *Public Gold* di App / Play Store", 26.3, 25.8,

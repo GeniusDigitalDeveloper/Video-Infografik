@@ -32,7 +32,7 @@ Visual reference for the kit devices: `templates/minimal-kinetic/gallery/gallery
 9. **Silent parts: show the footage + explain it.** Where the recording has no voice (screen-recorded
    tutorials, b-roll), keep the real footage small in a phone frame (`Film.overlay` with one `<video>` cropped
    to the screen and time-fitted per step) and explain each step around it. Keep the footage small and
-   centred (≈ 330 px wide), step number + icon on the left, key data on the right (chip, odometer, ring, "12 digit"),
+   centred (≈ 360 px wide), step number + icon on the left, key data on the right (chip, odometer, ring, "12 digit"),
    and an animated sentence under the phone saying what happens (`pg-tutorial/` v3 is the reference). Music and SFX
    rise there so it never feels silent. (A redrawn `phone` mock is the fallback when there is no footage.)
 10. **Log it.** After the film, add its row to `FILMS.md` (theme, devices, signature, entrances).
@@ -68,6 +68,7 @@ Columns: **basic** (fine, but don't lean on it) · **better** · **wow**. Kit he
 | Scale / world / everyone / ummah | globe icon | `globe` with pins | `globe` spinning + orbit satellite + camera push; registry `world-map` |
 | Place / journey / route | map pin | path with a traveller | registry `nyc-paris-flight`-style route, `offset-path-traveler` |
 | Definition / concept / quote / ayat | big line | `typer` typewriter, `_marker_` highlight (`H.mark`) | mask wipe (`H.wipe`), registry `hw-write-title`, `text-shimmer`, Arabic card with progress bar |
+| Must-not-miss info (a code, a link, a PIN) | coloured chip | `HOT` red card | **red alert pop-up over the footage** (index overlay): bounce in, pulsing red glow, riser + pop, then dock beside the frame (`pg-tutorial/` dealer code) |
 | Warning / sin / punishment / danger | warn icon | `ember` theme scene, shake, `HOT` strike | `funnel` downward + `gauge` to red; registry `rgb-glitch-text` (sparingly) |
 | Reward / success / blessing | check icon | `ring` to 100 %, stamp | `burst` (coins, sparks), light/glow, camera pull-back |
 | Question / hook (first 3 s) | pill + headline | typewriter question | number wheel / ticker that locks (registry `ticker-takeover`), odometer of a shocking number |

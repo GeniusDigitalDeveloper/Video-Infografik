@@ -4,7 +4,7 @@
 - **Sumber**: suara asal di awal & akhir. Bahagian tanpa suara kini memaparkan **rakaman tutorial sebenar**
   (`assets/video/tutorial.mp4`, dikerat ke skrin telefon 504×1094; v4: **diperlahankan ke ~75 % kelajuan asal**
   supaya setiap tindakan jelas, 39 s asal (tolak skrin loading kosong) → 52.8 s; langkah panjang dapat 2 ayat penerangan)
-  dalam bingkai telefon **kecil di tengah** (330×716, v3 atas permintaan pengguna): kiri = nombor langkah + ikon,
+  dalam bingkai telefon di tengah (v6: 364×790 — dibesarkan sedikit atas permintaan pengguna): kiri = nombor langkah + ikon,
   kanan = data penting (link, kod, 18+, 12 digit, RM100, ring, SIAP!), bawah = ayat animasi yang menerangkan
   tindakan dalam video, keluar serentak dengan video. Satu klip video kekal di posisi tetap merentas babak s03–s10 (overlay `Film.overlay`).
 - **Palet: tema `gold-light`** (pengguna mahu cerah): latar krim/champagne `#FFFDF7 → #EEDFBE`, teks coklat gelap
@@ -32,6 +32,9 @@ Keluarga peranti: chat, phone/tap, flow, choice cards, typed form, ring, cells, 
 (≥6 ✓). Berbanding PUBLIC GOLD (filem sebelum): baru = chat, phone/tap, rail, flow, ring, cells, odometer,
 orbit, burst (≥3 ✓); signature berbeza (phone tutorial + rail, bukan jongkong). Entrances: zoom, push, rise,
 flip, blur, iris (berputar).
+
+- **Kod dealer PG02634238**: pop-up amaran MERAH (v6) muncul di atas telefon semasa kod ditaip (0:22): lantun masuk,
+  cahaya merah berdenyut, riser + pop; kemudian mengecil dan berlabuh di sisi kanan hingga langkah tamat.
 
 ## Bunyi
 - Suara 1.0. Muzik dua trek (MusicGen lokal), dicampur dalam `bgm.mp3` dengan crossfade 1 s:
