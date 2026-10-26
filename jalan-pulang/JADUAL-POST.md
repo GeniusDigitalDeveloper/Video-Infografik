@@ -11,42 +11,15 @@ Jam dipilih ikut data "best time to post" Metricool untuk hari Khamis, setiap pl
 | 16:00 | YouTube | Short | puncak hari itu (11979) |
 | 18:00 | TikTok | Video | ke-2 tertinggi (1378) |
 
-## Kapsyen (FB, IG, YouTube, TikTok)
+## Kapsyen (sama untuk kelima-lima platform)
 
 ```
-Jalan Pulang 🤍 | versi animasi
-
-"Biar gelapku mencari cahaya…
-Andai ku pulang tanpa apa-apa, terima diriku seadanya."
-
-Seretak mana pun hati, sejauh mana pun kita pergi, pintu-Nya tetap terbuka untuk hamba yang mahu pulang.
-
-🎬 Jalan Pulang, animation by Claude Code AI
-Suara asal: ustazizzul. Visual anime & komik dihasilkan oleh Claude AI (Claude Code + HyperFrames).
-
-Kongsikan kepada yang sedang mencari jalan pulang. 💚
+Jalan Pulang animation by Claude Code AI
 
 #videoanimation #claude #opus55 #ai #videomaking
 ```
 
-## Kapsyen Threads (versi pendek, had 500 aksara)
-
-```
-Jalan Pulang 🤍 | versi animasi
-
-Seretak mana pun hati, pintu-Nya tetap terbuka untuk hamba yang mahu pulang.
-
-🎬 Jalan Pulang, animation by Claude Code AI
-
-#videoanimation #claude #opus55 #ai #videomaking
-```
-
-## Komen pertama
-
-```
-🎬 Jalan Pulang, animation by Claude AI (Claude Code)
-#videoanimation #claude #opus55 #ai #videomaking
-```
+Tiada komen pertama.
 
 ## Tetapan lain
 
