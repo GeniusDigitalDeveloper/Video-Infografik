@@ -29,9 +29,11 @@ Visual reference for the kit devices: `templates/minimal-kinetic/gallery/gallery
    no data, use conceptual devices (venn, orbit, flow, funnel, metaphor objects), not fake charts.
    (The gallery's numbers are labelled sample data.)
 8. **Colour follows the topic** (CLAUDE.md rule 8); objects keep their real colour (gold is gold).
-9. **Silent parts become text.** Where the recording has no voice (screen recordings, tutorials, b-roll),
-   build a text-animation explanation of what happens on screen (one step per beat, `rail` + `phone`
-   mock), redrawn as minimalist 2D, never the real screenshots or logos.
+9. **Silent parts: show the footage + explain it.** Where the recording has no voice (screen-recorded
+   tutorials, b-roll), keep the real footage small in a phone frame (`Film.overlay` with one `<video>` cropped
+   to the screen and time-fitted per step) and explain each step beside it (`rail` k/n, big step number,
+   bullet notes timed to the on-screen action, small devices: chip, cells, odometer, ring). Music and SFX
+   rise there so it never feels silent. (A redrawn `phone` mock is the fallback when there is no footage.)
 10. **Log it.** After the film, add its row to `FILMS.md` (theme, devices, signature, entrances).
 
 ## 2. Process

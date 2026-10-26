@@ -44,6 +44,14 @@ THEMES = {
                  num_bg="#F2C14E", num_fg="#17130D", nums_bg="#17130D", nums_fg="#F2C14E",
                  shadow="0 30px 70px rgba(0,0,0,0.55),0 4px 14px rgba(0,0,0,0.35),inset 0 0 0 2px rgba(242,193,78,0.20)",
                  grad="linear-gradient(180deg,#FFEBB0 0%,#F6CB55 46%,#C98F26 100%)"),
+    # gold on a light stage: champagne/cream, dark-brown type, deep molten-gold accent (first used: pg-tutorial/)
+    "gold-light": dict(stage1="#FFFDF7", stage2="#FAF3E3", stage3="#EEDFBE", ink="#2A2014", acc="#A87512", acc2="#7E5A12",
+                       hot="#D2402A", mut="#8A7652", card="#FFFFFF", cut="#FFFFFF", card2="#2A2014", on2="#FBEFD0",
+                       track="#EDE3CC", soft="#F6EEDC", line="#E6D8B8", tone2="#B9A57E",
+                       pill_bg="#FFFFFF", pill_fg="#2A2014", pills_bg="#2A2014", pills_fg="#FBEFD0",
+                       num_bg="#C9962B", num_fg="#FFFFFF", nums_bg="#C9962B", nums_fg="#2A2014",
+                       shadow="0 26px 60px rgba(90,60,10,0.12),0 4px 12px rgba(90,60,10,0.06),inset 0 0 0 2px rgba(201,150,43,0.20)",
+                       grad="linear-gradient(180deg,#D6A43C 0%,#A87512 55%,#7A5310 100%)"),
     # calm religious / spiritual: ivory stage, deep green type, emerald accent, soft gold second accent
     "emerald": dict(stage1="#FBF8F0", stage2="#F2EDE0", stage3="#E3DBC8", ink="#0F3B2E", acc="#0E7A55", acc2="#B8862B",
                     hot="#C2412D", mut="#7E8A80", card="#FFFFFF", cut="#FFFFFF", card2="#0F3B2E", on2="#FFF8E6",
@@ -419,8 +427,10 @@ def odometer(oid, text, y, size=260, color=ACC):
     for ch in text:
         if ch.isdigit():
             strip = "".join(f'<span{a} style="display:block;height:{size}px">{k % 10}</span>' for k in range(20))
-            out += (f'<span style="display:inline-block;height:{size}px;overflow:hidden;vertical-align:top">'
-                    f'<span class="strip" data-d="{ch}" data-h="{size}" data-layout-ignore style="display:block">{strip}</span></span>')
+            # the column takes the width of its final digit (a hidden copy), so "1" does not leave a gap
+            out += (f'<span style="position:relative;display:inline-block;height:{size}px;overflow:hidden;vertical-align:top">'
+                    f'<span style="visibility:hidden">{ch}</span>'
+                    f'<span class="strip" data-d="{ch}" data-h="{size}" data-layout-ignore style="position:absolute;left:-0.2em;right:-0.2em;top:0;text-align:center">{strip}</span></span>')
         else:
             out += f'<span{a} style="display:inline-block;height:{size}px">{ch}</span>'
     return (f'<div class="row" style="top:{y}px"><span id="{oid}" class="ln" style="font-family:var(--fd);font-size:{size}px;'
@@ -681,6 +691,7 @@ class Film:
         theme: a THEMES name or a dict of tokens, chosen to fit the topic (see STYLE.md);
         audio=False writes no voice/music/SFX (silent galleries and tests)."""
         self.audio = audio
+        self.overlays, self.main_js = [], []
         self.title, self.cuts, self.theme = title, [tuple(c) for c in cuts], theme
         self.starts_written = list(starts)
         self.starts = [self.rm(t) for t in starts]
@@ -700,6 +711,13 @@ class Film:
     def scene(self, name, html, js, sfx, enter="blur", css="", theme=None):
         """theme overrides the film theme for this scene only (e.g. "ember" for a punishment beat)."""
         self.scenes.append(dict(name=name, html=html, js=js, sfx=sfx, enter=enter, css=css, theme=theme))
+
+    def overlay(self, html, js=""):
+        """Raw clip HTML placed in index.html above every scene (e.g. a <video class="clip"> that stays in
+        a fixed frame across several scenes), plus optional JS on the root timeline `M` (film times, no cuts)."""
+        self.overlays.append(html)
+        if js:
+            self.main_js.append(js)
 
     def write(self, P):
         os.makedirs(f"{P}/compositions", exist_ok=True)
@@ -774,11 +792,13 @@ window.__timelines["{sid}"] = tl;
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{self.end}" data-width="{W}" data-height="{H}">
 {chr(10).join(hosts)}
-{beds}{chr(10).join(sfx_html)}
+{beds}{chr(10).join(self.overlays)}{chr(10).join(sfx_html)}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
       window.__timelines["main"] = gsap.timeline({{ paused: true }});
+      const M = window.__timelines["main"];
+{chr(10).join(self.main_js)}
     </script>
   </body>
 </html>

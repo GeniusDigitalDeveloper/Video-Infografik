@@ -1,14 +1,13 @@
 # PG TUTORIAL — Nota semakan (PREVIEW, belum render final)
 
-## Keputusan kreatif
-- **Sumber**: suara asal video sahaja; visual asal diabaikan. Bahagian senyap (rakaman skrin 43 s) dijadikan
-  **8 langkah animasi teks** yang menerangkan apa yang dibuat di skrin (permintaan pengguna), dipendekkan ke 29 s.
-- **Gaya**: template `minimal-kinetic` (minimalis). **Palet: tema `gold`** (topik simpanan emas Public Gold):
-  latar hitam hangat, teks gading, aksen emas cair; jongkong & syiling sentiasa warna emas.
-- **Tiada tangkapan skrin / logo sebenar**: telefon dan borang dilukis semula sebagai mock 2D minimalis
-  (data contoh: "Nama anda", "DD-MM-YYYY"); hanya link `pg2u.my/PG02634238` dan kod PG02634238 dari video.
-- **Angka**: RM100 dan ≈ 0.17 g diambil dari skrin video (0.1701 g pada masa rakaman) dengan nota
-  "*ikut harga semasa"; "12 digit tanpa dash" dari gambar yang pengguna beri.
+## Keputusan kreatif (v2, ikut maklum balas pengguna)
+- **Sumber**: suara asal di awal & akhir. Bahagian tanpa suara kini memaparkan **rakaman tutorial sebenar**
+  (`assets/video/tutorial.mp4`, dikerat ke skrin telefon 504×1094, 8 bahagian dipadankan masa: 42 s asal → 32.8 s)
+  dalam bingkai telefon di kiri, dengan **nombor langkah + penerangan** di kanan yang keluar serentak dengan
+  tindakan dalam video. Satu klip video kekal di posisi tetap merentas babak s03–s10 (overlay `Film.overlay`).
+- **Palet: tema `gold-light`** (pengguna mahu cerah): latar krim/champagne `#FFFDF7 → #EEDFBE`, teks coklat gelap
+  `#2A2014`, aksen emas tua dengan gradien `#D6A43C → #7A5310`; jongkong & syiling kekal warna emas.
+- **Angka**: RM100 dan ≈ 0.17 g dari skrin video, dengan nota "*ikut harga semasa"; "12 digit tanpa dash" dari gambar pengguna.
 
 ## Storyboard (playbook rule 1)
 
@@ -16,7 +15,7 @@
 | --- | --- | --- | --- | --- | --- |
 | s01 hook | 0:00 | "Ramai yang tanya… nak mula simpan emas" | soalan / hook | **chat bubbles** bertimbun + punch "SIMPAN EMAS?" | |
 | s02 caranya | 0:04 | "saya tunjuk satu cara yang simple" | nombor/konsep | hero "1" + "Cara simple" + riser | |
-| s03 L1 | 0:07 | tekan link di bio | tutorial app | **phone mock** profil + **tap** ripple + **rail 1/8** | ✓ |
+| s03–s10 | 0:07–0:40 | 8 langkah tutorial (rakaman sebenar) | tutorial app | **video dalam bingkai telefon** + **rail k/8** + nombor besar + penerangan; peranti kecil: chip link, 4 pil, chip Akaun Dewasa, kad kod PG02634238, **ring** 100 %, **cells** 12 digit, **odometer** RM100, **burst** "SIAP!" | ✓ |
 | s04 L2 | 0:10 | website, 4 langkah mudah | proses | typer URL + **flow** 4 nod zig-zag | ✓ |
 | s05 L3 | 0:14 | pilih Akaun Dewasa | pilihan | 2 kad pilihan + tap + check + marker "ikut IC" | |
 | s06 L4 | 0:17 | isi borang → Proceed | borang | phone mock + 5 medan ditaip (typer) + tap | |
@@ -33,8 +32,10 @@ orbit, burst (≥3 ✓); signature berbeza (phone tutorial + rail, bukan jongkon
 flip, blur, iris (berputar).
 
 ## Bunyi
-- Suara 1.0. Muzik: seed MusicGen yang sama (calm premium ambient corporate), envelope dibakar dalam `bgm.mp3`:
-  0.14 di bawah suara, naik ke 0.30 semasa tutorial senyap (ramp 1 s), turun semula sebelum suara akhir; fade-out 3 s.
+- Suara 1.0. Muzik dua trek (MusicGen lokal), dicampur dalam `bgm.mp3` dengan crossfade 1 s:
+  ambient corporate calm 0.17 di bawah suara (≈ −31 LUFS, ~15 dB bawah suara); trek tutorial ringan & bertenaga
+  (plucks, perkusi lembut, 100 bpm) 0.82 semasa tutorial (≈ −19 LUFS bersama SFX, supaya tidak sunyi).
+- Render draf: suara −16 LUFS, bahagian tutorial −19 LUFS, keseluruhan puncak terhad.
 - SFX halus: whoosh pada potongan babak & kad, pop untuk tap/poin utama (0.14–0.38), tick semasa ring 0→100 %,
   odometer dan kotak IC diisi, riser sebelum tutorial bermula dan sebelum "SIAP!".
 

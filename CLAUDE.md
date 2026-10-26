@@ -34,10 +34,12 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
    Hard rules there: storyboard table first, ≥6 device families per minute-long film, no device
    twice in a row, basics ≤30 %, a signature "wow" every ~30 s, ≥3 devices the previous film did
    not use, only numbers the speaker said. New device ideas go into the kit + gallery + playbook.
-10. **Silent parts → text animation.** When the recording has a stretch with no voice (e.g. a screen-recorded
-   tutorial: open the website, log in, register…), explain what happens on screen with animated text steps
-   (`rail` k/n + `phone` mock + `tap`, see PLAYBOOK §3) instead of keeping dead air or the original footage.
-   Shorten the stretch to what the steps need (~3–4 s per step); music may rise a little there.
+10. **Silent parts → footage + explanation.** When the recording has a stretch with no voice (e.g. a screen-recorded
+   tutorial: open the website, log in, register…), keep that footage small inside a phone frame (crop to the
+   screen, time-fit each step) and explain every step beside it with animated text (`rail` k/n, step number,
+   bullet notes timed to the action; see PLAYBOOK rule 9 and `pg-tutorial/`). There, make the music clearly
+   louder (a brighter track, ≈ −19 LUFS with SFX) and the SFX more present so it never feels silent;
+   under the voice the music stays low (≈ 15 dB below the voice).
 11. When the user sends a **style reference** (link or video), copy its *style grammar*
    (palette, type, components, motion, transitions), never its content, logo or layout,
    and save it as a new template (below).

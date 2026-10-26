@@ -19,6 +19,7 @@ look like molten gold, a calm mosque or a warning siren. Choose for beauty and p
 | `classic` | general advice, motivation (`syukur/`) | light grey `#FAF9F7→#E2E0DC` | black `#141414` | red `#E5402A` |
 | `gold` | gold, savings, investment, money, luxury (`public-gold/`) | warm black `#2E261A→#0B0907` | ivory `#FFF6E0` | molten gold `#F2C14E` + gradient |
 | `emerald` | calm religious / spiritual, gratitude, prayer | ivory `#FBF8F0→#E3DBC8` | deep green `#0F3B2E` | emerald `#0E7A55`, soft gold `#B8862B` |
+| `gold-light` | gold topics when a bright look is wanted (`pg-tutorial/`) | cream/champagne `#FFFDF7→#EEDFBE` | dark brown `#2A2014` | deep gold `#A87512` + gradient |
 | `ember` | hell, punishment, sin, warning, danger | charcoal red `#2B1512→#0A0505` | warm white | fire red `#FF4A2E` + gradient |
 | `ocean` | tech, health, knowledge, trust | cool light `#F7FAFD→#D9E4EF` | navy `#0F1E33` | blue `#1E6BFF`, teal `#14B8A6` |
 
