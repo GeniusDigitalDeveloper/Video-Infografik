@@ -31,8 +31,9 @@ Visual reference for the kit devices: `templates/minimal-kinetic/gallery/gallery
 8. **Colour follows the topic** (CLAUDE.md rule 8); objects keep their real colour (gold is gold).
 9. **Silent parts: show the footage + explain it.** Where the recording has no voice (screen-recorded
    tutorials, b-roll), keep the real footage small in a phone frame (`Film.overlay` with one `<video>` cropped
-   to the screen and time-fitted per step) and explain each step beside it (`rail` k/n, big step number,
-   bullet notes timed to the on-screen action, small devices: chip, cells, odometer, ring). Music and SFX
+   to the screen and time-fitted per step) and explain each step around it. Keep the footage small and
+   centred (≈ 330 px wide), step number + icon on the left, key data on the right (chip, odometer, ring, "12 digit"),
+   and an animated sentence under the phone saying what happens (`pg-tutorial/` v3 is the reference). Music and SFX
    rise there so it never feels silent. (A redrawn `phone` mock is the fallback when there is no footage.)
 10. **Log it.** After the film, add its row to `FILMS.md` (theme, devices, signature, entrances).
 
