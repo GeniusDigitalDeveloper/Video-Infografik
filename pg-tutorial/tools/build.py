@@ -41,13 +41,19 @@ film.overlay('      <video id="spk1" class="clip" src="assets/video/spk_intro.mp
              'muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0"></video>\n')
 film.overlay('      <video id="spk2" class="clip" src="assets/video/spk_outro.mp4" data-start="59.2" data-duration="9.3" data-track-index="19" '
              'muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0"></video>\n')
-ON_FOOTAGE = (".bgfill{background:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.15) 26%,rgba(0,0,0,0) 38%,"
-              "rgba(0,0,0,0.28) 46%,rgba(0,0,0,0.55) 54%,rgba(0,0,0,0.74) 100%)!important}"
-              ".row{filter:drop-shadow(0 4px 14px rgba(0,0,0,0.55))}")
+# ONE fixed scrim for both footage parts, in the index between the footage and the scenes, so it never moves,
+# doubles or flashes during scene entrances (v8 fix); the scenes themselves are transparent over the footage
+film.overlay('      <div id="scrim" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;pointer-events:none;'
+             'background:linear-gradient(180deg,rgba(0,0,0,0.48) 0%,rgba(0,0,0,0.22) 24%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 50%,'
+             'rgba(0,0,0,0.30) 60%,rgba(0,0,0,0.52) 100%)"></div>\n',
+             'M.set("#scrim", { opacity: 0 }, 7.0);\nM.set("#scrim", { opacity: 1 }, 59.2);')
+ON_FOOTAGE = (".bgfill{background:transparent!important}"
+              ".row{filter:drop-shadow(0 3px 12px rgba(0,0,0,0.6))}"
+              ".glass{background:rgba(22,17,10,0.58);padding:8px 30px 10px;border-radius:26px}")
 
 # ---------------------------------------------------------------- S01 hook: many people ask (frame 0 = question)
 scene("hook", theme="gold", css=ON_FOOTAGE,
-      html=line("s01-k", "Ramai yang tanya saya…", 150, 48, INK, font="s", cls="sm") +
+      html=line("s01-k", "Ramai yang tanya saya…", 150, 48, INK, font="s", cls="sm glass") +
       chatstack("s01-c", 60, 230, [("A", "Macam mana nak mula simpan emas?"), ("S", "Nak start simpan emas, macam mana ya?"),
                                    ("N", "Cara nak mula simpan emas?")], w=960, size=34) +
       words("s01-a", "Macam mana nak mula", 1010, 56) +
@@ -62,8 +68,8 @@ H.punch("#s01-b", 3.38);
 
 # ---------------------------------------------------------------- S02 one simple way
 scene("caranya", enter="zoom", theme="gold", css=ON_FOOTAGE,
-      html=line("s02-k", "Saya tunjuk", 1020, 50, INK, font="s", cls="sm") +
-      words("s02-a", "*1* cara *simple*", 1085, 140),
+      html=line("s02-k", "Saya tunjuk", 150, 50, INK, font="s", cls="sm glass") +
+      words("s02-a", "*1* cara *simple*", 235, 140),
       js="""
 H.line("#s02-k", 4.50);
 H.words("#s02-a", 4.98, "rise");
@@ -206,11 +212,11 @@ def recap_pill(k, t):
 recap = "".join(f'<div class="row" style="top:{y}px;display:flex;justify-content:center;gap:22px">'
                 + "".join(recap_pill(k, STEPS5[k]) for k in ks) + "</div>" for y, ks in ((270, (0, 1, 2)), (372, (3, 4))))
 scene("senang", enter="iris", theme="gold", css=ON_FOOTAGE,
-      html=words("s11-a", "Macam mana?", 140, 96) + recap +
+      html=words("s11-a", "Macam mana?", 140, 96, cls="glass") + recap +
       line("s11-b", "Senang kan?", 1000, 140, ACC) +
       pill("s11-g", "Akaun emas GAP Public Gold", 1158, dark=True, size=32),
       js="""
-H.words("#s11-a", 59.80);
+H.line("#s11-a", 59.80);
 """ + "".join(f'H.pop("#s11-p{k}", {round(59.95 + k * 0.12, 2)}, 0.4);\n' for k in range(5)) + """H.punch("#s11-b", 60.42);
 H.pop("#s11-g", 61.00, 0.45);
 """, sfx=[("pop", 60.44, 0.35), ("whoosh-short", 59.95, 0.12)])
@@ -220,13 +226,13 @@ cta = (f'<div style="display:flex;align-items:center;gap:26px">{ic(ICON["goldsta
        f'<div><div style="font-family:var(--fd);font-weight:700;font-size:54px;line-height:1.1;color:{INK}">{LINK}</div>'
        f'<div style="font-family:var(--fs);font-weight:800;font-size:32px;letter-spacing:0.03em;text-transform:uppercase;color:{ACC};margin-top:6px">Link di bio</div></div></div>')
 scene("cta", enter="blur", theme="gold", css=ON_FOOTAGE,
-      html=words("s12-a", "Apa tunggu lagi?", 130, 90) +
+      html=words("s12-a", "Apa tunggu lagi?", 130, 90, cls="glass") +
       line("s12-b", "Jom daftar", 240, 150, ACC) +
       line("s12-c", "sekarang!", 395, 100) +
       card("s12-card", 150, 960, 780, 200, cta, extra=CENTER) +
       line("s12-d", "Bye!", 520, 70),
       js="""
-H.words("#s12-a", 63.32);
+H.line("#s12-a", 63.32);
 H.punch("#s12-b", 64.56);
 H.line("#s12-c", 64.88);
 H.card("#s12-card", 65.00);

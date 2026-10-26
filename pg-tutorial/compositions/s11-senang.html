@@ -21,12 +21,12 @@
 .cam{position:absolute;inset:0;transform-origin:50% 40%}
 .mk{background:linear-gradient(color-mix(in srgb,var(--acc) 38%,transparent),color-mix(in srgb,var(--acc) 38%,transparent)) no-repeat 0 92%/0% 0.42em;padding:0 0.06em}
 .acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
-.bgfill{background:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.15) 26%,rgba(0,0,0,0) 38%,rgba(0,0,0,0.28) 46%,rgba(0,0,0,0.55) 54%,rgba(0,0,0,0.74) 100%)!important}.row{filter:drop-shadow(0 4px 14px rgba(0,0,0,0.55))}
+.bgfill{background:transparent!important}.row{filter:drop-shadow(0 3px 12px rgba(0,0,0,0.6))}.glass{background:rgba(22,17,10,0.58);padding:8px 30px 10px;border-radius:26px}
   </style>
   <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
     <div id="s11-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage" data-layout-allow-overflow><div id="s11-cam" class="cam"><div class="row" style="top:140px"><span id="s11-a" class="ln " style="font-family:var(--fd);font-size:96px;color:var(--ink)"><span class="w">Macam</span> <span class="w">mana?</span></span></div><div class="row" style="top:270px;display:flex;justify-content:center;gap:22px"><span id="s11-p0" class="pill" style="font-size:36px"><i class="num">1</i>Daftar</span><span id="s11-p1" class="pill" style="font-size:36px"><i class="num">2</i>Download</span><span id="s11-p2" class="pill" style="font-size:36px"><i class="num">3</i>Login</span></div><div class="row" style="top:372px;display:flex;justify-content:center;gap:22px"><span id="s11-p3" class="pill" style="font-size:36px"><i class="num">4</i>Beli GAP</span><span id="s11-p4" class="pill dark" style="font-size:36px"><i class="num">5</i>Bayar</span></div><div class="row" style="top:1000px"><span id="s11-b" class="ln acc" style="font-family:var(--fd);font-size:140px;color:var(--acc)">Senang kan?</span></div><div class="row" style="top:1158px"><span id="s11-g" class="pill dark" style="font-size:32px">Akaun emas GAP Public Gold</span></div></div></div>
+      <div class="stage" data-layout-allow-overflow><div id="s11-cam" class="cam"><div class="row" style="top:140px"><span id="s11-a" class="ln glass" style="font-family:var(--fd);font-size:96px;color:var(--ink)"><span class="w">Macam</span> <span class="w">mana?</span></span></div><div class="row" style="top:270px;display:flex;justify-content:center;gap:22px"><span id="s11-p0" class="pill" style="font-size:36px"><i class="num">1</i>Daftar</span><span id="s11-p1" class="pill" style="font-size:36px"><i class="num">2</i>Download</span><span id="s11-p2" class="pill" style="font-size:36px"><i class="num">3</i>Login</span></div><div class="row" style="top:372px;display:flex;justify-content:center;gap:22px"><span id="s11-p3" class="pill" style="font-size:36px"><i class="num">4</i>Beli GAP</span><span id="s11-p4" class="pill dark" style="font-size:36px"><i class="num">5</i>Bayar</span></div><div class="row" style="top:1000px"><span id="s11-b" class="ln acc" style="font-family:var(--fd);font-size:140px;color:var(--acc)">Senang kan?</span></div><div class="row" style="top:1158px"><span id="s11-g" class="pill dark" style="font-size:32px">Akaun emas GAP Public Gold</span></div></div></div>
     </div>
   </div>
   <script>
@@ -112,7 +112,7 @@ const H = {
 
 // scene entrance
 tl.fromTo("#s11-wrap", { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(75% at 50% 45%)", duration: 0.5, ease: "power3.inOut" }, 0);
-H.words("#s11-a", 59.80);
+H.line("#s11-a", 59.80);
 H.pop("#s11-p0", 59.95, 0.4);
 H.pop("#s11-p1", 60.07, 0.4);
 H.pop("#s11-p2", 60.19, 0.4);

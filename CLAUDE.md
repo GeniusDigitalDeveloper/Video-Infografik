@@ -9,7 +9,10 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
    Never replace the voice with TTS. **Exception the user asked for (pg-tutorial v7):** when a recording shows the
    speaker talking to camera, the user may want that original footage kept full-frame behind the infographic in
    the voiced parts (overlay `<video>` at z-index 0, dark top/bottom scrim, dark theme, text in the sky and on the
-   body, never over the face; cover burned-in titles with a clean sky patch). Ask if unsure; default is infographic only.
+   body, never over the face; cover burned-in titles with a clean sky patch). Grade that footage to a bright, soft
+   "studio light" look (ffmpeg eq/curves/colortemperature, see pg-tutorial REVIEW) and put ONE fixed scrim in the
+   index between footage and scenes (never per scene: per-scene scrims double and flash during entrances); text
+   over bright sky gets a dark glass backing. Ask if unsure; default is infographic only.
 2. **No drawn people, no characters, no 3D.** (Real speaker footage only under the exception in rule 1.) Only 2D infographic: big moving text, icons, cards,
    charts, counters, timelines. (Rejected so far: flat scenes with characters, 3D cartoon.)
 3. **Clean the voice**: shorten pauses, cut repeated words/phrases and fillers

@@ -6,6 +6,10 @@
   "Ok" yang sama seperti suara, tajuk asal yang tercetak ditutup dengan tampalan langit bersih, lapisan gelap atas/bawah,
   tema `gold` (teks gading + emas terang atas video), teks hanya di langit (atas) dan badan (bawah), tidak menutup muka.
   Bahagian tutorial kekal latar cerah `gold-light`; peralihan ke/dari tutorial guna `iris`.
+- **v8**: grade cahaya studio pada video penceramah (`eq=gamma=1.30:contrast=1.06:saturation=1.14:brightness=0.02,`
+  `curves=m='0/0 0.22/0.30 0.5/0.6 0.8/0.86 1/0.98',colortemperature=6000:mix=0.35,unsharp`); satu lapisan gelap tetap di
+  index (tidak lagi setiap babak — dahulu ia bertindih/berkelip semasa peralihan); teks atas langit diberi latar kaca gelap;
+  "1 cara simple" dialih ke langit. Final: 1080p 60 fps, CRF 12.
 - **Sumber**: suara asal di awal & akhir. Bahagian tanpa suara kini memaparkan **rakaman tutorial sebenar**
   (`assets/video/tutorial.mp4`, dikerat ke skrin telefon 504×1094; v4: **diperlahankan ke ~75 % kelajuan asal**
   supaya setiap tindakan jelas, 39 s asal (tolak skrin loading kosong) → 52.8 s; langkah panjang dapat 2 ayat penerangan)
