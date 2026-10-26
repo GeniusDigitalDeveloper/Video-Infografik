@@ -102,6 +102,10 @@ const H = {
   mark(sel, t, d = 0.45) { tl.fromTo(sel + " .mk", { backgroundSize: "0% 0.42em" }, { backgroundSize: "100% 0.42em", duration: d, ease: "power2.inOut", stagger: 0.15 }, at(t)); },
   wipe(sel, t, d = 0.55) { tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, at(t)); },
   draw(sel, t, d = 0.8) { tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at(t)); },
+  tap(sel, t) { tl.fromTo(sel + " .td", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at(t)); tl.fromTo(sel + " .tr", { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 1.9, duration: 0.6, ease: "power2.out" }, at(t) + 0.08); tl.to(sel + " .td", { opacity: 0, duration: 0.25 }, at(t) + 0.45); },
+  chat(sel, t, step = 0.6) { tl.fromTo(sel + " .cb", { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", stagger: step }, at(t)); },
+  cells(sel, t, d = 1.0) { tl.fromTo(sel + " .cm", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)", stagger: d / 12 }, at(t)); },
+  rail(sel, t) { tl.fromTo(sel + " .rk", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, at(t)); },
   // camera on the scene's .cam layer: slow push-in, pan, or a zoom into a region
   cam(t, vars, d = 1.2, ease = "power2.inOut") { tl.to(CAM, Object.assign({ duration: d, ease }, vars), at(t)); },
 };

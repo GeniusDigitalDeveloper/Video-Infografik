@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from kit import *  # noqa: E402,F401,F403
 
 D = 4.5
-STARTS = [round(k * D, 2) for k in range(11)]
+STARTS = [round(k * D, 2) for k in range(13)]
 film = Film("DEVICE GALLERY", STARTS, end=len(STARTS) * D, voice_dur=0, theme="gold", audio=False)
 scene = film.scene
 T = lambda k, dt=0.0: round(STARTS[k] + dt, 2)  # noqa: E731
@@ -138,6 +138,32 @@ scene("burst", enter="blur",
 H.line("#g11-k", {T(10, 0.1)});
 H.burst("#g11-b", {T(10, 0.5)}); H.punch("#g11-a", {T(10, 0.5)});
 H.words("#g11-c", {T(10, 1.4)}); H.mark("#g11-c", {T(10, 1.9)});
+""", sfx=[])
+
+# 12 app tutorial: progress rail + phone mock + tap + typed field (emerald)
+scr = (f'<div style="position:absolute;left:28px;top:150px;width:388px;font-family:var(--fs);font-weight:800;font-size:28px;'
+       f'text-transform:uppercase;color:{GREY}">Kod pengenalan</div>'
+       f'<div style="position:absolute;left:28px;top:190px;width:388px;height:60px;border-radius:16px;background:{CARD};'
+       f'box-shadow:inset 0 0 0 3px {ACC};display:flex;align-items:center;padding:0 18px;font-family:var(--fs);font-weight:800;'
+       f'font-size:30px;color:{ACC}"><span id="g12-v" data-text="PG01234567"></span></div>'
+       f'<div id="g12-b" style="position:absolute;left:28px;top:300px;width:388px;height:76px;border-radius:38px;background:{ACC};'
+       f'{CENTER};font-family:var(--fs);font-weight:800;font-size:32px;text-transform:uppercase;color:{ON2}">Daftar</div>' + tap("g12-t", 222, 338))
+scene("tutorial", theme="emerald", enter="wipe",
+      html=rail("g12-r", 140, 6, 3) + words("g12-a", "Contoh · *tutorial app*", 220, 84) +
+      phone("g12-ph", 540, 360, 480, 760, scr, url="contoh.com.my"),
+      js=f"""
+H.rail("#g12-r", {T(11, 0.2)}); H.words("#g12-a", {T(11, 0.3)});
+H.rise("#g12-ph", {T(11, 0.5)}); H.type("#g12-v", {T(11, 1.1)}, 20); H.pop("#g12-b", {T(11, 1.8)}, 0.4); H.tap("#g12-t", {T(11, 2.6)});
+""", sfx=[])
+
+# 13 questions + code entry: chat stack and input cells (ocean)
+scene("chat", theme="ocean", enter="push",
+      html=line("g13-k", "Contoh · chat + kotak input", 230, 46, GREY, font="s", cls="sm") +
+      chatstack("g13-c", 160, 330, [("A", "Macam mana nak mula?"), ("B", "Perlu modal besar ke?")]) +
+      cells("g13-p", 540, 820, 6, 100, 16, "•") + line("g13-b", "Masukkan PIN", 990, 60),
+      js=f"""
+H.line("#g13-k", {T(12, 0.1)}); H.chat("#g13-c", {T(12, 0.3)}, 0.6);
+H.cells("#g13-p", {T(12, 1.5)}, 1.0); H.line("#g13-b", {T(12, 1.6)});
 """, sfx=[])
 
 n_scenes, n_sfx = film.write(sys.argv[1])

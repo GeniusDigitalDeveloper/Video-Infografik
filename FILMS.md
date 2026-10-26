@@ -7,8 +7,11 @@ Read before storyboarding a new film (templates/PLAYBOOK.md rule 6): the next fi
 | --- | --- | --- | --- | --- | --- | --- |
 | `syukur/` SYUKUR | 2026-10-25 | 2:11 | classic | tilted 3D tile grid behind "SYUKUR SAJA" | comparison bars, 2×2 icon grid that dims, VS cards struck through, checklist + 99 % count-up, numbered icon list, phone-frame card with Arabic ayat + progress bar, stacked up/down cards, globe icon spin, bar chart + "+3" counter, warn icon + shake, row cards with dropping icon, hourglass flip, vertical timeline, end card | blur, zoom, rise |
 | `public-gold/` PUBLIC GOLD | 2026-10-25 | 0:55 | gold | gold ingots / molten-gold type | hook bars + hourglass, stamp "SALAH!" + ✕, strike-through, ingot icon cards, ingot stacks 1/2/3, count-up RM0→RM100 + coin, numbered pills with icons, habit-tracker grid, split stacked bar (simpan/belanja), target icon, growth bars, strike "KAYA" → punch "MULA", CTA card + DM pill | blur, zoom, rise |
+| `pg-tutorial/` PG TUTORIAL | 2026-10-26 | 0:44 | gold | phone-mock tutorial with tap ripples + progress rail | chat bubbles, hero "1", phone mock + tap (×2), typer URL, flow (4 steps), choice cards, typed form fields, ring 0→100 %, 12-digit input cells, odometer RM100 + falling ingots, checklist + coin burst + stamp, orbit recap, CTA link card | zoom, push, rise, flip, blur, iris |
 
 Notes for the next film
-- Both films lean on icon-card pop-ups, bar charts and count-ups, and only use blur/zoom/rise.
+- PG TUTORIAL already used chat, phone/tap, rail, flow, ring, cells, odometer, burst, orbit. Next film:
+  try linechart + camera, globe, waffle, venn, funnel, gauge, typer quotes, a registry block (map, bar-chart-race).
+- SYUKUR and PUBLIC GOLD lean on icon-card pop-ups, bar charts and count-ups, and only use blur/zoom/rise.
   Next film: lead with the new devices (ring, gauge, linechart, waffle, globe, venn, funnel, flow,
   odometer, orbit, burst, typer/marker, camera moves) and the push/iris/wipe/flip entrances.

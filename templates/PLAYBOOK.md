@@ -29,7 +29,10 @@ Visual reference for the kit devices: `templates/minimal-kinetic/gallery/gallery
    no data, use conceptual devices (venn, orbit, flow, funnel, metaphor objects), not fake charts.
    (The gallery's numbers are labelled sample data.)
 8. **Colour follows the topic** (CLAUDE.md rule 8); objects keep their real colour (gold is gold).
-9. **Log it.** After the film, add its row to `FILMS.md` (theme, devices, signature, entrances).
+9. **Silent parts become text.** Where the recording has no voice (screen recordings, tutorials, b-roll),
+   build a text-animation explanation of what happens on screen (one step per beat, `rail` + `phone`
+   mock), redrawn as minimalist 2D, never the real screenshots or logos.
+10. **Log it.** After the film, add its row to `FILMS.md` (theme, devices, signature, entrances).
 
 ## 2. Process
 
@@ -68,6 +71,8 @@ Columns: **basic** (fine, but don't lean on it) · **better** · **wow**. Kit he
 | Money / savings / finance | coin icon | gold icons, split wallet bar | odometer RM + coin burst; growing ingot stacks; `linechart` of value |
 | Habit / repetition / consistency | checklist | habit tracker grid, `repeat` icon spin | `waffle` filling day by day; streak counter odometer |
 | Call to action / contact | pill | chat pill + card | registry `chat-thread` phone mock, `press-ripple` / `gesture-tap` on a button |
+| "Many people ask…" / FAQ hook | quote line | `chatstack` bubbles | bubbles stacking + punch of the question |
+| App / website tutorial, screen recording | numbered list | `rail` k/n + `phone` mock with typed fields | `phone` + `tap` ripples step by step, `cells` for IC/PIN, `odometer` for amounts, `burst` on success |
 
 ## 4. Camera and transitions
 
@@ -116,6 +121,11 @@ tokens and time it to the voice. Most useful for infographics:
 | `words(…, "kata _penting_")` | `H.mark(sel, t)` | marker highlight on a key word |
 | any element | `H.wipe(sel, t)`, `H.draw(svgSel, t)` | mask reveal, stroke draw |
 | scene camera | `H.cam(t, vars, d, ease)` | push-in, pan, zoom-through |
+| `phone(id, cx, top, w, h, screen, url=)` | `H.card`/`H.rise` + parts | 2D phone mock (never a screenshot) for app/web steps |
+| `tap(id, x, y)` | `H.tap(sel, t)` | finger tap on a button/link |
+| `chatstack(id, x, y, [(initial, text)])` | `H.chat(sel, t, step)` | questions from many people |
+| `cells(id, cx, y, n)` | `H.cells(sel, t, d)` | IC / PIN / code entry |
+| `rail(id, y, n, k)` | `H.rail(sel, t)` | tutorial progress "Langkah k/n" |
 | older basics | `line`, `words`, `pill`, `card`, `icard`, bars, `H.count`, timeline… | fallbacks |
 
 Gold objects: `ICON["goldbar"|"goldstack"|"goldcoin"]` (always gold). Themes: STYLE.md.

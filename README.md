@@ -10,6 +10,7 @@ icons, cards, charts.
 - `pipeline/` — voice pipeline: transcribe, cut pauses/repeats/fillers, clean, music.
 - `syukur/` — first film (SYUKUR) in the minimal-kinetic style.
 - `public-gold/` — simpan emas tanpa tunggu gaji besar (Public Gold), minimal-kinetic.
+- `pg-tutorial/` — cara mula simpan emas GAP Public Gold: tutorial 8 langkah (bahagian senyap → teks animasi).
 - `CLAUDE.md` — rules and workflow for Claude Code.
 
 Build a film: `python3 syukur/tools/build.py syukur && cd syukur && npx hyperframes@0.8.198 preview`.

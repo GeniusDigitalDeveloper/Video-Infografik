@@ -172,6 +172,22 @@ ICON = {
     "plan": f'<rect x="16" y="12" width="68" height="82" rx="8"/><rect x="34" y="6" width="32" height="14" rx="5" fill="{ACC}"/>'
             f'<g stroke="{CUT}" stroke-width="6" stroke-linecap="round"><path d="M30 40 L38 48 L52 32"/><path d="M58 42 L72 42"/>'
             '<path d="M30 66 L38 74 L52 58"/><path d="M58 68 L72 68"/></g>',
+    # app / tutorial (first used in pg-tutorial/)
+    "phone": f'<rect x="26" y="4" width="48" height="92" rx="10"/><rect x="31" y="14" width="38" height="68" rx="3" fill="{CUT}"/>'
+             f'<rect x="42" y="8" width="16" height="3" rx="1.5" fill="{CUT}"/><circle cx="50" cy="89" r="3" fill="{CUT}"/>',
+    "idcard": f'<rect x="6" y="18" width="88" height="64" rx="9"/><circle cx="30" cy="44" r="10" fill="{CUT}"/>'
+              f'<path d="M16 68 C16 56 44 56 44 68Z" fill="{CUT}"/><rect x="52" y="36" width="32" height="7" rx="3" fill="{ACC}"/>'
+              f'<rect x="52" y="50" width="26" height="6" rx="3" fill="{CUT}"/><rect x="52" y="62" width="30" height="6" rx="3" fill="{CUT}"/>',
+    "download": f'<path d="M40 8 L60 8 L60 44 L76 44 L50 72 L24 44 L40 44Z" fill="{ACC}"/><rect x="10" y="78" width="80" height="14" rx="5"/>',
+    "key": f'<circle cx="32" cy="40" r="22"/><circle cx="32" cy="40" r="9" fill="{CUT}"/>'
+           f'<path d="M50 50 L88 88 L78 96 L72 90 L66 96 L58 88 L64 82 L42 60Z" fill="{ACC}"/>',
+    "lock": f'<path d="M30 44 L30 30 C30 8 70 8 70 30 L70 44" fill="none" stroke="{INK}" stroke-width="10"/>'
+            f'<rect x="16" y="42" width="68" height="52" rx="10"/><circle cx="50" cy="64" r="8" fill="{ACC}"/><rect x="47" y="66" width="6" height="16" rx="3" fill="{ACC}"/>',
+    "bank": f'<path d="M50 6 L94 30 L6 30Z"/><rect x="6" y="84" width="88" height="10" rx="3"/>'
+            f'<g fill="{ACC}"><rect x="16" y="38" width="12" height="40" rx="3"/><rect x="44" y="38" width="12" height="40" rx="3"/><rect x="72" y="38" width="12" height="40" rx="3"/></g>',
+    "link": f'<path d="M42 58 L58 42" stroke="{ACC}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M36 50 L24 62 C16 70 16 82 24 88 C30 96 42 96 50 88 L62 76" fill="none" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M64 50 L76 38 C84 30 84 18 76 12 C70 4 58 4 50 12 L38 24" fill="none" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>',
 }
 ICON.update(GOLD_ICON)
 
@@ -457,6 +473,66 @@ def typer(tid, text, y, size=60, color=INK, font="s", caret=True):
             f'<span id="{tid}" data-text="{text}"></span>{car}</span></div>')
 
 
+# ---------------------------------------------------------------- app / tutorial devices
+def phone(pid, cx, top, w=480, h=800, screen="", url=None):
+    """Minimal 2D phone mock (never a screenshot): frame, dynamic island, optional URL bar, and
+    `screen` HTML positioned inside a (w-36) x (h-36) screen box. Animate: H.card / H.rise on #pid,
+    screen parts with any helper; taps with tap()."""
+    bar = (f'<div class="ub" style="position:absolute;left:24px;right:24px;top:62px;height:56px;border-radius:28px;background:{CARD};'
+           f'display:flex;align-items:center;gap:12px;padding:0 20px;font-family:var(--fs);font-weight:800;font-size:28px;color:{INK}">'
+           f'{ic(ICON["lock"], 30)}<span class="ut">{url}</span></div>') if url else ""
+    return (f'<div id="{pid}" style="position:absolute;left:{cx - w / 2:.0f}px;top:{top}px;width:{w}px;height:{h}px;border-radius:72px;'
+            f'background:{CARD};box-shadow:var(--shadow);padding:18px">'
+            f'<div class="scr" style="position:relative;width:100%;height:100%;border-radius:56px;background:{SOFT};overflow:hidden">'
+            f'<div style="position:absolute;left:50%;top:16px;width:130px;height:34px;margin-left:-65px;border-radius:17px;background:var(--stage3)"></div>'
+            f'{bar}{screen}</div></div>')
+
+
+def tap(tid, x, y, size=90):
+    """Finger-tap marker (dot + expanding ring) at x, y of its container. Animate: H.tap("#id", t)."""
+    return (f'<div id="{tid}" style="position:absolute;left:{x - size / 2:.0f}px;top:{y - size / 2:.0f}px;width:{size}px;height:{size}px;pointer-events:none">'
+            f'<div class="tr" style="position:absolute;inset:0;border-radius:50%;border:6px solid {ACC};opacity:0"></div>'
+            f'<div class="td" style="position:absolute;inset:22%;border-radius:50%;background:{ACC};opacity:0;box-shadow:0 0 0 10px color-mix(in srgb,{ACC} 30%,transparent)"></div></div>')
+
+
+def chatstack(cid, x, y, msgs, w=760, size=38, gap=26):
+    """Incoming chat bubbles that pop in one by one (questions from many people). msgs: [(initial, text)].
+    Animate: H.chat("#id", t, step)."""
+    out, top = "", 0
+    for k, (ini, text) in enumerate(msgs):
+        right = k % 2 == 1
+        disc = (f'<span style="flex:none;width:76px;height:76px;border-radius:50%;background:{CARD2 if k % 2 else ACC};color:{ON2};'
+                f'{CENTER};font-family:var(--fd);font-weight:700;font-size:40px">{ini}</span>')
+        bub = (f'<span style="background:{CARD};box-shadow:var(--shadow);border-radius:{"36px 36px 8px 36px" if right else "36px 36px 36px 8px"};'
+               f'padding:22px 30px;font-family:var(--fs);font-weight:800;font-size:{size}px;line-height:1.25;color:{INK};max-width:{w - 110}px">{text}</span>')
+        row = (disc + bub) if not right else (bub + disc)
+        out += (f'<div class="cb" style="position:absolute;{"right" if right else "left"}:0;top:{top}px;display:flex;align-items:flex-end;gap:18px;'
+                f'transform-origin:{"100%" if right else "0%"} 100%">{row}</div>')
+        top += int(size * 1.25 * (1 + len(text) // 26)) + 44 + gap
+    return f'<div id="{cid}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{top}px">{out}</div>'
+
+
+def cells(cid, cx, y, n=12, cell=58, gap=10, mark="•", color=ACC):
+    """A row of n input boxes that fill one by one (PIN / IC / code entry). Animate: H.cells("#id", t, d)."""
+    wd = n * cell + (n - 1) * gap
+    out = "".join(f'<div style="position:absolute;left:{k * (cell + gap)}px;top:0;width:{cell}px;height:{int(cell * 1.25)}px;border-radius:14px;'
+                  f'background:{CARD};box-shadow:inset 0 0 0 3px {TRACK};{CENTER}"><span class="cm" style="font-family:var(--fd);font-weight:700;'
+                  f'font-size:{int(cell * 0.8)}px;line-height:1;color:{color}">{mark}</span></div>' for k in range(n))
+    return f'<div id="{cid}" style="position:absolute;left:{cx - wd / 2:.0f}px;top:{y}px;width:{wd}px;height:{int(cell * 1.25)}px">{out}</div>'
+
+
+def rail(rid, y, n, k, label=None, w=720):
+    """Tutorial progress rail: n segments, the first k-1 already full, segment k fills on cue,
+    with a "LANGKAH k/n" label. Animate: H.rail("#id", t)."""
+    seg = (w - (n - 1) * 12) / n
+    segs = "".join(f'<div style="position:absolute;left:{j * (seg + 12):.0f}px;top:0;width:{seg:.0f}px;height:14px;border-radius:7px;background:{TRACK}">'
+                   + (f'<div class="{"rk" if j == k - 1 else ""}" style="position:absolute;inset:0;border-radius:7px;background:{ACC};transform-origin:0 50%"></div>'
+                      if j < k else "") + '</div>' for j in range(n))
+    lab = label or f"Langkah {k}/{n}"
+    return (f'<div id="{rid}" data-layout-allow-overlap style="position:absolute;left:{(1080 - w) / 2:.0f}px;top:{y}px;width:{w}px;height:70px">{segs}'
+            f'<span class="cap" style="left:0;top:30px;font-size:30px;color:{ACC}">{lab}</span></div>')
+
+
 def ROLL_TICKS(t0, d, n_digits, vol=0.26):
     """Soft ticks while an odometer rolls (one per digit as it lands)."""
     return [("click-soft", round(t0 + d * (0.55 + 0.45 * k / max(1, n_digits - 1)), 2), vol) for k in range(n_digits)]
@@ -557,6 +633,10 @@ const H = {
   mark(sel, t, d = 0.45) { tl.fromTo(sel + " .mk", { backgroundSize: "0% 0.42em" }, { backgroundSize: "100% 0.42em", duration: d, ease: "power2.inOut", stagger: 0.15 }, at(t)); },
   wipe(sel, t, d = 0.55) { tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, at(t)); },
   draw(sel, t, d = 0.8) { tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at(t)); },
+  tap(sel, t) { tl.fromTo(sel + " .td", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at(t)); tl.fromTo(sel + " .tr", { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 1.9, duration: 0.6, ease: "power2.out" }, at(t) + 0.08); tl.to(sel + " .td", { opacity: 0, duration: 0.25 }, at(t) + 0.45); },
+  chat(sel, t, step = 0.6) { tl.fromTo(sel + " .cb", { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", stagger: step }, at(t)); },
+  cells(sel, t, d = 1.0) { tl.fromTo(sel + " .cm", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)", stagger: d / 12 }, at(t)); },
+  rail(sel, t) { tl.fromTo(sel + " .rk", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, at(t)); },
   // camera on the scene's .cam layer: slow push-in, pan, or a zoom into a region
   cam(t, vars, d = 1.2, ease = "power2.inOut") { tl.to(CAM, Object.assign({ duration: d, ease }, vars), at(t)); },
 };
