@@ -53,7 +53,7 @@ FACE = (540, 790)
 BUB = (540, 330, 140)  # bubble centre x, y and radius on screen
 S_ = 0.55              # footage scale inside the bubble
 TX, TY = BUB[0] - FACE[0] * S_, BUB[1] - FACE[1] * S_
-D_IN, D_OUT = 0.7, 0.55
+D_IN, D_OUT = 0.8, 0.6
 
 
 def hole_css(sid):
@@ -71,13 +71,17 @@ def cutaway(name, t0, html, js, sfx, enter="blur"):
     sid = f"s{k:02d}"
     t1 = NXT[t0]
     f0, f1 = film.rm(t0), film.rm(t1)
-    hole = (f'tl.fromTo("#{sid}-wrap", {{ "--hr": "1300px", "--hy": "{FACE[1]}px" }}, {{ "--hr": "{BUB[2]}px", "--hy": "{BUB[1]}px", '
-            f'duration: {D_IN}, ease: "power3.inOut" }}, {f0} - T0);\n'
-            f'tl.to("#{sid}-wrap", {{ "--hr": "1300px", "--hy": "{FACE[1]}px", duration: {D_OUT}, ease: "power3.inOut" }}, {f1 - D_OUT} - T0);\n'
+    # two phases so the edge of the shrinking footage never shows: (1) the hole closes onto the face while the footage
+    # stays full-frame, (2) hole and footage shrink/move together (the hole always fits inside the footage).
+    r_mid, p1 = 300, 0.38
+    hole = (f'tl.fromTo("#{sid}-wrap", {{ "--hr": "1300px", "--hy": "{FACE[1]}px" }}, {{ "--hr": "{r_mid}px", duration: {p1}, ease: "power2.in" }}, {f0} - T0);\n'
+            f'tl.to("#{sid}-wrap", {{ "--hr": "{BUB[2]}px", "--hy": "{BUB[1]}px", duration: {D_IN - p1}, ease: "power2.out" }}, {f0 + p1} - T0);\n'
+            f'tl.to("#{sid}-wrap", {{ "--hr": "{r_mid}px", "--hy": "{FACE[1]}px", duration: {D_OUT - 0.25}, ease: "power2.in" }}, {f1 - D_OUT} - T0);\n'
+            f'tl.to("#{sid}-wrap", {{ "--hr": "1300px", duration: 0.25, ease: "power2.out" }}, {f1 - 0.25} - T0);\n'
             f'tl.to("#{sid}-wrap .stage", {{ opacity: 0, duration: 0.3, ease: "power1.in" }}, {f1 - D_OUT} - T0);\n')
     film.main_js.append(
-        f'M.fromTo("#spk", {{ x: 0, y: 0, scale: 1 }}, {{ x: {TX:.1f}, y: {TY:.1f}, scale: {S_}, duration: {D_IN}, ease: "power3.inOut", immediateRender: false }}, {f0});\n'
-        f'M.to("#spk", {{ x: 0, y: 0, scale: 1, duration: {D_OUT}, ease: "power3.inOut" }}, {f1 - D_OUT:.3f});\n'
+        f'M.fromTo("#spk", {{ x: 0, y: 0, scale: 1 }}, {{ x: {TX:.1f}, y: {TY:.1f}, scale: {S_}, duration: {D_IN - p1}, ease: "power2.out", immediateRender: false }}, {f0 + p1:.3f});\n'
+        f'M.to("#spk", {{ x: 0, y: 0, scale: 1, duration: {D_OUT - 0.25}, ease: "power2.in" }}, {f1 - D_OUT:.3f});\n'
         f'M.to("#scrim", {{ opacity: 0, duration: 0.5 }}, {f0});\nM.to("#scrim", {{ opacity: 1, duration: 0.5 }}, {f1 - D_OUT:.3f});')
     sfx = sfx + [("whoosh-air", round(t0 - 0.1, 2), 0.16), ("whoosh-air", round(t1 - D_OUT - 0.15, 2), 0.12)] \
         if (t1 - D_OUT - 0.15) > 0 else sfx
@@ -257,7 +261,7 @@ H.shake("#s06-g", 29.66);
 slots = ""
 for k in range(14):
     x, y = 105 + (k % 7) * 126, 950 + (k // 7) * 104
-    slots += (f'<div style="position:absolute;left:{x}px;top:{y}px;width:114px;height:92px;border-radius:20px;'
+    slots += (f'<div class="gs" style="position:absolute;left:{x}px;top:{y}px;width:114px;height:92px;border-radius:20px;'
               f'border:3px dashed {TRACK};background:rgba(6,12,32,0.45)"></div>'
               f'<div class="gb" style="position:absolute;left:{x + 9}px;top:{y - 6}px;width:96px;height:96px">{GOLDBAR}</div>')
 speaker("emas",
@@ -269,6 +273,7 @@ speaker("emas",
 H.line("#s07-a", 31.82);
 H.line("#s07-b", 33.50);
 H.mark("#s07-b", 33.90);
+tl.fromTo("#s07-s .gs", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.03 }, at(34.10));
 tl.fromTo("#s07-s .gb", { opacity: 0, y: -70, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2.2)", stagger: 0.11 }, at(34.80));
 H.line("#s07-c", 34.88);
 """, sfx=[("sparkle", 34.80, 0.14), ("key-press", 34.88, 0.14), ("key-press", 35.46, 0.14), ("ping-hit", 36.30, 0.14)])
