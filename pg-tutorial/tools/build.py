@@ -79,16 +79,16 @@ def tstep(sid, k, title, icon, caption, t_cap, t0, extra="", extra_js="", sfx=()
     num = (f'<div id="{sid}-n" class="acc" style="position:absolute;left:{LX}px;top:360px;width:{COLW}px;text-align:center;font-family:var(--fd);'
            f'font-weight:700;font-size:130px;line-height:1;color:{ACC}">{k:02d}</div>')
     ico = icard(f"{sid}-i", icon, LX + COLW // 2, 640, 170, None, 0.6)
-    cap = words(f"{sid}-c", caption, 1092, 40, INK, font="s", cls="sm").replace('white-space:nowrap', '')
+    cap = words(f"{sid}-c", caption, 1088, 50, INK, font="s", cls="sm").replace('white-space:nowrap', '')
     cap = cap.replace(f'<span id="{sid}-c" class="ln sm"', f'<span id="{sid}-c" class="ln sm" style="white-space:normal;max-width:900px;line-height:1.25"', 1) \
         if False else cap
     cap2, cap2_js, cap2_sfx = "", "", []
     if caption2:
         text2, t2 = caption2
-        cap2 = words(f"{sid}-c2", text2, 1092, 40, INK, font="s", cls="sm")
+        cap2 = words(f"{sid}-c2", text2, 1088, 50, INK, font="s", cls="sm")
         cap2_js = f'H.out("#{sid}-c", {round(t2 - 0.25, 2)});\nH.words("#{sid}-c2", {t2});\n'
         cap2_sfx = [("whoosh-short", round(t2, 2), 0.12)]
-    wrap = "white-space:normal!important;max-width:920px;line-height:1.25!important"
+    wrap = "white-space:normal!important;max-width:930px;line-height:1.18!important"
     scene(f"langkah{k}", enter="blur", css=css + f"#{sid}-c,#{sid}-c2{{{wrap}}}",
           html=rail(f"{sid}-r", 140, 8, k) + words(f"{sid}-a", title, 205, 80) + FRAME + num + ico + cap + cap2 + extra,
           js=(f'H.rail("#{sid}-r", {t0 + 0.15});\nH.words("#{sid}-a", {t0 + 0.2});\nH.rise("#{sid}-n", {t0 + 0.3}, 0.5);\n'
@@ -110,7 +110,7 @@ def rcard(rid, inner, y, h):
 
 # L1 link in bio (src 7.6–10.6 → 6.8–10.8)
 tstep("s03", 1, "Tekan *link* di bio", "link", "Buka profil TikTok → tekan *link di bio* → Open", 7.4, 6.8,
-      extra=rcard("s03-x", f'<span style="font-family:var(--fs);font-weight:800;font-size:28px;color:{GREY}">pg2u.my/</span>'
+      extra=rcard("s03-x", f'<span style="font-family:var(--fs);font-weight:800;font-size:32px;color:{GREY}">pg2u.my/</span>'
                   f'<span class="acc" style="font-family:var(--fd);font-weight:700;font-size:46px;line-height:1.1;color:{ACC}">PG02634238</span>', 560, 150),
       extra_js='H.card("#s03-x", 8.6, 0.6); H.bump("#s03-x", 9.9);\n', sfx=[("pop", 8.62, 0.28)])
 
@@ -118,26 +118,26 @@ tstep("s03", 1, "Tekan *link* di bio", "link", "Buka profil TikTok → tekan *li
 rows4 = "".join(f'<div id="s04-p{k}" style="position:absolute;left:{RX}px;top:{470 + k * 92}px;display:flex;align-items:center;gap:14px">'
                 f'<span style="flex:none;width:52px;height:52px;border-radius:50%;background:{ACC if k == 0 else CARD2};color:{ON2 if k else "#FFFFFF"};'
                 f'{CENTER};font-family:var(--fd);font-weight:700;font-size:32px">{k + 1}</span>'
-                f'<span style="font-family:var(--fs);font-weight:800;font-size:28px;line-height:1.05;text-transform:uppercase;color:{INK}">{t}</span></div>'
+                f'<span style="font-family:var(--fs);font-weight:800;font-size:31px;line-height:1.05;text-transform:uppercase;color:{INK};width:196px">{t}</span></div>'
                 for k, t in enumerate(["Daftar akaun", "Download app", "Penge&shy;sahan", "Penga&shy;ktifan"]))
-tstep("s04", 2, "Buka *website*", "globe", "Laman dealer Public Gold dibuka: ikut *4 langkah mudah*", 11.4, 10.8,
+tstep("s04", 2, "Buka *website*", "globe", "Laman dealer dibuka: ikut *4 langkah mudah*", 11.4, 10.8,
       extra=rows4, extra_js="".join(f'H.slide("#s04-p{k}", {round(12.7 + k * 0.3, 2)}, 80);\n' for k in range(4)),
       sfx=[("pop", round(12.72 + k * 0.3, 2), 0.16) for k in range(4)])
 
 # L3 adult account (src 15.0–17.8 → 14.4–18.2)
-tstep("s05", 3, "Pilih akaun *dewasa*", "idcard", "Pilih *Akaun Dewasa* (bawah 18 tahun: Akaun Junior)", 14.9, 14.4,
-      extra=rtxt("s05-x", "18+", 470, 130, ACC, "d") + rtxt("s05-y", "Dewasa", 610, 44) + rtxt("s05-z", "Nama ikut IC", 672, 28, GREY),
+tstep("s05", 3, "Pilih akaun *dewasa*", "idcard", "Pilih *Akaun Dewasa* (bawah 18: Akaun Junior)", 14.9, 14.4,
+      extra=rtxt("s05-x", "18+", 470, 130, ACC, "d") + rtxt("s05-y", "Dewasa", 610, 44) + rtxt("s05-z", "Nama ikut IC", 672, 32, GREY),
       extra_js='H.punch("#s05-x", 15.8); H.rise("#s05-y", 16.1, 0.5); H.rise("#s05-z", 16.5, 0.5);\n', sfx=[("pop", 15.82, 0.3)])
 
 # L4 registration form (src 17.8–23.6 → 18.2–25.8)
 tstep("s06", 4, "Isi *borang*", "plan", "Isi nama ikut IC, tarikh lahir, e-mel &amp; telefon", 18.7, 18.2, caption2=("Masukkan *kod dealer* PG02634238 → Proceed", 22.4),
-      extra=rcard("s06-k", f'<span style="font-family:var(--fs);font-weight:800;font-size:28px;text-transform:uppercase;color:{GREY}">Kod dealer</span>'
+      extra=rcard("s06-k", f'<span style="font-family:var(--fs);font-weight:800;font-size:32px;text-transform:uppercase;color:{GREY}">Kod dealer</span>'
                   f'<span class="acc" style="font-family:var(--fd);font-weight:700;font-size:46px;line-height:1.1;color:{ACC}">PG02634238</span>', 560, 150),
       extra_js='H.card("#s06-k", 22.5, 0.6); H.bump("#s06-k", 24.4);\n',
       sfx=[("type6", 21.2, 0.14), ("type6", 22.2, 0.14), ("pop", 22.52, 0.3)])
 
 # L5 download the app (src 23.6–24.9 → 25.8–28.8)
-tstep("s07", 5, "Download *app*", "download", "Cari app *Public Gold* di App Store / Play Store", 26.3, 25.8,
+tstep("s07", 5, "Download *app*", "download", "Cari app *Public Gold* di App / Play Store", 26.3, 25.8,
       extra=ring("s07-g", RC, 640, r=96, width=24, num_size=54),
       extra_js='H.pop("#s07-g", 26.4, 0.45); H.ring("#s07-g", 26.7, 100, 1.6);\n',
       sfx=TICKS(26.7, 1.6, 100, 20, 0.22) + [("pop", 28.32, 0.32)])
@@ -146,8 +146,8 @@ tstep("s07", 5, "Download *app*", "download", "Cari app *Public Gold* di App Sto
 dash = (f'<div id="s08-d" style="position:absolute;left:{RC - 40}px;top:700px;width:80px;height:70px;border-radius:16px;background:{CARD};'
         f'box-shadow:var(--shadow);{CENTER};font-family:var(--fd);font-weight:700;font-size:56px;color:{INK}">-'
         f'<span id="s08-dx" style="position:absolute;left:6px;right:6px;top:31px;height:8px;border-radius:4px;background:{HOT};transform:rotate(-30deg)"></span></div>')
-tstep("s08", 6, "*Login* guna No. IC", "lock", "Username &amp; password: *No. IC* 12 digit, tanpa dash (-)", 29.0, 28.8, caption2=("Masuk ke *dashboard* akaun anda", 31.7),
-      extra=rtxt("s08-a1", "No. IC", 450, 34) + rtxt("s08-x", "12", 500, 130, ACC, "d") + rtxt("s08-y", "digit", 640, 34) + dash,
+tstep("s08", 6, "*Login* guna No. IC", "lock", "Username &amp; password: *No. IC* tanpa dash (-)", 29.0, 28.8, caption2=("Masuk ke *dashboard* akaun anda", 31.7),
+      extra=rtxt("s08-a1", "No. IC", 450, 38) + rtxt("s08-x", "12", 500, 130, ACC, "d") + rtxt("s08-y", "digit", 640, 38) + dash,
       extra_js='H.rise("#s08-a1", 29.4, 0.5); H.punch("#s08-x", 29.6); H.rise("#s08-y", 29.8, 0.5); H.pop("#s08-d", 30.1, 0.4);\n'
                'tl.fromTo("#s08-dx", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power4.out" }, at(30.4));\n',
       sfx=[("type12", 29.65, 0.16), ("pop", 29.62, 0.3)])
@@ -155,14 +155,14 @@ tstep("s08", 6, "*Login* guna No. IC", "lock", "Username &amp; password: *No. IC
 # L7 buy GAP gold RM100 (src 28.8–37.8 → 34.0–46.0)
 odo = (f'<div class="c7" style="position:absolute;left:{RX}px;top:470px;width:{COLW}px;height:300px">' + odometer("s09-o", "RM100", 0, size=92)
        + f'<div id="s09-g" style="position:absolute;left:0;top:112px;width:{COLW}px;text-align:center;font-family:var(--fd);font-weight:700;font-size:44px;color:{INK}">≈ 0.17 g*</div>'
-       + f'<div id="s09-h" style="position:absolute;left:0;top:172px;width:{COLW}px;text-align:center;font-family:var(--fs);font-weight:800;font-size:28px;line-height:1.15;text-transform:uppercase;color:{GREY}">*Ikut harga semasa</div></div>')
+       + f'<div id="s09-h" style="position:absolute;left:0;top:172px;width:{COLW}px;text-align:center;font-family:var(--fs);font-weight:800;font-size:31px;line-height:1.15;text-transform:uppercase;color:{GREY}">*Ikut harga semasa</div></div>')
 tstep("s09", 7, "Beli *GAP emas*", "goldbar", "Pilih *Gold GAP* (Au 999.9), bayar guna FPX", 34.5, 34.0, caption2=("Masukkan *RM100* → Place Order → Okay", 39.0),
       extra=odo, css=f".c7 .row{{width:{COLW}px}}",
       extra_js='H.line("#s09-o", 37.0); H.roll("#s09-o", 37.0, 2.4);\nH.rise("#s09-g", 39.6, 0.5); H.rise("#s09-h", 39.9, 0.5);\n',
       sfx=ROLL_TICKS(37.0, 2.4, 3, 0.3) + [("pop", 39.62, 0.3)])
 
 # L8 confirm & pay (src 37.8–48.9 minus a blank loading frame → 46.0–59.6)
-tstep("s10", 8, "Sahkan &amp; *bayar*", "bank", "Tanda *bayar untuk diri sendiri*, setuju → Submit", 46.5, 46.0, caption2=("*Pilih bank* (FPX) &amp; buat bayaran", 53.9),
+tstep("s10", 8, "Sahkan &amp; *bayar*", "bank", "Tanda *bayar sendiri*, setuju → Submit", 46.5, 46.0, caption2=("*Pilih bank* (FPX) &amp; buat bayaran", 53.9),
       extra=burst("s10-x", RC, 600, n=12, radius=200, shape="coin", size=46) + rtxt("s10-s", "SIAP!", 540, 100, ACC, "d"),
       extra_js='H.burst("#s10-x", 58.2); H.stamp("#s10-s", 58.2);\n', sfx=[RISER(58.2, 0.18), ("pop", 58.22, 0.42)])
 
