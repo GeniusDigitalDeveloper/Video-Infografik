@@ -637,7 +637,7 @@ const H = {
   },
   roll(sel, t, d = 1.3) { tl.fromTo(sel + " .strip", { y: 0 }, { y: (i, el) => -(10 + +el.dataset.d) * +el.dataset.h, duration: d, ease: "power3.out", stagger: 0.1 }, at(t)); },
   orbit(sel, t, step = 0.12) { tl.fromTo(sel + " .oh", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, at(t)); tl.fromTo(sel + " .os", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: step }, at(t) + 0.3); tl.fromTo(sel + " .oc", { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.3 }, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", stagger: step }, at(t) + 0.3); },
-  burst(sel, t) { tl.fromTo(sel + " .bp", { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 0.2, rotation: 0 }, { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, scale: 1, rotation: (i, el) => +el.dataset.r, duration: 0.9, ease: "power3.out" }, at(t)); tl.to(sel + " .bp", { opacity: 0, duration: 0.5, ease: "power1.in" }, at(t) + 0.7); },
+  burst(sel, t) { tl.fromTo(sel + " .bp", { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.2, rotation: 0 }, { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, opacity: 1, scale: 1, rotation: (i, el) => +el.dataset.r, duration: 0.9, ease: "power3.out" }, at(t)); tl.to(sel + " .bp", { opacity: 0, duration: 0.5, ease: "power1.in" }, at(t) + 0.7); },
   type(sel, t, cps = 24) { const el = document.querySelector(sel), s = el.dataset.text, o = { n: 0 }; const put = () => { el.textContent = s.slice(0, Math.round(o.n)); };
     tl.fromTo(o, { n: 0 }, { n: s.length, duration: s.length / cps, ease: "none", immediateRender: false, onUpdate: put }, at(t)); put(); },
   mark(sel, t, d = 0.45) { tl.fromTo(sel + " .mk", { backgroundSize: "0% 0.42em" }, { backgroundSize: "100% 0.42em", duration: d, ease: "power2.inOut", stagger: 0.15 }, at(t)); },
@@ -740,7 +740,7 @@ class Film:
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}">
     <div id="{sid}-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage"><div id="{sid}-cam" class="cam">{sc['html']}</div></div>
+      <div class="stage" data-layout-allow-overflow><div id="{sid}-cam" class="cam">{sc['html']}</div></div>
     </div>
   </div>
   <script>

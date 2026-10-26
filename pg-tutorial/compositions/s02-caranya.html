@@ -26,7 +26,7 @@
   <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
     <div id="s02-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage"><div id="s02-cam" class="cam"><div class="row" style="top:290px"><span id="s02-k" class="ln sm" style="font-family:var(--fs);font-size:56px;color:var(--mut)">Saya tunjuk</span></div><div class="row" style="top:370px"><span id="s02-n" class="ln acc" style="font-family:var(--fd);font-size:380px;color:var(--acc)">1</span></div><div class="row" style="top:790px"><span id="s02-a" class="ln " style="font-family:var(--fd);font-size:140px;color:var(--ink)"><span class="w">Cara</span> <span class="w acc" style="color:var(--acc)">simple</span></span></div></div></div>
+      <div class="stage" data-layout-allow-overflow><div id="s02-cam" class="cam"><div class="row" style="top:290px"><span id="s02-k" class="ln sm" style="font-family:var(--fs);font-size:56px;color:var(--mut)">Saya tunjuk</span></div><div class="row" style="top:370px"><span id="s02-n" class="ln acc" style="font-family:var(--fd);font-size:380px;color:var(--acc)">1</span></div><div class="row" style="top:790px"><span id="s02-a" class="ln " style="font-family:var(--fd);font-size:140px;color:var(--ink)"><span class="w">Cara</span> <span class="w acc" style="color:var(--acc)">simple</span></span></div></div></div>
     </div>
   </div>
   <script>
@@ -96,7 +96,7 @@ const H = {
   },
   roll(sel, t, d = 1.3) { tl.fromTo(sel + " .strip", { y: 0 }, { y: (i, el) => -(10 + +el.dataset.d) * +el.dataset.h, duration: d, ease: "power3.out", stagger: 0.1 }, at(t)); },
   orbit(sel, t, step = 0.12) { tl.fromTo(sel + " .oh", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, at(t)); tl.fromTo(sel + " .os", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: step }, at(t) + 0.3); tl.fromTo(sel + " .oc", { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.3 }, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", stagger: step }, at(t) + 0.3); },
-  burst(sel, t) { tl.fromTo(sel + " .bp", { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 1, scale: 0.2, rotation: 0 }, { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, scale: 1, rotation: (i, el) => +el.dataset.r, duration: 0.9, ease: "power3.out" }, at(t)); tl.to(sel + " .bp", { opacity: 0, duration: 0.5, ease: "power1.in" }, at(t) + 0.7); },
+  burst(sel, t) { tl.fromTo(sel + " .bp", { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.2, rotation: 0 }, { x: (i, el) => +el.dataset.dx, y: (i, el) => +el.dataset.dy, opacity: 1, scale: 1, rotation: (i, el) => +el.dataset.r, duration: 0.9, ease: "power3.out" }, at(t)); tl.to(sel + " .bp", { opacity: 0, duration: 0.5, ease: "power1.in" }, at(t) + 0.7); },
   type(sel, t, cps = 24) { const el = document.querySelector(sel), s = el.dataset.text, o = { n: 0 }; const put = () => { el.textContent = s.slice(0, Math.round(o.n)); };
     tl.fromTo(o, { n: 0 }, { n: s.length, duration: s.length / cps, ease: "none", immediateRender: false, onUpdate: put }, at(t)); put(); },
   mark(sel, t, d = 0.45) { tl.fromTo(sel + " .mk", { backgroundSize: "0% 0.42em" }, { backgroundSize: "100% 0.42em", duration: d, ease: "power2.inOut", stagger: 0.15 }, at(t)); },

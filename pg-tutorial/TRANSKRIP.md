@@ -27,5 +27,5 @@ Masa ialah masa dalam `assets/audio/voice.mp3` (0:43.5) yang sudah disunting.
 ## Suntingan suara
 - Asal 58 s: suara 0:00–0:07 dan 0:50–0:57; 0:07–0:50 senyap (rakaman skrin).
 - Filler dibuang: "Ok," (0:04) dan "Haa" (0:50). Tiada jeda panjang lain dalam bahagian bersuara.
-- Trek akhir: suara awal 0–6.6 s, senyap 6.6–35.7 s (tutorial teks), suara akhir 35.7–43.5 s.
+- Trek akhir (v4): suara awal 0–6.6 s, tutorial tanpa suara 6.8–59.6 s (rakaman diperlahankan), suara akhir 59.7–67.5 s.
 - Pembersihan ringan: high-pass 70 Hz, denoise lembut, compressor 2.5:1, loudness −16 LUFS.

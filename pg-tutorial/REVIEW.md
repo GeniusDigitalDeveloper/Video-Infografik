@@ -2,7 +2,8 @@
 
 ## Keputusan kreatif (v2, ikut maklum balas pengguna)
 - **Sumber**: suara asal di awal & akhir. Bahagian tanpa suara kini memaparkan **rakaman tutorial sebenar**
-  (`assets/video/tutorial.mp4`, dikerat ke skrin telefon 504×1094, 8 bahagian dipadankan masa: 42 s asal → 32.8 s)
+  (`assets/video/tutorial.mp4`, dikerat ke skrin telefon 504×1094; v4: **diperlahankan ke ~75 % kelajuan asal**
+  supaya setiap tindakan jelas, 39 s asal (tolak skrin loading kosong) → 52.8 s; langkah panjang dapat 2 ayat penerangan)
   dalam bingkai telefon **kecil di tengah** (330×716, v3 atas permintaan pengguna): kiri = nombor langkah + ikon,
   kanan = data penting (link, kod, 18+, 12 digit, RM100, ring, SIAP!), bawah = ayat animasi yang menerangkan
   tindakan dalam video, keluar serentak dengan video. Satu klip video kekal di posisi tetap merentas babak s03–s10 (overlay `Film.overlay`).

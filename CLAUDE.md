@@ -36,7 +36,7 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
    not use, only numbers the speaker said. New device ideas go into the kit + gallery + playbook.
 10. **Silent parts → footage + explanation.** When the recording has a stretch with no voice (e.g. a screen-recorded
    tutorial: open the website, log in, register…), keep that footage small inside a phone frame (crop to the
-   screen, time-fit each step) and explain every step beside it with animated text (`rail` k/n, step number,
+   screen; play it slower than the raw recording, ~75 % speed, so every tap is easy to follow) and explain every step beside it with animated text (`rail` k/n, step number,
    bullet notes timed to the action; see PLAYBOOK rule 9 and `pg-tutorial/`). There, make the music clearly
    louder (a brighter track, ≈ −19 LUFS with SFX) and the SFX more present so it never feels silent;
    under the voice the music stays low (≈ 15 dB below the voice).
