@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s8-frame { background: var(--paper); }
+    #s8-sky {
+      background-image: radial-gradient(circle, var(--gold) 0 42%, transparent 45%);
+      background-size: 17px 17px;
+      -webkit-mask-image: linear-gradient(to top, transparent 0 40%, #000 44%, transparent 85%);
+      mask-image: linear-gradient(to top, transparent 0 40%, #000 44%, transparent 85%);
+    }
+    #s8-out { background: var(--ink); }
+    #s8-c1 { top: 300px; }
+    #s8-c2 { top: 440px; }
+    #s8-c3 { top: 680px; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-frame" class="full">
+      <div id="s8-sky" class="full"></div>
+      <svg class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <filter id="s8-boil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="s8-turb" type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+        <path id="s8-rays" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" opacity="0" />
+        <g filter="url(#s8-boil)">
+          <path d="M0 1130 Q160 1060 320 1110 Q480 1150 620 1100 Q800 1040 1080 1120 V1300 H0 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="7" />
+          <path d="M0 1240 Q240 1170 520 1230 Q800 1290 1080 1210 V1920 H0 Z" fill="var(--ink)" stroke="var(--paper)" stroke-width="6" />
+          <!-- the kampung house at the end of the road -->
+          <g id="s8-house">
+            <path d="M560 1150 L560 1192 M680 1150 L680 1192 M600 1150 L600 1196 M640 1150 L640 1196" stroke="var(--ink)" stroke-width="7" />
+            <rect x="548" y="1076" width="144" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="7" />
+            <path d="M528 1082 L620 1010 L712 1082 Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" />
+            <rect id="s8-door" x="602" y="1096" width="36" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="5" />
+            <rect id="s8-win" x="564" y="1098" width="26" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" />
+          </g>
+          <path id="s8-roadedge" d="M520 1960 C 980 1760 120 1580 560 1430 C 820 1340 470 1260 618 1196" fill="none" stroke="var(--paper)" stroke-width="64" stroke-linecap="round" pathLength="1" />
+          <path id="s8-road" d="M520 1960 C 980 1760 120 1580 560 1430 C 820 1340 470 1260 618 1196" fill="none" stroke="var(--gold)" stroke-width="46" stroke-linecap="round" pathLength="1" />
+          <path id="s8-guide" d="M520 1960 C 980 1760 120 1580 560 1430 C 820 1340 470 1260 618 1196" fill="none" stroke="none" />
+          <g id="s8-walker"><g id="s8-hero"></g></g>
+        </g>
+      </svg>
+      <div id="s8-c1" class="cap small">Seperti</div>
+      <div id="s8-c2" class="cap big gold">Jalan Pulang</div>
+      <div id="s8-c3" class="cap mid">Semula</div>
+      <div id="s8-out" class="full"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.Manga;
+      const at = (t) => t - 43.82;
+      document.querySelector("#s8-hero").innerHTML = M.hero("s8h", "stand", { rim: "var(--paper)", sw: 6 });
+      document.querySelector("#s8-rays").setAttribute("d", M.rays(620, 1110, 22, 1500));
+
+      const tl = gsap.timeline({ paused: true });
+      M.boil(tl, document.querySelector("#s8-turb"), 11.68);
+
+      // Panel cut: an iris out of the open door of the last scene.
+      tl.fromTo("#s8-frame", { clipPath: "circle(0% at 50% 62%)" }, { clipPath: "circle(120% at 50% 62%)", duration: 0.45, ease: "power3.in" }, 0);
+      gsap.set(["#s8-c1", "#s8-c2", "#s8-c3", "#s8-out"], { opacity: 0 });
+      gsap.set(["#s8-road", "#s8-roadedge"], { strokeDasharray: 1, strokeDashoffset: 1 });
+
+      // 44.12 "seperti": the road draws itself home.
+      tl.fromTo("#s8-c1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at(44.1));
+      tl.to(["#s8-road", "#s8-roadedge"], { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut" }, at(44.12));
+
+      // He walks the road: position read off the curve, scale shrinks with distance.
+      const guide = document.querySelector("#s8-guide");
+      const len = guide.getTotalLength ? guide.getTotalLength() : 0;
+      const hero = document.querySelector("#s8-hero");
+      const place = (p) => {
+        if (!len) return;
+        const pt = guide.getPointAtLength(len * p);
+        const s = 0.95 - 0.8 * p;
+        hero.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) scale(${s.toFixed(3)})`);
+      };
+      const walkP = { p: 0.06 };
+      place(walkP.p);
+      tl.fromTo(walkP, { p: 0.06 }, { p: 0.86, duration: 8.4, ease: "sine.inOut", onUpdate: () => place(walkP.p) }, at(44.5));
+      M.walk(tl, "s8h", at(44.5), at(52.9), 0.42);
+
+      // 46.34 "jalan pulang"
+      tl.fromTo("#s8-c2", { opacity: 0, scale: 1.45, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.24, ease: "power4.out" }, at(46.3));
+
+      // 48.74 "semula": the house lights up and calls him in.
+      tl.fromTo("#s8-c3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at(48.7));
+      tl.to(["#s8-door", "#s8-win"], { fill: "#FFC83A", duration: 0.2 }, at(48.74));
+      tl.fromTo("#s8-rays", { opacity: 0, scale: 0.2, svgOrigin: "620 1110" }, { opacity: 0.75, scale: 1, duration: 0.6, ease: "power3.out" }, at(48.74));
+      tl.to("#s8-rays", { rotation: 12, svgOrigin: "620 1110", duration: 6.7, ease: "none" }, at(48.74));
+
+      // End card after the last word: the title stays alone.
+      tl.to(["#s8-c1", "#s8-c3"], { opacity: 0, x: -80, duration: 0.3, ease: "power2.in" }, at(50.8));
+      tl.to("#s8-c2", { y: 120, x: -16, scale: 1.04, rotation: -3, duration: 0.45, ease: "back.out(2)" }, at(51.0));
+
+      // Out with the music.
+      tl.fromTo("#s8-out", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "power1.in" }, at(54.3));
+
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s2-frame { background: var(--paper); }
+    #s2-sky {
+      background-image: radial-gradient(circle, var(--dawn) 0 40%, transparent 43%);
+      background-size: 17px 17px;
+      -webkit-mask-image: linear-gradient(to top, transparent 0 30%, #000 42%, transparent 82%);
+      mask-image: linear-gradient(to top, transparent 0 30%, #000 42%, transparent 82%);
+      opacity: 0.7;
+    }
+    #s2-c1 { top: 300px; }
+    #s2-c2 { top: 560px; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-frame" class="full">
+      <div id="s2-sky" class="full"></div>
+      <svg class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <filter id="s2-boil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="s2-turb" type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+        <path id="s2-rays" fill="var(--gold)" opacity="0.55" />
+        <g id="s2-sun"><circle cx="540" cy="1330" r="250" fill="var(--gold)" stroke="var(--ink)" stroke-width="9" /></g>
+        <g filter="url(#s2-boil)">
+          <path d="M0 1420 Q300 1330 560 1405 Q820 1475 1080 1380 V1920 H0 Z" fill="var(--ink)" stroke="var(--paper)" stroke-width="6" />
+          <path d="M80 1560 Q300 1520 470 1560 M640 1600 Q820 1560 1000 1590" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+          <path id="s2-armL" d="M318 1300 C 290 1450 380 1520 468 1500" fill="none" stroke="var(--ink)" stroke-width="40" stroke-linecap="round" pathLength="1" />
+          <path id="s2-armLg" d="M318 1300 C 290 1450 380 1520 468 1500" fill="none" stroke="var(--gold)" stroke-width="24" stroke-linecap="round" pathLength="1" />
+          <path id="s2-armR" d="M762 1300 C 790 1450 700 1520 612 1500" fill="none" stroke="var(--ink)" stroke-width="40" stroke-linecap="round" pathLength="1" />
+          <path id="s2-armRg" d="M762 1300 C 790 1450 700 1520 612 1500" fill="none" stroke="var(--gold)" stroke-width="24" stroke-linecap="round" pathLength="1" />
+          <g id="s2-hero" transform="translate(540 1720) scale(1.2)"></g>
+        </g>
+      </svg>
+      <div id="s2-c1" class="cap big gold">Fajar</div>
+      <div id="s2-c2" class="cap mid">Memeluk Jiwa</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.Manga;
+      const at = (t) => t - 5.58; // song time → scene time
+      document.querySelector("#s2-hero").innerHTML = M.hero("s2h", "stand", { rim: "var(--paper)", sw: 5 });
+      document.querySelector("#s2-rays").setAttribute("d", M.rays(540, 1330, 18, 1500));
+
+      const tl = gsap.timeline({ paused: true });
+      M.boil(tl, document.querySelector("#s2-turb"), 6.9);
+
+      // Panel cut: a diagonal wipe from the bottom-left over the night.
+      tl.fromTo("#s2-frame", { clipPath: "polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)" },
+        { clipPath: "polygon(0% -150%, 250% 100%, 0% 100%, 0% 100%)", duration: 0.38, ease: "power3.inOut" }, 0);
+      gsap.set(["#s2-c1", "#s2-c2"], { opacity: 0 });
+      gsap.set(["#s2-armL", "#s2-armLg", "#s2-armR", "#s2-armRg"], { strokeDasharray: 1, strokeDashoffset: 1 });
+
+      // The sun climbs; the rays turn with it.
+      tl.fromTo("#s2-sun", { y: 220 }, { y: 0, duration: 2.4, ease: "power2.out" }, 0.2);
+      tl.fromTo("#s2-rays", { rotation: 0, svgOrigin: "540 1330", scale: 0.7 }, { rotation: 22, scale: 1, duration: 6.9, ease: "none" }, 0);
+
+      // 7.80 "fajar"
+      tl.fromTo("#s2-c1", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: "power4.out" }, at(7.76));
+
+      // 9.98 "memeluk": two arms of light wrap around him; his outline warms.
+      tl.fromTo("#s2-c2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at(9.94));
+      tl.to(["#s2-armL", "#s2-armLg"], { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, at(9.9));
+      tl.to(["#s2-armR", "#s2-armRg"], { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, at(9.98));
+      tl.to("#s2-hero path, #s2-hero rect", { stroke: "#FFC83A", duration: 0.5 }, at(10.4));
+
+      // 11.24 "jiwa": he straightens.
+      tl.fromTo("#s2h-upper", { y: 0 }, { y: 6, duration: 0.15, ease: "power2.in" }, at(11.1));
+      tl.to("#s2h-upper", { y: -6, duration: 0.4, ease: "back.out(3)" }, at(11.25));
+      tl.fromTo("#s2-c2", { scale: 1 }, { scale: 1.06, duration: 0.12, ease: "power2.out" }, at(11.24));
+      tl.to("#s2-c2", { scale: 1, duration: 0.3, ease: "power2.out" }, at(11.36));
+
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

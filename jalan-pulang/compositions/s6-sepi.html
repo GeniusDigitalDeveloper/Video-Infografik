@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: "Comic Neue"; src: url("assets/fonts/ComicNeue-700.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s6-frame { background: var(--paper); }
+    #s6-tone {
+      background-image: radial-gradient(circle, var(--ink) 0 34%, transparent 38%);
+      background-size: 14px 14px;
+    }
+    #s6-c1 { top: 300px; }
+    #s6-c2 { top: 560px; }
+    #s6-c3 { top: 800px; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-frame" class="full">
+      <div id="s6-tone" class="full"></div>
+      <svg class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <filter id="s6-boil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="s6-turb" type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+        <g id="s6-world">
+          <path d="M-900 1520 L2000 1520 L2000 2400 L-900 2400 Z" fill="var(--ink)" />
+          <line x1="-900" y1="1520" x2="2000" y2="1520" stroke="var(--paper)" stroke-width="6" />
+          <ellipse cx="700" cy="1640" rx="150" ry="18" fill="none" stroke="var(--paper)" stroke-width="4" opacity="0.7" />
+          <ellipse cx="180" cy="1720" rx="110" ry="14" fill="none" stroke="var(--paper)" stroke-width="4" opacity="0.6" />
+          <g filter="url(#s6-boil)">
+            <g id="s6-hero" transform="translate(330 1522) scale(0.95)"></g>
+          </g>
+          <g id="s6-bubble">
+            <path d="M560 1180 Q560 1100 680 1100 Q800 1100 800 1180 Q800 1260 680 1260 Q640 1260 610 1252 L560 1290 L578 1238 Q560 1215 560 1180 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" />
+            <text x="680" y="1205" text-anchor="middle" font-family="Comic Neue" font-weight="700" font-size="76" fill="var(--ink)">...</text>
+          </g>
+        </g>
+        <path id="s6-rain1" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+        <path id="s6-rain2" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity="0" />
+      </svg>
+      <div id="s6-c1" class="cap big">Malu</div>
+      <div id="s6-c2" class="cap big">Sepi</div>
+      <div id="s6-c3" class="cap mid dawn">Yang Terluka</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.Manga;
+      const at = (t) => t - 30.98;
+      document.querySelector("#s6-hero").innerHTML = M.hero("s6h", "sit", { rim: "var(--paper)", sw: 5 });
+      document.querySelector("#s6-rain1").setAttribute("d", M.rain(150, 1080, 2200, -0.28, 61));
+      document.querySelector("#s6-rain2").setAttribute("d", M.rain(170, 1080, 2200, -0.32, 77));
+
+      const tl = gsap.timeline({ paused: true });
+      M.boil(tl, document.querySelector("#s6-turb"), 6.74);
+
+      // Panel cut: a diagonal from the top-right.
+      tl.fromTo("#s6-frame", { clipPath: "polygon(100% 0%, 100% 0%, 100% 0%)" },
+        { clipPath: "polygon(-150% 0%, 100% 0%, 100% 250%)", duration: 0.38, ease: "power3.inOut" }, 0);
+      gsap.set(["#s6-c1", "#s6-c2", "#s6-c3"], { opacity: 0 });
+      gsap.set("#s6-bubble", { opacity: 0 });
+
+      // Rain falls the whole scene.
+      tl.fromTo("#s6-rain1", { y: -280 }, { y: 0, x: 76, duration: 6.74, ease: "none" }, 0);
+      tl.fromTo("#s6-rain2", { y: -420 }, { y: 0, x: 130, duration: 6.74, ease: "none" }, 0);
+      tl.fromTo("#s6-tone", { opacity: 0.16 }, { opacity: 0.16, duration: 0.01 }, 0);
+
+      // 31.28 "malu": the word shivers once.
+      tl.fromTo("#s6-c1", { opacity: 0, scale: 1.3, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: "power4.out" }, at(31.24));
+      [[8, 0], [-7, 0], [5, 0], [-3, 0], [0, 0]].forEach(([x], i) => tl.set("#s6-c1", { x }, at(31.6) + i * 0.05));
+
+      // 32.96 "membawa": a silent thought bubble.
+      tl.fromTo("#s6-bubble", { opacity: 0, scale: 0.4, svgOrigin: "580 1270" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, at(32.9));
+
+      // 34.74 "sepi": the camera pulls away and the grey thickens.
+      tl.fromTo("#s6-c2", { opacity: 0, scale: 1.3, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.22, ease: "power4.out" }, at(34.7));
+      tl.fromTo("#s6-world", { scale: 1, svgOrigin: "330 1500" }, { scale: 0.72, duration: 0.7, ease: "power3.out" }, at(34.74));
+      tl.to("#s6-tone", { opacity: 0.42, duration: 0.7, ease: "power2.out" }, at(34.74));
+      tl.to("#s6-rain2", { opacity: 0.8, duration: 0.5, ease: "power2.out" }, at(34.74));
+
+      // 36.34 "terluka": the bubble deflates.
+      tl.fromTo("#s6-c3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at(36.3));
+      tl.to("#s6-bubble", { scale: 0, opacity: 0, svgOrigin: "580 1270", duration: 0.3, ease: "back.in(2)" }, at(36.5));
+      tl.fromTo("#s6h-head", { y: 0 }, { y: 12, duration: 0.6, ease: "power2.inOut" }, at(36.4));
+
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

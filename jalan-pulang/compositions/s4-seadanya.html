@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s4-frame { background: var(--ink); }
+    #s4-tone {
+      background-image: radial-gradient(circle, var(--paper) 0 20%, transparent 24%);
+      background-size: 16px 16px;
+      opacity: 0.22;
+    }
+    #s4-goldtone {
+      background-image: radial-gradient(circle, var(--gold) 0 34%, transparent 38%);
+      background-size: 17px 17px;
+      -webkit-mask-image: radial-gradient(ellipse 60% 40% at 50% 88%, #000 0%, transparent 100%);
+      mask-image: radial-gradient(ellipse 60% 40% at 50% 88%, #000 0%, transparent 100%);
+    }
+    #s4-c1 { top: 300px; }
+    #s4-c2 { top: 530px; }
+    #s4-c3 { top: 700px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-frame" class="full">
+      <div id="s4-tone" class="full"></div>
+      <div id="s4-goldtone" class="full"></div>
+      <svg class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <filter id="s4-boil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="s4-turb" type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+        <g id="s4-beam">
+          <path id="s4-beamfill" d="M430 0 L650 0 L880 1800 L200 1800 Z" fill="var(--paper)" />
+          <path id="s4-hatch" fill="none" stroke="var(--ink)" stroke-width="3" opacity="0.45" />
+        </g>
+        <ellipse id="s4-pool" cx="540" cy="1780" rx="360" ry="56" fill="var(--gold)" stroke="var(--ink)" stroke-width="6" />
+        <g filter="url(#s4-boil)">
+          <g id="s4-hero" transform="translate(540 1770) scale(1.6)"></g>
+        </g>
+      </svg>
+      <div id="s4-c1" class="cap big on-dark">Terima</div>
+      <div id="s4-c2" class="cap mid on-dark">Diriku</div>
+      <div id="s4-c3" class="cap big gold on-dark">Seadanya</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.Manga;
+      const at = (t) => t - 18.66;
+      document.querySelector("#s4-hero").innerHTML = M.hero("s4h", "kneel", { rim: "var(--paper)", sw: 5 });
+      // Hatching along both edges of the beam.
+      let h = "";
+      for (let i = 0; i < 9; i++) {
+        h += `M${438 + i * 7} 0 L${214 + i * 22} 1800 M${642 - i * 7} 0 L${866 - i * 22} 1800 `;
+      }
+      document.querySelector("#s4-hatch").setAttribute("d", h);
+
+      const tl = gsap.timeline({ paused: true });
+      M.boil(tl, document.querySelector("#s4-turb"), 6.06);
+
+      // Panel cut: the frame drops in from the top like the beam.
+      tl.fromTo("#s4-frame", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power3.inOut" }, 0);
+      gsap.set(["#s4-c1", "#s4-c2", "#s4-c3"], { opacity: 0 });
+      gsap.set("#s4-goldtone", { opacity: 0 });
+
+      // 18.96 "terima": the light comes down onto him.
+      tl.fromTo("#s4-beam", { scaleY: 0, svgOrigin: "540 0" }, { scaleY: 1, duration: 0.6, ease: "power3.out" }, at(18.9));
+      tl.fromTo("#s4-pool", { scale: 0, svgOrigin: "540 1780" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, at(19.4));
+      tl.fromTo("#s4-c1", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: "power4.out" }, at(18.92));
+
+      // 20.68 "diriku"
+      tl.fromTo("#s4-c2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at(20.64));
+
+      // 21.88 "seadanya": the beam warms to gold and widens; he lifts his head.
+      tl.fromTo("#s4-c3", { opacity: 0, scale: 1.4, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.24, ease: "power4.out" }, at(21.84));
+      tl.to("#s4-beamfill", { fill: "#FFC83A", duration: 0.5, ease: "power2.out" }, at(21.88));
+      tl.to("#s4-beam", { scaleX: 1.25, svgOrigin: "540 0", duration: 0.8, ease: "power2.out" }, at(21.88));
+      tl.fromTo("#s4-goldtone", { opacity: 0 }, { opacity: 0.9, duration: 0.8, ease: "power2.out" }, at(21.9));
+      tl.fromTo("#s4h-head", { y: 0 }, { y: -18, duration: 0.5, ease: "back.out(2.5)" }, at(22.3));
+
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

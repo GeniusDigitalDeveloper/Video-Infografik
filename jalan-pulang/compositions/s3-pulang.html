@@ -1,0 +1,132 @@
+<template>
+  <style>
+    @font-face { font-family: "Comic Neue"; src: url("assets/fonts/ComicNeue-700.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s3-frame { background: var(--paper); }
+    #s3-skytone {
+      background-image: radial-gradient(circle, var(--ink) 0 30%, transparent 34%);
+      background-size: 15px 15px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 60%);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 60%);
+      opacity: 0.22;
+    }
+    #s3-c1 { top: 300px; }
+    #s3-c2 { top: 540px; }
+    #s3-panel {
+      position: absolute;
+      left: 96px;
+      top: 730px;
+      width: 760px;
+      height: 540px;
+      background: var(--paper);
+      border: 10px solid var(--ink);
+      box-shadow: 16px 16px 0 var(--ink);
+      overflow: hidden;
+    }
+    #s3-panel .tone-gold { position: absolute; inset: 0; opacity: 0.8; }
+    #s3-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 26px;
+      text-align: center;
+      font-family: "Comic Neue", sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      color: var(--ink);
+      letter-spacing: 0.2em;
+    }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-frame" class="full">
+      <div id="s3-skytone" class="full"></div>
+      <svg class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <filter id="s3-boil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="s3-turb" type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+        <path id="s3-wind" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+        <g filter="url(#s3-boil)">
+          <path d="M0 1180 Q180 1120 330 1170 Q450 1205 540 1180 Q700 1130 860 1165 Q980 1190 1080 1160 V1200 H0 Z" fill="var(--ink)" />
+          <rect x="0" y="1180" width="1080" height="740" fill="var(--paper)" />
+          <path id="s3-field" fill="none" stroke="var(--ink)" stroke-width="4" opacity="0.55" />
+          <path d="M522 1180 L558 1180 L960 1940 L120 1940 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" />
+          <path id="s3-dash" d="M540 1190 L540 1940" stroke="var(--ink)" stroke-width="10" stroke-dasharray="44 52" />
+          <line x1="0" y1="1180" x2="1080" y2="1180" stroke="var(--ink)" stroke-width="7" />
+          <g id="s3-walker"><g id="s3-hero" transform="translate(540 1780) scale(1.15)"></g></g>
+        </g>
+      </svg>
+      <div id="s3-c1" class="cap big">Pulang</div>
+      <div id="s3-c2" class="cap mid gold">Tanpa Apa-Apa</div>
+      <div id="s3-panel">
+        <div class="tone-gold"></div>
+        <div id="s3-dots">. . .</div>
+        <svg width="760" height="540" viewBox="0 0 760 540" style="position: absolute; inset: 0">
+          <g id="s3-hands" fill="var(--paper)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+            <g transform="translate(250 380) rotate(-12)"><g id="s3-handL">
+              <path d="M-118 -96 Q-130 -150 -100 -150 Q-74 -150 -78 -96 Z" />
+              <rect x="-80" y="-250" width="38" height="170" rx="19" />
+              <rect x="-38" y="-272" width="38" height="190" rx="19" />
+              <rect x="4" y="-262" width="38" height="180" rx="19" />
+              <path d="M44 -100 Q90 -150 130 -150 Q150 -128 120 -100 L70 -40 Z" />
+              <path d="M-112 -100 Q-120 60 -20 110 Q60 120 92 40 Q110 -40 70 -104 Z" />
+              <path d="M-60 -20 Q0 10 50 -40 M-70 30 Q-10 60 40 30" fill="none" stroke-width="5" />
+            </g></g>
+            <g transform="translate(510 380) rotate(12) scale(-1 1)"><g id="s3-handR">
+              <path d="M-118 -96 Q-130 -150 -100 -150 Q-74 -150 -78 -96 Z" />
+              <rect x="-80" y="-250" width="38" height="170" rx="19" />
+              <rect x="-38" y="-272" width="38" height="190" rx="19" />
+              <rect x="4" y="-262" width="38" height="180" rx="19" />
+              <path d="M44 -100 Q90 -150 130 -150 Q150 -128 120 -100 L70 -40 Z" />
+              <path d="M-112 -100 Q-120 60 -20 110 Q60 120 92 40 Q110 -40 70 -104 Z" />
+              <path d="M-60 -20 Q0 10 50 -40 M-70 30 Q-10 60 40 30" fill="none" stroke-width="5" />
+            </g></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.Manga;
+      const at = (t) => t - 12.08;
+      document.querySelector("#s3-hero").innerHTML = M.hero("s3h", "stand", { rim: "var(--paper)", sw: 5 });
+      document.querySelector("#s3-wind").setAttribute("d", M.speed(26, -200, 1300, 220, 1100, 31));
+      let f = "";
+      for (let i = 0; i < 14; i++) {
+        const x = -1200 + i * 260;
+        f += `M540 1185 L${x} 1940`;
+      }
+      document.querySelector("#s3-field").setAttribute("d", f);
+
+      const tl = gsap.timeline({ paused: true });
+      M.boil(tl, document.querySelector("#s3-turb"), 6.98);
+
+      // Panel cut: a slash from the right.
+      tl.fromTo("#s3-frame", { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)" },
+        { clipPath: "polygon(-30% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 0.38, ease: "power3.inOut" }, 0);
+      gsap.set(["#s3-c1", "#s3-c2"], { opacity: 0 });
+      gsap.set("#s3-panel", { opacity: 0 });
+
+      // He walks the long road away from us; wind drags across the sky.
+      tl.fromTo("#s3-wind", { x: 0 }, { x: -320, duration: 6.98, ease: "none" }, 0);
+      tl.fromTo("#s3-dash", { strokeDashoffset: 0 }, { strokeDashoffset: -192, duration: 6.98, ease: "none" }, 0);
+      tl.fromTo("#s3-walker", { y: 0, scale: 1 }, { y: -170, scale: 0.72, svgOrigin: "540 1780", duration: 6.6, ease: "none" }, 0.2);
+      M.walk(tl, "s3h", 0.2, 6.9, 0.45);
+
+      // 14.32 "pulang"
+      tl.fromTo("#s3-c1", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: "power4.out" }, at(14.28));
+
+      // 15.74 "tanpa apa-apa": cut-in to his open, empty hands.
+      tl.fromTo("#s3-c2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at(15.7));
+      tl.fromTo("#s3-panel", { opacity: 0, scale: 0.55, rotation: 6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.32, ease: "back.out(1.8)" }, at(15.74));
+      tl.fromTo("#s3-handL", { y: 60 }, { y: 0, duration: 0.5, ease: "power3.out" }, at(15.86));
+      tl.fromTo("#s3-handR", { y: 80 }, { y: 0, duration: 0.55, ease: "power3.out" }, at(15.94));
+      tl.fromTo("#s3-dots", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, at(16.62));
+
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>
