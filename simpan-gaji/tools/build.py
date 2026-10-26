@@ -20,7 +20,7 @@ END = 68.7
 film = Film("SIMPAN GAJI", STARTS, end=END, voice_dur=65.354, cuts=CUTS, bgm_volume=1.0, theme="midnight",
             no_cut_whoosh=[f"s{i:02d}" for i in range(1, len(STARTS) + 1)])
 scene = film.scene
-SFX_DUR.update({"whoosh-air": 1.536, "whoosh-short": 0.575, "ping-hit": 1.104, "key-press": 0.432, "typing": 1.54,
+SFX_DUR.update({"whoosh-air": 1.536, "whoosh-short": 0.575, "ping-hit": 1.04, "key-press": 0.432, "typing": 1.54,
                 "riser-tail": 3.432, "sparkle": 1.80, "chime-hit": 2.16, "impact-bass-1": 2.116, "glitch-3": 3.096})
 NXT = {t: STARTS[k + 1] if k + 1 < len(STARTS) else END for k, t in enumerate(STARTS)}
 
@@ -35,7 +35,7 @@ def AIR(t, vol=0.16):
 
 
 # ---------------------------------------------------------------- the speaker's footage (index, z-index 0) + one fixed scrim
-film.overlay('      <video id="spk" class="clip" src="assets/video/speaker.mp4" data-start="0" data-duration="65.38" data-track-index="18" '
+film.overlay('      <video id="spk" class="clip" src="assets/video/speaker.mp4" data-start="0" data-duration="66.9" data-track-index="18" '
              'muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0;'
              'transform-origin:0 0"></video>\n')
 film.overlay('      <div id="scrim" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;pointer-events:none;'
@@ -94,9 +94,10 @@ def txt(tid, text, x, y, size=34, color=INK, font="s", extra=""):
             f'font-size:{size}px;line-height:1.1;text-transform:uppercase;letter-spacing:0.02em;color:{color};{extra}">{text}</div>')
 
 
-def glass_box(bid, x, y, w, h):
-    return (f'<div id="{bid}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:36px;'
-            f'background:rgba(6,12,32,0.66);box-shadow:inset 0 0 0 2px rgba(94,242,192,0.16)"></div>')
+def gline(lid, text, y, size=110):
+    """Accent (gradient) line on a dark glass backing: the glass sits on the outer span, the gradient on the inner one."""
+    return (f'<div class="row" style="top:{y}px"><span id="{lid}" class="ln glass" style="font-family:var(--fd);font-size:{size}px">'
+            f'<span class="acc" style="color:{ACC}">{text}</span></span></div>')
 
 
 def flap(fid, text, y, size=150, tw=None, gap=12):
@@ -137,28 +138,26 @@ PLANE = '<path d="M6 46 L94 8 L70 92 L48 62 L80 22 L40 56 Z"/>'
 SHIELD = '<path d="M50 6 L88 20 L88 48 C88 72 70 88 50 96 C30 88 12 72 12 48 L12 20 Z"/>'
 
 # ---------------------------------------------------------------- S01 hook (speaker): "Saya nak tanya satu soalan… gaji masuk"
-# The glass panel is up from frame 0: it also sits where the recording's burned-in title was (cleaned, t < 4 s).
+# The recording's own burned-in intro title is removed from the footage (tools/remove_title.py); this is the new intro.
 toast = (f'<div style="position:absolute;left:28px;top:26px;width:104px;height:104px;border-radius:30px;background:{ACC};{CENTER}">'
          f'{ic(ICON["bank"], 64, ON2)}</div>'
          + txt("s01-n1", "Gaji dah masuk", 158, 30, 46, INK, "d")
          + txt("s01-n2", "Akaun bank · baru sahaja", 160, 88, 28, GREY)
          + f'<div id="s01-ck" style="position:absolute;right:30px;top:42px;width:72px;height:72px">{ic(ICON["check"], 72, ACC)}</div>')
-speaker("hook",
-        html=glass_box("s01-g", 60, 120, 960, 350) +
-        line("s01-k", "Satu soalan", 150, 48, ACC, font="s", cls="sm") +
-        words("s01-a", "Siapa dah", 225, 104) +
-        words("s01-b", "*bekerja*?", 330, 124) +
+speaker("hook", css=".qchip{background:var(--acc);padding:12px 30px;border-radius:999px;filter:none}",
+        html=line("s01-k", "Satu soalan", 130, 44, ON2, font="s", cls="sm qchip") +
+        words("s01-a", "Siapa dah", 225, 104, cls="glass") +
+        words("s01-b", "*bekerja*?", 335, 124) +
         f'<div id="s01-t" class="card" style="left:90px;top:940px;width:900px;height:156px;background:{CARD}">{toast}</div>' +
         line("s01-c", "Setiap bulan", 1130, 50, INK, font="s", cls="sm"),
         js="""
-tl.fromTo("#s01-g", { opacity: 0.85, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 0);
-H.line("#s01-k", 0.15);
-H.words("#s01-a", 2.06, "rise");
+H.pop("#s01-k", 0.10, 0.5);
+H.line("#s01-a", 2.06);
 H.punch("#s01-b", 3.08);
 H.line("#s01-c", 4.04);
-tl.fromTo("#s01-t", { opacity: 0, y: -90, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.7)" }, at(4.88));
-H.pop("#s01-ck", 5.30, 0.4);
-""", sfx=[("ping-hit", 3.10, 0.16), ("whoosh-short", 4.80, 0.08), ("ping-hit", 4.90, 0.22), ("key-press", 5.30, 0.2)])
+tl.fromTo("#s01-t", { opacity: 0, y: -90, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.7)" }, at(4.40));
+H.pop("#s01-ck", 4.90, 0.4);
+""", sfx=[("ping-hit", 3.10, 0.16), ("whoosh-short", 4.32, 0.08), ("ping-hit", 4.90, 0.22)])
 
 # ---------------------------------------------------------------- S02 cutaway: month-end, the balance line dives
 cutaway("bulan",
@@ -173,9 +172,9 @@ cutaway("bulan",
 H.words("#s02-a", 6.84);
 H.card("#s02-card", 6.70);
 H.chart("#s02-l", 7.00, 1.3);
-H.punch("#s02-q", 8.28);
-H.shake("#s02-q", 8.34);
-""", sfx=[("glitch-3", 8.26, 0.07), ("ping-hit", 8.30, 0.18)])
+H.punch("#s02-q", 7.90);
+H.shake("#s02-q", 7.96);
+""", sfx=[("glitch-3", 7.88, 0.07), ("ping-hit", 7.92, 0.18)])
 
 # ---------------------------------------------------------------- S03 (speaker): "Duit pergi mana ya? Cuba komen…"
 comment = (f'<div style="position:absolute;left:30px;top:24px;width:88px;height:88px;border-radius:50%;background:{ACC2};{CENTER}">'
@@ -187,12 +186,12 @@ comment = (f'<div style="position:absolute;left:30px;top:24px;width:88px;height:
            f'<div id="s03-s" style="position:absolute;right:26px;top:30px;width:76px;height:76px;border-radius:50%;background:{ACC};{CENTER}">'
            f'{ic(PLANE, 40, ON2)}</div>')
 speaker("komen",
-        html=line("s03-a", "Duit pergi mana?", 150, 104, ACC, cls="glass") +
+        html=gline("s03-a", "Duit pergi mana?", 150, 104) +
         words("s03-b", "Pernah rasa _macam ni_?", 300, 66, cls="glass") +
         f'<div id="s03-c" class="card" style="left:90px;top:960px;width:900px;height:136px;background:{CARD}">{comment}</div>' +
         line("s03-d", "Komen di bawah ↓", 1130, 46, INK, font="s", cls="sm"),
         js="""
-H.words("#s03-b", 11.32);
+H.line("#s03-b", 11.32);
 H.mark("#s03-b", 12.20);
 H.card("#s03-c", 10.62, 0.6);
 H.type("#s03-v", 11.10, 16);
@@ -207,7 +206,7 @@ cutaway("masalah",
         f'<div class="row" style="top:540px"><span id="s04-b" class="ln" style="position:relative;font-family:var(--fd);font-size:96px;color:{GREY}">'
         f'Tak cukup pendapatan<span id="s04-x" style="position:absolute;left:-12px;right:-12px;top:50%;height:12px;margin-top:-6px;border-radius:6px;'
         f'background:{HOT};transform-origin:0 50%"></span></span></div>' +
-        venn("s04-v", 540, 920, r=190, left="Cara simpan", right="Diri kita", mid="Sesuai") +
+        venn("s04-v", 540, 920, r=190, left="Cara<br>simpan", right="Diri<br>kita", mid="Sesuai") +
         words("s04-c", "Belum jumpa cara yang *sesuai*", 1150, 54, font="s", cls="sm"),
         js="""
 H.words("#s04-a", 14.08);
@@ -225,19 +224,19 @@ speaker("ubah",
         flap("s05-f", "UBAH", 200, size=130) +
         flap("s05-g", "CARA SIMPAN", 370, size=66, gap=8),
         js=FLAP_JS + """
-H.words("#s05-k", 20.82);
+H.line("#s05-k", 20.82);
 flapRun("#s05-f", 22.80);
 flapRun("#s05-g", 23.50, 6, 0.04);
 """, sfx=[("typing", 22.82, 0.10), ("typing", 23.52, 0.08), ("ping-hit", 23.70, 0.18)])
 
 # ---------------------------------------------------------------- S06 cutaway: money in the bank -> temptation gauge -> "BELI!"
-tags = [("s06-t1", "Sale!", 80, 620, -8), ("s06-t2", "Baru", 830, 600, 7), ("s06-t3", "Promo", 70, 990, -5)]
+tags = [("s06-t1", "Sale!", 80, 620, -8), ("s06-t2", "Baru", 830, 600, 7), ("s06-t3", "Promo", 92, 830, -5)]
 tag_html = "".join(f'<span id="{i}" class="pill" style="position:absolute;left:{x}px;top:{y}px;font-size:36px;transform:rotate({r}deg);'
                    f'background:{ACC2};color:{ON2}">{t}</span>' for i, t, x, y, r in tags)
 cutaway("bank",
         24.10,
-        html=f'<div id="s06-i" style="position:absolute;left:120px;top:418px">{ic(ICON["bank"], 110, INK)}</div>' +
-        words("s06-a", "Duit dalam *bank*", 430, 84) +
+        html=f'<div id="s06-i" style="position:absolute;left:118px;top:424px">{ic(ICON["bank"], 88, INK)}</div>' +
+        words("s06-a", "Duit dalam *bank*", 430, 76) +
         gauge("s06-g", 540, 900, r=270, width=46, lo="Tahan", hi="Tergoda", color=HOT) + tag_html +
         line("s06-b", "Mudah tergoda", 1010, 64, INK, font="s", cls="sm") +
         f'<div class="row" style="top:1090px"><span id="s06-s" class="ln" style="font-family:var(--fd);font-size:128px;color:{HOT};'
@@ -267,8 +266,8 @@ speaker("emas",
         f'<div id="s07-s">{slots}</div>' +
         line("s07-c", "Gram demi gram", 1175, 54, ACC2, font="s", cls="sm"),
         js="""
-H.words("#s07-a", 31.82);
-H.words("#s07-b", 33.50);
+H.line("#s07-a", 31.82);
+H.line("#s07-b", 33.50);
 H.mark("#s07-b", 33.90);
 tl.fromTo("#s07-s .gb", { opacity: 0, y: -70, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2.2)", stagger: 0.11 }, at(34.80));
 H.line("#s07-c", 34.88);
@@ -310,7 +309,7 @@ speaker("asing",
         line("s09-b", "Terlebih dahulu", 300, 70, ACC2, cls="glass") + slip +
         line("s09-c", "Setiap kali gaji masuk", 1175, 46, INK, font="s", cls="sm"),
         js="""
-H.words("#s09-a", 40.90);
+H.line("#s09-a", 40.90);
 H.card("#s09-m", 41.10, 0.6); H.card("#s09-t", 41.10, 0.6);
 H.punch("#s09-b", 41.92);
 tl.to("#s09-t", { x: 40, y: -40, rotation: 9, duration: 0.5, ease: "back.out(2)" }, at(42.00));
@@ -351,7 +350,7 @@ speaker("disiplin",
         f'<span style="position:relative;color:{HOT}">boros<span id="s11-x" style="position:absolute;left:-8px;right:-8px;top:52%;height:10px;'
         f'border-radius:5px;background:{HOT};transform-origin:0 50%"></span></span></span></div>',
         js="""
-H.words("#s11-a", 49.20);
+H.line("#s11-a", 49.20);
 H.card("#s11-b1", 50.32, 0.6);
 H.card("#s11-b2", 53.70, 0.6);
 H.line("#s11-c", 54.44);
@@ -384,8 +383,8 @@ tl.to("#s12-sw .pan", { rotation: 9, duration: 0.7, ease: "back.out(1.6)" }, at(
 H.line("#s12-b", 60.68);
 tl.to("#s12-sw", { rotation: 9, duration: 0.8, ease: "back.out(1.6)" }, at(61.36));
 tl.to("#s12-sw .pan", { rotation: -9, duration: 0.8, ease: "back.out(1.6)" }, at(61.36));
-H.punch("#s12-c", 61.70);
-""", sfx=[("key-press", 59.82, 0.16), ("key-press", 61.38, 0.16), ("ping-hit", 61.72, 0.18)])
+H.punch("#s12-c", 61.10);
+""", sfx=[("key-press", 59.82, 0.16), ("ping-hit", 61.12, 0.18), ("key-press", 61.38, 0.16)])
 
 # ---------------------------------------------------------------- S13 CTA (speaker): "nak belajar simpan emas? DM saya"
 dm = (f'<div id="s13-r" style="position:absolute;left:-14px;top:-14px;right:-14px;bottom:-14px;border-radius:70px;border:5px solid {ACC}"></div>'
@@ -393,12 +392,12 @@ dm = (f'<div id="s13-r" style="position:absolute;left:-14px;top:-14px;right:-14p
       f'<span style="font-family:var(--fd);font-weight:700;font-size:96px;text-transform:uppercase;color:{ON2}">DM saya</span>')
 speaker("cta",
         html=words("s13-a", "Nak belajar", 150, 74, cls="glass") +
-        line("s13-b", "Simpan emas?", 270, 116, ACC, cls="glass") +
+        gline("s13-b", "Simpan emas?", 270, 116) +
         f'<div id="s13-d" style="position:absolute;left:220px;top:950px;width:640px;height:140px;border-radius:70px;background:{ACC};'
         f'display:flex;align-items:center;justify-content:center;gap:24px;box-shadow:0 24px 60px rgba(0,0,0,0.5)">{dm}</div>' +
         line("s13-c", "InsyaAllah saya bantu", 1150, 50, INK, font="s", cls="sm"),
         js="""
-H.words("#s13-a", 63.04);
+H.line("#s13-a", 63.04);
 H.punch("#s13-b", 63.60);
 tl.fromTo("#s13-d", { opacity: 0, y: 80, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, at(64.74));
 tl.fromTo("#s13-r", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.25, duration: 1.1, ease: "power2.out", repeat: 2, repeatDelay: 0.3 }, at(65.1));

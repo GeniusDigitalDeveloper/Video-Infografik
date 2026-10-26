@@ -26,7 +26,7 @@
   <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
     <div id="s13-wrap" class="wrap">
       <div class="bgfill"></div>
-      <div class="stage" data-layout-allow-overflow><div id="s13-cam" class="cam"><div class="row" style="top:150px"><span id="s13-a" class="ln glass" style="font-family:var(--fd);font-size:74px;color:var(--ink)"><span class="w">Nak</span> <span class="w">belajar</span></span></div><div class="row" style="top:270px"><span id="s13-b" class="ln glass acc" style="font-family:var(--fd);font-size:116px;color:var(--acc)">Simpan emas?</span></div><div id="s13-d" style="position:absolute;left:220px;top:950px;width:640px;height:140px;border-radius:70px;background:var(--acc);display:flex;align-items:center;justify-content:center;gap:24px;box-shadow:0 24px 60px rgba(0,0,0,0.5)"><div id="s13-r" style="position:absolute;left:-14px;top:-14px;right:-14px;bottom:-14px;border-radius:70px;border:5px solid var(--acc)"></div><span style="display:inline-flex"><svg viewBox="0 0 100 100" width="74" height="74" fill="var(--on2)"><path d="M6 46 L94 8 L70 92 L48 62 L80 22 L40 56 Z"/></svg></span><span style="font-family:var(--fd);font-weight:700;font-size:96px;text-transform:uppercase;color:var(--on2)">DM saya</span></div><div class="row" style="top:1150px"><span id="s13-c" class="ln sm" style="font-family:var(--fs);font-size:50px;color:var(--ink)">InsyaAllah saya bantu</span></div></div></div>
+      <div class="stage" data-layout-allow-overflow><div id="s13-cam" class="cam"><div class="row" style="top:150px"><span id="s13-a" class="ln glass" style="font-family:var(--fd);font-size:74px;color:var(--ink)"><span class="w">Nak</span> <span class="w">belajar</span></span></div><div class="row" style="top:270px"><span id="s13-b" class="ln glass" style="font-family:var(--fd);font-size:116px"><span class="acc" style="color:var(--acc)">Simpan emas?</span></span></div><div id="s13-d" style="position:absolute;left:220px;top:950px;width:640px;height:140px;border-radius:70px;background:var(--acc);display:flex;align-items:center;justify-content:center;gap:24px;box-shadow:0 24px 60px rgba(0,0,0,0.5)"><div id="s13-r" style="position:absolute;left:-14px;top:-14px;right:-14px;bottom:-14px;border-radius:70px;border:5px solid var(--acc)"></div><span style="display:inline-flex"><svg viewBox="0 0 100 100" width="74" height="74" fill="var(--on2)"><path d="M6 46 L94 8 L70 92 L48 62 L80 22 L40 56 Z"/></svg></span><span style="font-family:var(--fd);font-weight:700;font-size:96px;text-transform:uppercase;color:var(--on2)">DM saya</span></div><div class="row" style="top:1150px"><span id="s13-c" class="ln sm" style="font-family:var(--fs);font-size:50px;color:var(--ink)">InsyaAllah saya bantu</span></div></div></div>
     </div>
   </div>
   <script>
@@ -112,7 +112,7 @@ const H = {
 
 // scene entrance
 tl.fromTo("#s13-wrap", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power2.out" }, 0);
-H.words("#s13-a", 63.04);
+H.line("#s13-a", 63.04);
 H.punch("#s13-b", 63.60);
 tl.fromTo("#s13-d", { opacity: 0, y: 80, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, at(64.74));
 tl.fromTo("#s13-r", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.25, duration: 1.1, ease: "power2.out", repeat: 2, repeatDelay: 0.3 }, at(65.1));

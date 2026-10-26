@@ -68,7 +68,7 @@ Columns: **basic** (fine, but don't lean on it) · **better** · **wow**. Kit he
 | Scale / world / everyone / ummah | globe icon | `globe` with pins | `globe` spinning + orbit satellite + camera push; registry `world-map` |
 | Place / journey / route | map pin | path with a traveller | registry `nyc-paris-flight`-style route, `offset-path-traveler` |
 | Definition / concept / quote / ayat | big line | `typer` typewriter, `_marker_` highlight (`H.mark`) | mask wipe (`H.wipe`), registry `hw-write-title`, `text-shimmer`, Arabic card with progress bar |
-| Speaker on camera (user wants them kept) | — | footage full-frame under the scenes, scrim, dark theme | text in the sky + on the body, never the face; burned-in titles patched with clean sky (`pg-tutorial/` v7) |
+| Speaker on camera (user wants them kept) | — | footage full-frame under the scenes, scrim, dark theme | text in the sky + on the body, never the face; burned-in titles removed from the footage (`simpan-gaji/tools/remove_title.py`); **face-bubble cutaways** (below) |
 | Must-not-miss info (a code, a link, a PIN) | coloured chip | `HOT` red card | **red alert pop-up over the footage** (index overlay): bounce in, pulsing red glow, riser + pop, then dock beside the frame (`pg-tutorial/` dealer code) |
 | Warning / sin / punishment / danger | warn icon | `ember` theme scene, shake, `HOT` strike | `funnel` downward + `gauge` to red; registry `rgb-glitch-text` (sparingly) |
 | Reward / success / blessing | check icon | `ring` to 100 %, stamp | `burst` (coins, sparks), light/glow, camera pull-back |
@@ -88,6 +88,10 @@ Columns: **basic** (fine, but don't lean on it) · **better** · **wow**. Kit he
 - **Light ↔ dark theme change between scenes: use a hard-edge entrance (`iris` or `wipe`).**
   A blur/zoom crossfade puts light text under a dark veil and fails the contrast check.
 - Landed text stays still; motion moves to the next element. One slow drift (float, spin) at most.
+- **Face bubble (speaker films, `simpan-gaji/`)**: a full-screen infographic cutaway opens by shrinking the speaker
+  into a glowing round bubble at the top (the cutaway's stage fill has a CSS-mask hole driven by `--hx/--hy/--hr`,
+  tweened together with a scale/translate of the index `<video>`, so the face rides inside it) and closes by growing it
+  back. Alternate speaker scenes and cutaways ("talk ↔ show"); give big devices the cutaways.
 
 ## 5. HyperFrames registry (≈450 blocks)
 
@@ -135,10 +139,14 @@ tokens and time it to the voice. Most useful for infographics:
 
 Gold objects: `ICON["goldbar"|"goldstack"|"goldcoin"]` (always gold). Themes: STYLE.md.
 
+Film-local devices to promote into the kit + gallery (first used in `simpan-gaji/tools/build.py`):
+`cutaway()` face bubble, `flap()` split-flap board (`flapRun`), seesaw / balance scale that tips both ways,
+payslip whose stub tears off, bank notification toast, comment box with typed reply, gold-bar slot strip.
+
 ## 7. Backlog: devices to build when a talk calls for them
 
 Add each one to `kit.py` + the gallery the first time it is used, then to §3 and §6:
-isometric block stacks that grow; domino chain (cause → effect); balance scale that tips;
+isometric block stacks that grow; domino chain (cause → effect); balance scale (done in `simpan-gaji/`, promote);
 heartbeat / pulse line; Malaysia map with states lighting up; calendar page flip; phone
 notification stack; thermometer filling; hourglass with flowing sand; stairs / mountain climb
 progress; tree growing branches; puzzle pieces joining; magnifier revealing hidden text; iceberg

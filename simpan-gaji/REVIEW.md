@@ -3,8 +3,13 @@
 ## Keputusan kreatif
 - **Format (pilihan pengguna): penceramah + infografik.** Rakaman asal penceramah penuh skrin di bawah infografik
   (`assets/video/speaker.mp4`: grade "studio light", dipotong sama seperti suara supaya bibir/gerak tangan selari,
-  punch-in 1.08 berselang pada setiap potongan untuk sorok jump cut, interpolasi gerakan ke **60 fps**). Tajuk asal yang
-  tercetak (0–4 s) dibuang dengan inpaint per-frame dan ditutup panel kaca hook. Satu lapisan gelap tetap di index.
+  punch-in 1.08 berselang pada setiap potongan untuk sorok jump cut, interpolasi gerakan ke **60 fps**, frame akhir
+  ditahan 1.6 s). Satu lapisan gelap tetap di index.
+- **Teks intro asal dibuang** (permintaan pengguna: "padam teks intro… guna gaya kau"): "DAH LAMA KERJA / Tapi /
+  SIMPANAN MASIH TIADA" (0–4 s) dipadam terus dari rakaman (`tools/remove_title.py`: topeng huruf + bayang dicari
+  berbanding plat bersih dinding dari saat ~8, diisi dengan plat itu yang dicahayakan semula setiap frame). Animasi masuk
+  tajuk itu (0–0.85 s) melintas di atas kepala dan tidak boleh dibersihkan, jadi frame bersih pertama ditahan 0.85 s
+  (penceramah berniqab, tiada isu bibir). Diganti intro gaya sendiri: cip mint "SATU SOALAN" → "SIAPA DAH BEKERJA?".
 - **Signature baharu: "face bubble".** Setiap babak infografik penuh skrin dibuka dengan penceramah mengecil ke dalam
   bulatan bercahaya mint di atas (lubang bulat pada latar babak + video diskala serentak, jadi muka sentiasa dalam
   bulatan), dan ditutup dengan bulatan membesar semula. 6 kali, berselang dengan babak penceramah penuh — rentak
@@ -46,7 +51,14 @@ berturut-turut; "wow" kira-kira setiap 10–15 s.
   tepat pada reveal) sebelum SESUAI dan EMAS, **sparkle** untuk jongkong, **chime** untuk DM, bass rendah halus pada "BELI!".
 
 ## Diukur
-- (diisi selepas check / snapshot / render draf)
+- `hyperframes check`: lulus; tinggal 2 amaran kecil yang dibiarkan (kontras label venn semasa babak sedang pudar
+  keluar; huruf papan split-flap yang sedang berpusing).
+- Snapshot setiap babak disemak (intro bersih, bubble, carta, venn, flap, gauge, jongkong, slip, funnel, jongkang-jongket, CTA).
+- Kenyaringan: suara −16.2 LUFS, muzik −32.2 LUFS (16 dB di bawah suara).
 
 ## Paling lemah / boleh diperbaiki
-- (diisi selepas semakan)
+- 0.85 s pertama ialah frame pegun (lihat di atas); boleh diganti dengan kad tajuk penuh skrin jika terasa.
+- Peralihan bubble digunakan 6 kali; jika terasa berulang, sebahagian boleh ditukar kepada `wipe`/`push` biasa.
+- Peranti baharu (bubble, split-flap, jongkang-jongket, slip koyak) masih dalam `tools/build.py` filem ini; perlu
+  dipindah ke `kit.py` + galeri selepas pengguna meluluskan gayanya.
+- Render final: 1080p60 `-q delivery --crf 12 --fps 60` (atau 4K60 jika diminta), selepas kelulusan.
