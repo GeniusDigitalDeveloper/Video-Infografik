@@ -16,7 +16,9 @@ TikTok (1080×1920) with HyperFrames. The user writes in Bahasa Melayu; reply in
 6. **SFX subtle, never overdone**: whoosh when text enters, pop when a main point lands,
    tick when a number counts up, riser before an important reveal.
 7. **Preview first.** Show a draft render (`-q draft`) and wait for approval; render the
-   final quality only when the user says so.
+   final quality only when the user says so. **Final = smooth 4K:** `npx hyperframes@0.8.198 render -q delivery
+   --resolution portrait-4k --fps 60 --video-frame-format png -o renders/<Film>-4K60.mp4`; any slowed footage is
+   first motion-interpolated to 60 fps (`pipeline/slow_tutorial_60.py`) so nothing stutters.
 8. **Colour follows the topic, never a fixed palette.** A template is a grammar (type, cards,
    motion), not a colour scheme: pick the palette that makes *this* talk look best and most
    powerful (`Film(..., theme=...)`, see the theme table in `templates/minimal-kinetic/STYLE.md`):
@@ -91,7 +93,8 @@ Add a row for every new style the user gives.
 
 ## Environment gotchas
 
-- Render on this machine is CPU only: a 2:15 draft takes ~4 min; snapshots are fast.
+- Render on this machine is CPU only: a 2:15 draft takes ~4 min; snapshots are fast; a 4K60 final is much slower (run it in the background).
+- `minterpolate` drops a few frames per clip: encode each step separately with `-frames:v <exact count>` (see `pipeline/slow_tutorial_60.py`).
 - `faster-whisper` + PyAV 19: pass a numpy array, not a path (see `pipeline/transcribe.py`).
 - Whisper never writes fillers; find them acoustically (`pipeline/find_fillers.py`).
 - No HeyGen account: music comes from local MusicGen (`pipeline/musicgen.py`, ~2.5 min / 29 s).
