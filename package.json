@@ -1,0 +1,27 @@
+{
+  "name": "video-infografik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video infografik gaya kolaj kertas (Remotion) untuk ustazizzul",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit",
+    "voiceover": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 tsx scripts/voiceover.ts"
+  },
+  "dependencies": {
+    "@fontsource/playfair-display": "5.2.8",
+    "@fontsource/poppins": "5.2.7",
+    "@remotion/cli": "4.0.538",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.538"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "@types/react": "19.2.2",
+    "tsx": "^4.20.6",
+    "typescript": "5.9.3"
+  }
+}
