@@ -28,3 +28,12 @@ HyperFrames ikut dokumen itu.
 
 Ini tambahan sahaja. Jangan ubah skill, framework atau tools yang sedia ada dalam repo
 ini kerananya, kecuali ustaz minta.
+
+## Gaya motion designer pro (kinetic text, glass UI, timeline, portfolio grid) — tambahan
+
+Rujukan gaya dianalisis dari video "AI Motion Masterclass": `docs/analisis-gaya-motion-portfolio.md`
+(teknik M1–M14: kinetic text, glass UI, timeline app 3D, portfolio grid, orbit, kursor klik, peraturan
+smooth dan peta guna). Bila ustaz taip **"MOTION PRO"**, `/motion-pro`, atau minta teks bergerak, glass UI,
+timeline atau grid portfolio yang smooth, guna skill `.claude/skills/motion-pro`.
+
+Ini tambahan sahaja. Jangan ubah skill, framework atau tools sedia ada kerananya, kecuali ustaz minta.
