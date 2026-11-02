@@ -37,3 +37,20 @@ smooth dan peta guna). Bila ustaz taip **"MOTION PRO"**, `/motion-pro`, atau min
 timeline atau grid portfolio yang smooth, guna skill `.claude/skills/motion-pro`.
 
 Ini tambahan sahaja. Jangan ubah skill, framework atau tools sedia ada kerananya, kecuali ustaz minta.
+
+## Aliran kerja jimat kredit: preview dulu, render lepas ustaz setuju — tambahan
+
+Untuk setiap video (HyperFrames, Remotion, FFmpeg) ikut urutan ini, **tanpa pengecualian**:
+
+1. **Preview sahaja dulu.** Bina draf murah: preview/lint/snapshot sahaja, resolusi rendah atau
+   beberapa frame kunci. **Jangan render penuh** pada peringkat ini.
+2. **Hantar storyboard edit bersama setiap preview.** Setiap kali tunjuk preview, sertakan
+   storyboard dalam mesej yang sama: jadual ringkas (masa, babak, teknik, teks/visual, klip sumber,
+   audio/SFX) supaya ustaz nampak apa yang akan dirender.
+3. **Render penuh hanya bila ustaz sebut "render"** (atau arahan jelas yang sama maksud). Kalau
+   ustaz minta ubah suai, ubah storyboard + preview semula, **jangan render lagi**.
+4. Selepas render, beritahu lokasi fail dan tunggu arahan seterusnya (post melalui template "MCP").
+
+Tools yang dipasang: **FFmpeg** (potong + mix video), **HyperFrames** (caption + grafik, guna
+`npx --yes hyperframes@0.8.201`), **yt-dlp** (simpan reels, `pip install yt-dlp` kalau tiada
+dalam sesi baru). Semak dengan `command -v ffmpeg yt-dlp` sebelum mula.
