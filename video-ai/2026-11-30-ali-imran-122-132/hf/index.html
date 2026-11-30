@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Amiri"; src: url("assets/fonts/Amiri-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Amiri"; src: url("assets/fonts/Amiri-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+      /* Tinos = metrik sama dengan Times New Roman */
+      @font-face { font-family: "TNR"; src: local("Times New Roman"), url("assets/fonts/Tinos-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "TNR"; src: local("Times New Roman Italic"), url("assets/fonts/Tinos-Italic.ttf"); font-style: italic; }
+
+      :root {
+        --aqua: #4fc3f7;
+        --aqua-hi: #81d4fa;
+        --aqua-soft: #b3e5fc;
+        --aqua-ice: #e1f5fe;
+        --navy-0: #040b16;
+        --navy-1: #0a1a2f;
+        --navy-2: #10263f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy-0); }
+      body { font-family: "Poppins", sans-serif; font-weight: 700; color: var(--aqua); }
+
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      /* ---------- latar ---------- */
+      .bg {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(1100px 900px at 50% 28%, rgba(79,195,247,0.13), transparent 60%),
+          radial-gradient(900px 700px at 50% 92%, rgba(79,195,247,0.07), transparent 65%),
+          linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 55%, #02060d 100%);
+      }
+      .pattern {
+        position: absolute; inset: -60px; opacity: 0.06;
+        background-image:
+          radial-gradient(circle at 0 0, transparent 46px, var(--aqua) 47px, transparent 49px),
+          radial-gradient(circle at 120px 120px, transparent 46px, var(--aqua) 47px, transparent 49px);
+        background-size: 120px 120px;
+      }
+      .mote { position: absolute; width: 6px; height: 6px; border-radius: 50%;
+        background: var(--aqua-soft); box-shadow: 0 0 14px 4px rgba(129,212,250,0.55); opacity: 0; }
+      .vignette { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%); }
+
+      /* ---------- kepala ---------- */
+      .header { position: absolute; top: 150px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .surah { font-size: 30px; letter-spacing: 8px; color: var(--aqua); }
+      .ayah-pill { font-size: 30px; letter-spacing: 4px; color: var(--navy-0); background: var(--aqua);
+        padding: 8px 26px; border-radius: 40px; }
+      .rule { width: 260px; height: 2px; background: linear-gradient(90deg, transparent, var(--aqua), transparent); }
+
+      /* ---------- ayat Arab (satu blok) ---------- */
+      .arabic {
+        position: absolute; top: 330px; left: 70px; right: 70px;
+        direction: rtl; text-align: center; unicode-bidi: isolate;
+        font-family: "Amiri", serif; font-weight: 400; font-size: 78px; line-height: 1.95;
+        color: var(--aqua-ice);
+        text-shadow: 0 0 28px rgba(79,195,247,0.35);
+        font-feature-settings: "liga" 1, "calt" 1;
+      }
+
+      /* ---------- kad label ---------- */
+      .card {
+        position: absolute; left: 80px; right: 80px;
+        border-radius: 28px; padding: 30px 40px 34px;
+        background: linear-gradient(180deg, rgba(16,38,63,0.78), rgba(10,26,47,0.62));
+        border: 1.5px solid rgba(79,195,247,0.35);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(225,245,254,0.08);
+      }
+      .label { display: inline-flex; align-items: center; gap: 12px;
+        font-family: "Poppins"; font-weight: 700; font-size: 28px; letter-spacing: 5px; color: var(--aqua); margin-bottom: 16px; }
+      .label .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 12px var(--aqua); }
+      .label.tafsir { color: var(--aqua-hi); }
+      .label.tafsir .dot { background: transparent; border: 2.5px solid var(--aqua-hi); box-shadow: none; }
+
+      /* terjemahan: Times New Roman */
+      .tr-card { top: 1215px; min-height: 300px; }
+      .tr-wrap { position: relative; min-height: 190px; }
+      .tr { position: absolute; left: 0; right: 0; top: 0;
+        font-family: "TNR", "Times New Roman", serif; font-weight: 400; font-size: 46px; line-height: 1.34;
+        color: var(--aqua-ice); opacity: 0; }
+
+      /* nota tafsir (frasa dalam kurungan dari notepad) */
+      .tf-card { top: 905px; border-style: dashed; background: rgba(10,26,47,0.55); }
+      .chips { display: flex; flex-direction: column; gap: 14px; }
+      .chip { font-family: "TNR", "Times New Roman", serif; font-style: italic; font-size: 40px; line-height: 1.25;
+        color: var(--aqua-soft); padding-left: 22px; border-left: 4px solid var(--aqua); opacity: 0; }
+
+      /* ---------- infografik: 3,000 ---------- */
+      .info { position: absolute; top: 870px; left: 0; right: 0; height: 320px; opacity: 0; }
+      .halo { position: absolute; left: 50%; top: 150px; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+        border-radius: 50%; background: radial-gradient(circle, rgba(129,212,250,0.28), rgba(79,195,247,0.06) 45%, transparent 70%); }
+      .ring { position: absolute; left: 50%; top: 150px; width: 420px; height: 420px; margin: -210px 0 0 -210px;
+        border-radius: 50%; border: 2px dashed rgba(129,212,250,0.45); }
+      .spark { position: absolute; left: 50%; top: 120px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+        background: #fff; box-shadow: 0 0 16px 6px rgba(129,212,250,0.7); opacity: 0; }
+      .num { position: absolute; left: 0; right: 0; top: 52px; text-align: center;
+        font-family: "Poppins"; font-weight: 700; font-size: 168px; line-height: 1; letter-spacing: 2px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--aqua-hi) 45%, var(--aqua) 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 24px rgba(79,195,247,0.45)); }
+      .num-sub { position: absolute; left: 0; right: 0; top: 236px; text-align: center;
+        font-family: "Poppins"; font-weight: 600; font-size: 34px; letter-spacing: 3px; color: var(--aqua-soft); }
+
+      .src { position: absolute; bottom: 300px; left: 0; right: 0; text-align: center;
+        font-size: 28px; letter-spacing: 3px; color: rgba(79,195,247,0.7); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.04" data-width="1080" data-height="1920">
+
+      <div class="bg"></div>
+      <div class="pattern" id="pattern"></div>
+      <div id="motes"></div>
+      <div class="vignette"></div>
+
+      <div class="header" id="header">
+        <div class="surah">SURAH ALI 'IMRAN</div>
+        <div class="rule"></div>
+        <div class="ayah-pill">AYAT 124</div>
+      </div>
+
+      <!-- Teks Arab tepat seperti notepad ustaz; satu blok, tidak dipecah -->
+      <div class="arabic" id="arabic" lang="ar" dir="rtl">إِذْ تَقُولُ لِلْمُؤْمِنِينَ أَلَن يَكْفِيَكُمْ أَن يُمِدَّكُمْ رَبُّكُم بِثَلَـٰثَةِ ءَالَـٰفٍ مِّنَ ٱلْمَلَـٰٓئِكَةِ مُنزَلِينَ ١٢٤</div>
+
+      <!-- NOTA TAFSIR: frasa dalam kurungan pada terjemahan notepad sahaja -->
+      <div class="card tf-card" id="tf-card">
+        <div class="label tafsir"><span class="dot"></span>NOTA TAFSIR</div>
+        <div class="chips">
+          <div class="chip" id="chip1">Ingatlah wahai Muhammad</div>
+          <div class="chip" id="chip2">untuk menguatkan semangat mereka</div>
+        </div>
+      </div>
+
+      <!-- Infografik: tiga ribu (tiada visual malaikat; cahaya abstrak sahaja) -->
+      <div class="info" id="info">
+        <div class="halo" id="halo"></div>
+                <div id="sparks"></div>
+        <div class="num" id="num">0</div>
+        <div class="num-sub">TENTERA MALAIKAT DITURUNKAN</div>
+      </div>
+
+      <!-- TERJEMAHAN -->
+      <div class="card tr-card" id="tr-card">
+        <div class="label"><span class="dot"></span>TERJEMAHAN</div>
+        <div class="tr-wrap">
+          <div class="tr" id="tr1">Ketika engkau berkata kepada orang-orang yang beriman:</div>
+          <div class="tr" id="tr2">“Tidakkah cukup bagi kamu, bahawa Allah membantu kamu dengan tiga ribu</div>
+          <div class="tr" id="tr3">tentera dari malaikat yang diturunkan?”</div>
+        </div>
+      </div>
+
+      <div class="src" id="src">ALI 'IMRAN 3:124</div>
+
+      <audio id="a-roll-audio" src="a124.mp3" data-start="0" data-duration="23.04" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script>
+      // --- elemen statik dijana sekali (deterministik) ---
+      const motes = document.getElementById("motes");
+      const moteData = [];
+      for (let i = 0; i < 22; i++) {
+        const x = (i * 197) % 1040 + 20, y = (i * 331) % 1800 + 60, s = 3 + (i % 4) * 1.5;
+        const d = document.createElement("div");
+        d.className = "mote"; d.style.left = x + "px"; d.style.top = y + "px";
+        d.style.width = d.style.height = s + "px";
+        motes.appendChild(d); moteData.push(d);
+      }
+      const sparks = document.getElementById("sparks");
+      const sparkEls = [];
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement("div"); d.className = "spark"; sparks.appendChild(d); sparkEls.push(d);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const E = "sine.inOut";
+
+      // latar hidup perlahan
+      tl.fromTo("#pattern", { x: 0, y: 0 }, { x: -60, y: -120, duration: 23.04, ease: "none" }, 0);
+      moteData.forEach((m, i) => {
+        tl.fromTo(m, { opacity: 0, y: 0 }, { opacity: 0.35 + (i % 3) * 0.15, y: -140 - (i % 5) * 40, duration: 23.04, ease: "none" }, 0);
+      });
+
+      // kepala
+      // kepala sudah ada pada frame 0 (thumbnail)
+
+      // ayat Arab: satu blok, fade lembut (tiada pecahan huruf)
+      tl.fromTo("#arabic", { opacity: 0.25, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.2, ease: E }, 0);
+      tl.to("#arabic", { opacity: 0, duration: 0.5, ease: E }, 22.5);
+
+      // terjemahan ikut frasa bacaan (masa perkataan dari audio)
+      tl.from("#tr-card", { opacity: 0, y: 30, duration: 0.8, ease: "power2.out" }, 0.4);
+      const tr = [["#tr1", 0.6, 4.1], ["#tr2", 4.25, 13.0], ["#tr3", 13.1, 22.4]];
+      tr.forEach(([id, a, b]) => {
+        tl.fromTo(id, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, a);
+        tl.to(id, { opacity: 0, y: -10, duration: 0.4, ease: E }, b - 0.4);
+      });
+      tl.to("#tr-card", { opacity: 0, duration: 0.5 }, 22.5);
+
+      // nota tafsir (masa frasa 1–2)
+      tl.from("#tf-card", { opacity: 0, y: 24, duration: 0.7, ease: "power2.out" }, 1.0);
+      tl.fromTo("#chip1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: E }, 1.3);
+      tl.fromTo("#chip2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: E }, 2.4);
+      tl.to("#tf-card", { opacity: 0, y: -16, duration: 0.6, ease: E }, 10.3);
+
+      // infografik 3,000: mula pada "بِثَلَـٰثَةِ" (10.9s), lengkap pada "ءَالَـٰفٍ" (13.1s)
+      tl.to("#info", { opacity: 1, duration: 0.6, ease: E }, 10.8);
+      const counter = { v: 0 };
+      tl.to(counter, { v: 3000, duration: 2.3, ease: "power2.out",
+        onUpdate: () => { document.getElementById("num").textContent = Math.round(counter.v).toLocaleString("en-US"); } }, 10.9);
+      tl.fromTo("#halo", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: "power2.out" }, 11.2);
+            sparkEls.forEach((s, i) => {
+        const ang = Math.PI * (1.05 + (i / (sparkEls.length - 1)) * 0.9);
+        tl.fromTo(s, { x: 0, y: -40, opacity: 0, scale: 0.4 },
+          { x: Math.cos(ang) * 400, y: Math.sin(ang) * 120 + 20, opacity: 0.9, scale: 1, duration: 1.4, ease: "power2.out" }, 12.9 + i * 0.03);
+        tl.to(s, { opacity: 0.35, duration: 1.2, ease: E }, 15.2 + (i % 4) * 0.2);
+      });
+      tl.to("#info", { opacity: 0, duration: 0.5 }, 22.5);
+
+
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
