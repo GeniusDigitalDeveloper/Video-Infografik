@@ -1,0 +1,572 @@
+// Dijana oleh data/build_data.py — jangan sunting tangan
+window.AYAT = [
+ {
+  "n": 122,
+  "t0": 1.3,
+  "t1": 18.95,
+  "ar": "إِذْ هَمَّت طَّآئِفَتَانِ مِنكُمْ أَن تَفْشَلَا وَٱللَّهُ وَلِيُّهُمَا ۗ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ ١٢٢",
+  "tr": [
+   {
+    "text": "Ketika dua puak dari kamu terasa lemah semangat kerana takut,",
+    "t": 1.3
+   },
+   {
+    "text": "padahal Allah Penolong dan Pelindung mereka;",
+    "t": 10.0
+   },
+   {
+    "text": "dan kepada Allah sahajalah hendaknya orang-orang yang beriman itu bertawakal.",
+    "t": 13.75
+   }
+  ],
+  "notes": [
+   "pada hari peperangan Uhud itu",
+   "untuk meneruskan perjuangan",
+   "jika sudah demikian"
+  ],
+  "infos": [
+   {
+    "type": "tafsir",
+    "t0": 1.8,
+    "t1": 9.7
+   },
+   {
+    "type": "flow",
+    "t0": 10.0,
+    "t1": 18.6,
+    "nodes": [
+     {
+      "icon": "users",
+      "text": "DUA PUAK LEMAH SEMANGAT",
+      "t": 10.1
+     },
+     {
+      "icon": "shield",
+      "text": "ALLAH PENOLONG & PELINDUNG",
+      "t": 11.1
+     },
+     {
+      "icon": "heart",
+      "text": "BERTAWAKAL",
+      "t": 15.3,
+      "hi": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 123,
+  "t0": 19.2,
+  "t1": 34.0,
+  "ar": "وَلَقَدْ نَصَرَكُمُ ٱللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ ۖ فَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تَشْكُرُونَ ١٢٣",
+  "tr": [
+   {
+    "text": "Dan sesungguhnya Allah telah menolong kamu mencapai kemenangan dalam peperangan Badar,",
+    "t": 19.2
+   },
+   {
+    "text": "sedang kamu berkeadaan lemah.",
+    "t": 24.15
+   },
+   {
+    "text": "Oleh itu bertaqwalah kamu kepada Allah, supaya kamu bersyukur.",
+    "t": 28.0
+   }
+  ],
+  "notes": [
+   "kerana kamu sedikit bilangannya dan kekurangan alat perang",
+   "akan kemenangan itu"
+  ],
+  "infos": [
+   {
+    "type": "flow",
+    "t0": 19.6,
+    "t1": 24.0,
+    "tag": "BADAR",
+    "nodes": [
+     {
+      "icon": "star",
+      "text": "ALLAH MENOLONG",
+      "t": 20.3,
+      "hi": true
+     },
+     {
+      "icon": "trophy",
+      "text": "KEMENANGAN",
+      "t": 22.7
+     }
+    ]
+   },
+   {
+    "type": "tafsir",
+    "t0": 24.2,
+    "t1": 27.8
+   },
+   {
+    "type": "flow",
+    "t0": 28.0,
+    "t1": 33.7,
+    "nodes": [
+     {
+      "icon": "shield",
+      "text": "TAQWA",
+      "t": 28.1
+     },
+     {
+      "icon": "heart",
+      "text": "SYUKUR",
+      "t": 31.6,
+      "hi": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 124,
+  "t0": 35.15,
+  "t1": 58.6,
+  "ar": "إِذْ تَقُولُ لِلْمُؤْمِنِينَ أَلَن يَكْفِيَكُمْ أَن يُمِدَّكُمْ رَبُّكُم بِثَلَـٰثَةِ ءَالَـٰفٍ مِّنَ ٱلْمَلَـٰٓئِكَةِ مُنزَلِينَ ١٢٤",
+  "tr": [
+   {
+    "text": "Ketika engkau berkata kepada orang-orang yang beriman:",
+    "t": 35.3
+   },
+   {
+    "text": "“Tidakkah cukup bagi kamu, bahawa Allah membantu kamu dengan tiga ribu",
+    "t": 38.8
+   },
+   {
+    "text": "tentera dari malaikat yang diturunkan?”",
+    "t": 49.35
+   }
+  ],
+  "notes": [
+   "Ingatlah wahai Muhammad",
+   "untuk menguatkan semangat mereka"
+  ],
+  "infos": [
+   {
+    "type": "tafsir",
+    "t0": 35.9,
+    "t1": 45.4
+   },
+   {
+    "type": "counter",
+    "t0": 45.6,
+    "t1": 58.4,
+    "frm": 0,
+    "to": 3000,
+    "c0": 45.72,
+    "c1": 49.4,
+    "label": "TENTERA MALAIKAT DITURUNKAN"
+   }
+  ]
+ },
+ {
+  "n": 125,
+  "t0": 59.25,
+  "t1": 83.6,
+  "ar": "بَلَىٰٓ ۚ إِن تَصْبِرُوا۟ وَتَتَّقُوا۟ وَيَأْتُوكُم مِّن فَوْرِهِمْ هَـٰذَا يُمْدِدْكُمْ رَبُّكُم بِخَمْسَةِ ءَالَـٰفٍ مِّنَ ٱلْمَلَـٰٓئِكَةِ مُسَوِّمِينَ ١٢٥",
+  "tr": [
+   {
+    "text": "Bahkan, jika kamu bersabar dan bertaqwa,",
+    "t": 59.3
+   },
+   {
+    "text": "dan mereka datang menyerang kamu dengan serta-merta,",
+    "t": 65.4
+   },
+   {
+    "text": "nescaya Allah membantu kamu dengan lima ribu malaikat yang bertanda masing-masing.",
+    "t": 69.8
+   }
+  ],
+  "notes": [
+   "mencukupi. Dalam pada itu",
+   "musuh"
+  ],
+  "infos": [
+   {
+    "type": "tafsir",
+    "t0": 59.6,
+    "t1": 61.9
+   },
+   {
+    "type": "flow",
+    "t0": 62.1,
+    "t1": 73.8,
+    "nodes": [
+     {
+      "icon": "heart",
+      "text": "SABAR",
+      "t": 62.4
+     },
+     {
+      "icon": "shield",
+      "text": "TAQWA",
+      "t": 64.0
+     },
+     {
+      "icon": "bolt",
+      "text": "MUSUH MENYERANG SERTA-MERTA",
+      "t": 65.4
+     }
+    ]
+   },
+   {
+    "type": "counter",
+    "t0": 73.9,
+    "t1": 83.4,
+    "frm": 3000,
+    "to": 5000,
+    "c0": 74.0,
+    "c1": 76.8,
+    "label": "MALAIKAT YANG BERTANDA"
+   }
+  ]
+ },
+ {
+  "n": 126,
+  "t0": 83.8,
+  "t1": 105.0,
+  "ar": "وَمَا جَعَلَهُ ٱللَّهُ إِلَّا بُشْرَىٰ لَكُمْ وَلِتَطْمَئِنَّ قُلُوبُكُم بِهِۦ ۗ وَمَا ٱلنَّصْرُ إِلَّا مِنْ عِندِ ٱللَّهِ ٱلْعَزِيزِ ٱلْحَكِيمِ ١٢٦",
+  "tr": [
+   {
+    "text": "Dan Allah tidak menjadikan bantuan tentera malaikat itu melainkan kerana memberi khabar gembira kepada kamu,",
+    "t": 84.0
+   },
+   {
+    "text": "dan supaya kamu tenteram dengan bantuan itu.",
+    "t": 90.1
+   },
+   {
+    "text": "Dan pertolongan yang membawa kemenangan itu hanya dari Allah Yang Maha kuasa, lagi Maha Bijaksana.",
+    "t": 95.5
+   }
+  ],
+  "notes": [
+   "ingatlah bahawa"
+  ],
+  "infos": [
+   {
+    "type": "flow",
+    "t0": 84.6,
+    "t1": 95.2,
+    "nodes": [
+     {
+      "icon": "sun",
+      "text": "KHABAR GEMBIRA",
+      "t": 88.2
+     },
+     {
+      "icon": "heart",
+      "text": "HATI TENTERAM",
+      "t": 90.2
+     }
+    ]
+   },
+   {
+    "type": "statement",
+    "t0": 95.4,
+    "t1": 104.8,
+    "big": "KEMENANGAN HANYA DARI ALLAH",
+    "sub": "MAHA KUASA · MAHA BIJAKSANA",
+    "tsub": 101.6,
+    "tafsir": true
+   }
+  ]
+ },
+ {
+  "n": 127,
+  "t0": 106.65,
+  "t1": 121.9,
+  "ar": "لِيَقْطَعَ طَرَفًا مِّنَ ٱلَّذِينَ كَفَرُوٓا۟ أَوْ يَكْبِتَهُمْ فَيَنقَلِبُوا۟ خَآئِبِينَ ١٢٧",
+  "tr": [
+   {
+    "text": "Kerana Allah hendak membinasakan satu golongan dari orang-orang kafir",
+    "t": 106.8
+   },
+   {
+    "text": "atau menghina mereka,",
+    "t": 114.5
+   },
+   {
+    "text": "supaya mereka kembali dengan hampa kecewa.",
+    "t": 116.6
+   }
+  ],
+  "notes": [
+   "Kemenangan Badar itu",
+   "dengan kekalahan"
+  ],
+  "infos": [
+   {
+    "type": "tafsir",
+    "t0": 107.0,
+    "t1": 110.3
+   },
+   {
+    "type": "branch",
+    "t0": 110.5,
+    "t1": 121.7,
+    "top": {
+     "icon": "users",
+     "text": "ORANG KAFIR",
+     "t": 110.6
+    },
+    "left": {
+     "icon": "x",
+     "text": "DIBINASAKAN",
+     "t": 111.2
+    },
+    "right": {
+     "icon": "down",
+     "text": "DIHINA",
+     "t": 114.9
+    },
+    "result": {
+     "icon": "back",
+     "text": "KEMBALI HAMPA",
+     "t": 116.7
+    }
+   }
+  ]
+ },
+ {
+  "n": 128,
+  "t0": 122.1,
+  "t1": 135.7,
+  "ar": "لَيْسَ لَكَ مِنَ ٱلْأَمْرِ شَىْءٌ أَوْ يَتُوبَ عَلَيْهِمْ أَوْ يُعَذِّبَهُمْ فَإِنَّهُمْ ظَـٰلِمُونَ ١٢٨",
+  "tr": [
+   {
+    "text": "Engkau tidak berhak sedikitpun dalam urusan itu,",
+    "t": 122.2
+   },
+   {
+    "text": "sama ada Dia menerima taubat mereka ataupun Ia menyeksa mereka;",
+    "t": 126.5
+   },
+   {
+    "text": "kerana sesungguhnya mereka itu orang-orang yang zalim.",
+    "t": 131.45
+   }
+  ],
+  "notes": [
+   "wahai Muhammad",
+   "orang-orang yang ingkar",
+   "kerana urusan mereka tertentu bagi Allah"
+  ],
+  "infos": [
+   {
+    "type": "tafsir",
+    "t0": 122.4,
+    "t1": 126.3
+   },
+   {
+    "type": "branch",
+    "t0": 126.5,
+    "t1": 135.5,
+    "top": {
+     "icon": "sun",
+     "text": "URUSAN MILIK ALLAH",
+     "t": 126.5
+    },
+    "left": {
+     "icon": "check",
+     "text": "TAUBAT DITERIMA",
+     "t": 127.0
+    },
+    "right": {
+     "icon": "x",
+     "text": "DISEKSA",
+     "t": 129.8
+    }
+   }
+  ]
+ },
+ {
+  "n": 129,
+  "t0": 135.95,
+  "t1": 157.3,
+  "ar": "وَلِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۚ يَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۚ وَٱللَّهُ غَفُورٌ رَّحِيمٌ ١٢٩",
+  "tr": [
+   {
+    "text": "Dan bagi Allah jualah segala yang ada di langit dan yang ada di bumi.",
+    "t": 136.0
+   },
+   {
+    "text": "Ia mengampunkan sesiapa yang dikehendakiNya, dan dia menyeksa sesiapa yang dikehendakiNya.",
+    "t": 142.9
+   },
+   {
+    "text": "Dan Allah Maha Pengampun, lagi Maha Mengasihani.",
+    "t": 152.5
+   }
+  ],
+  "notes": [
+   "ingatlah"
+  ],
+  "infos": [
+   {
+    "type": "flow",
+    "t0": 136.3,
+    "t1": 142.7,
+    "nodes": [
+     {
+      "icon": "star",
+      "text": "LANGIT",
+      "t": 138.3
+     },
+     {
+      "icon": "globe",
+      "text": "BUMI",
+      "t": 141.3
+     },
+     {
+      "icon": "sun",
+      "text": "MILIK ALLAH",
+      "t": 141.9,
+      "hi": true
+     }
+    ]
+   },
+   {
+    "type": "branch",
+    "t0": 142.9,
+    "t1": 152.3,
+    "top": {
+     "icon": "sun",
+     "text": "KEHENDAK ALLAH",
+     "t": 142.9
+    },
+    "left": {
+     "icon": "heart",
+     "text": "DIAMPUNKAN",
+     "t": 143.2
+    },
+    "right": {
+     "icon": "x",
+     "text": "DISEKSA",
+     "t": 147.6
+    }
+   },
+   {
+    "type": "statement",
+    "t0": 152.5,
+    "t1": 157.1,
+    "big": "MAHA PENGAMPUN",
+    "sub": "MAHA MENGASIHANI",
+    "tsub": 155.1,
+    "tafsir": true
+   }
+  ]
+ },
+ {
+  "n": 130,
+  "t0": 158.55,
+  "t1": 177.1,
+  "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوا۟ ٱلرِّبَوٰٓا۟ أَضْعَـٰفًا مُّضَـٰعَفَةً ۖ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ ١٣٠",
+  "tr": [
+   {
+    "text": "Wahai orang-orang yang beriman!",
+    "t": 158.6
+   },
+   {
+    "text": "Janganlah kamu makan atau mengambil riba dengan berlipat-lipat ganda,",
+    "t": 163.6
+   },
+   {
+    "text": "dan hendaklah kamu bertaqwa kepada Allah supaya kamu berjaya.",
+    "t": 170.95
+   }
+  ],
+  "notes": [],
+  "infos": [
+   {
+    "type": "riba",
+    "t0": 164.0,
+    "t1": 170.8,
+    "tx": 165.2
+   },
+   {
+    "type": "flow",
+    "t0": 171.0,
+    "t1": 176.9,
+    "nodes": [
+     {
+      "icon": "shield",
+      "text": "TAQWA",
+      "t": 171.0
+     },
+     {
+      "icon": "trophy",
+      "text": "BERJAYA",
+      "t": 174.9,
+      "hi": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 131,
+  "t0": 177.55,
+  "t1": 185.3,
+  "ar": "وَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِىٓ أُعِدَّتْ لِلْكَـٰفِرِينَ ١٣١",
+  "tr": [
+   {
+    "text": "Dan peliharalah diri kamu dari api neraka, yang disediakan bagi orang-orang kafir.",
+    "t": 177.6
+   }
+  ],
+  "notes": [],
+  "infos": [
+   {
+    "type": "shield",
+    "t0": 177.8,
+    "t1": 185.1,
+    "tshield": 179.2
+   }
+  ]
+ },
+ {
+  "n": 132,
+  "t0": 185.65,
+  "t1": 195.0,
+  "ar": "وَأَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ ١٣٢",
+  "tr": [
+   {
+    "text": "Dan taatlah kamu kepada Allah dan RasulNya, supaya kamu diberi rahmat.",
+    "t": 185.7
+   }
+  ],
+  "notes": [],
+  "infos": [
+   {
+    "type": "flow",
+    "t0": 186.0,
+    "t1": 194.8,
+    "nodes": [
+     {
+      "icon": "check",
+      "text": "TAAT ALLAH",
+      "t": 187.4
+     },
+     {
+      "icon": "check",
+      "text": "TAAT RASUL",
+      "t": 188.1
+     },
+     {
+      "icon": "sun",
+      "text": "RAHMAT",
+      "t": 189.9,
+      "hi": true
+     }
+    ]
+   }
+  ]
+ }
+];
