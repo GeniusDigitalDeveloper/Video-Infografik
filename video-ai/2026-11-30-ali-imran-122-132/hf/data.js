@@ -1,7 +1,9 @@
 // Dijana oleh data/build_data.py — jangan sunting tangan
+window.PIECES = [{"src": "O", "a": 1.1, "b": 34.3, "o": 0.0}, {"src": "R", "a": 1.4, "b": 29.6, "o": 33.75}, {"src": "O", "a": 58.9, "b": 75.6, "o": 62.5}, {"src": "O", "a": 76.5, "b": 105.4, "o": 79.2}, {"src": "O", "a": 106.5, "b": 121.95, "o": 108.1}, {"src": "R", "a": 67.8, "b": 152.95, "o": 124.1}];
 window.AYAT = [
  {
   "n": 122,
+  "src": "O",
   "t0": 1.3,
   "t1": 18.95,
   "ar": "إِذْ هَمَّت طَّآئِفَتَانِ مِنكُمْ أَن تَفْشَلَا وَٱللَّهُ وَلِيُّهُمَا ۗ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ ١٢٢",
@@ -57,6 +59,7 @@ window.AYAT = [
  },
  {
   "n": 123,
+  "src": "O",
   "t0": 19.2,
   "t1": 34.0,
   "ar": "وَلَقَدْ نَصَرَكُمُ ٱللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ ۖ فَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تَشْكُرُونَ ١٢٣",
@@ -125,21 +128,22 @@ window.AYAT = [
  },
  {
   "n": 124,
-  "t0": 35.15,
-  "t1": 58.6,
+  "src": "R",
+  "t0": 1.45,
+  "t1": 29.55,
   "ar": "إِذْ تَقُولُ لِلْمُؤْمِنِينَ أَلَن يَكْفِيَكُمْ أَن يُمِدَّكُمْ رَبُّكُم بِثَلَـٰثَةِ ءَالَـٰفٍ مِّنَ ٱلْمَلَـٰٓئِكَةِ مُنزَلِينَ ١٢٤",
   "tr": [
    {
     "text": "Ketika engkau berkata kepada orang-orang yang beriman:",
-    "t": 35.3
+    "t": 1.5
    },
    {
     "text": "“Tidakkah cukup bagi kamu, bahawa Allah membantu kamu dengan tiga ribu",
-    "t": 38.8
+    "t": 4.8
    },
    {
     "text": "tentera dari malaikat yang diturunkan?”",
-    "t": 49.35
+    "t": 14.4
    }
   ],
   "notes": [
@@ -149,23 +153,24 @@ window.AYAT = [
   "infos": [
    {
     "type": "tafsir",
-    "t0": 35.9,
-    "t1": 45.4
+    "t0": 2.0,
+    "t1": 10.2
    },
    {
     "type": "counter",
-    "t0": 45.6,
-    "t1": 58.4,
+    "t0": 10.4,
+    "t1": 29.4,
     "frm": 0,
     "to": 3000,
-    "c0": 45.72,
-    "c1": 49.4,
+    "c0": 10.9,
+    "c1": 14.3,
     "label": "TENTERA MALAIKAT DITURUNKAN"
    }
   ]
  },
  {
   "n": 125,
+  "src": "O",
   "t0": 59.25,
   "t1": 83.6,
   "ar": "بَلَىٰٓ ۚ إِن تَصْبِرُوا۟ وَتَتَّقُوا۟ وَيَأْتُوكُم مِّن فَوْرِهِمْ هَـٰذَا يُمْدِدْكُمْ رَبُّكُم بِخَمْسَةِ ءَالَـٰفٍ مِّنَ ٱلْمَلَـٰٓئِكَةِ مُسَوِّمِينَ ١٢٥",
@@ -229,6 +234,7 @@ window.AYAT = [
  },
  {
   "n": 126,
+  "src": "O",
   "t0": 83.8,
   "t1": 105.0,
   "ar": "وَمَا جَعَلَهُ ٱللَّهُ إِلَّا بُشْرَىٰ لَكُمْ وَلِتَطْمَئِنَّ قُلُوبُكُم بِهِۦ ۗ وَمَا ٱلنَّصْرُ إِلَّا مِنْ عِندِ ٱللَّهِ ٱلْعَزِيزِ ٱلْحَكِيمِ ١٢٦",
@@ -280,6 +286,7 @@ window.AYAT = [
  },
  {
   "n": 127,
+  "src": "O",
   "t0": 106.65,
   "t1": 121.9,
   "ar": "لِيَقْطَعَ طَرَفًا مِّنَ ٱلَّذِينَ كَفَرُوٓا۟ أَوْ يَكْبِتَهُمْ فَيَنقَلِبُوا۟ خَآئِبِينَ ١٢٧",
@@ -336,21 +343,22 @@ window.AYAT = [
  },
  {
   "n": 128,
-  "t0": 122.1,
-  "t1": 135.7,
+  "src": "R",
+  "t0": 67.85,
+  "t1": 84.65,
   "ar": "لَيْسَ لَكَ مِنَ ٱلْأَمْرِ شَىْءٌ أَوْ يَتُوبَ عَلَيْهِمْ أَوْ يُعَذِّبَهُمْ فَإِنَّهُمْ ظَـٰلِمُونَ ١٢٨",
   "tr": [
    {
     "text": "Engkau tidak berhak sedikitpun dalam urusan itu,",
-    "t": 122.2
+    "t": 67.9
    },
    {
     "text": "sama ada Dia menerima taubat mereka ataupun Ia menyeksa mereka;",
-    "t": 126.5
+    "t": 70.9
    },
    {
     "text": "kerana sesungguhnya mereka itu orang-orang yang zalim.",
-    "t": 131.45
+    "t": 80.2
    }
   ],
   "notes": [
@@ -361,48 +369,49 @@ window.AYAT = [
   "infos": [
    {
     "type": "tafsir",
-    "t0": 122.4,
-    "t1": 126.3
+    "t0": 68.1,
+    "t1": 72.5
    },
    {
     "type": "branch",
-    "t0": 126.5,
-    "t1": 135.5,
+    "t0": 73.0,
+    "t1": 84.5,
     "top": {
      "icon": "sun",
      "text": "URUSAN MILIK ALLAH",
-     "t": 126.5
+     "t": 73.0
     },
     "left": {
      "icon": "check",
      "text": "TAUBAT DITERIMA",
-     "t": 127.0
+     "t": 73.4
     },
     "right": {
      "icon": "x",
      "text": "DISEKSA",
-     "t": 129.8
+     "t": 75.5
     }
    }
   ]
  },
  {
   "n": 129,
-  "t0": 135.95,
-  "t1": 157.3,
+  "src": "R",
+  "t0": 85.25,
+  "t1": 107.8,
   "ar": "وَلِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۚ يَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۚ وَٱللَّهُ غَفُورٌ رَّحِيمٌ ١٢٩",
   "tr": [
    {
     "text": "Dan bagi Allah jualah segala yang ada di langit dan yang ada di bumi.",
-    "t": 136.0
+    "t": 85.3
    },
    {
     "text": "Ia mengampunkan sesiapa yang dikehendakiNya, dan dia menyeksa sesiapa yang dikehendakiNya.",
-    "t": 142.9
+    "t": 92.5
    },
    {
     "text": "Dan Allah Maha Pengampun, lagi Maha Mengasihani.",
-    "t": 152.5
+    "t": 102.7
    }
   ],
   "notes": [
@@ -411,99 +420,99 @@ window.AYAT = [
   "infos": [
    {
     "type": "flow",
-    "t0": 136.3,
-    "t1": 142.7,
+    "t0": 85.6,
+    "t1": 92.3,
     "nodes": [
      {
       "icon": "star",
       "text": "LANGIT",
-      "t": 138.3
+      "t": 87.9
      },
      {
       "icon": "globe",
       "text": "BUMI",
-      "t": 141.3
+      "t": 90.6
      },
      {
       "icon": "sun",
       "text": "MILIK ALLAH",
-      "t": 141.9,
+      "t": 91.3,
       "hi": true
      }
     ]
    },
    {
     "type": "branch",
-    "t0": 142.9,
-    "t1": 152.3,
+    "t0": 92.5,
+    "t1": 102.5,
     "top": {
      "icon": "sun",
      "text": "KEHENDAK ALLAH",
-     "t": 142.9
+     "t": 92.5
     },
     "left": {
      "icon": "heart",
      "text": "DIAMPUNKAN",
-     "t": 143.2
+     "t": 93.0
     },
     "right": {
      "icon": "x",
      "text": "DISEKSA",
-     "t": 147.6
+     "t": 96.4
     }
    },
    {
     "type": "statement",
-    "t0": 152.5,
-    "t1": 157.1,
+    "t0": 102.7,
+    "t1": 107.6,
     "big": "MAHA PENGAMPUN",
     "sub": "MAHA MENGASIHANI",
-    "tsub": 155.1,
-    "tafsir": true
+    "tsub": 105.3
    }
   ]
  },
  {
   "n": 130,
-  "t0": 158.55,
-  "t1": 177.1,
+  "src": "R",
+  "t0": 109.15,
+  "t1": 128.3,
   "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوا۟ ٱلرِّبَوٰٓا۟ أَضْعَـٰفًا مُّضَـٰعَفَةً ۖ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ ١٣٠",
   "tr": [
    {
     "text": "Wahai orang-orang yang beriman!",
-    "t": 158.6
+    "t": 109.2
    },
    {
     "text": "Janganlah kamu makan atau mengambil riba dengan berlipat-lipat ganda,",
-    "t": 163.6
+    "t": 114.4
    },
    {
     "text": "dan hendaklah kamu bertaqwa kepada Allah supaya kamu berjaya.",
-    "t": 170.95
+    "t": 122.15
    }
   ],
   "notes": [],
   "infos": [
    {
     "type": "riba",
-    "t0": 164.0,
-    "t1": 170.8,
-    "tx": 165.2
+    "t0": 114.6,
+    "t1": 121.9,
+    "tx": 116.0
    },
    {
     "type": "flow",
-    "t0": 171.0,
-    "t1": 176.9,
+    "t0": 122.2,
+    "t1": 128.2,
     "nodes": [
      {
       "icon": "shield",
       "text": "TAQWA",
-      "t": 171.0
+      "t": 122.3
      },
      {
       "icon": "trophy",
       "text": "BERJAYA",
-      "t": 174.9,
+      "t": 125.9,
       "hi": true
      }
     ]
@@ -512,57 +521,59 @@ window.AYAT = [
  },
  {
   "n": 131,
-  "t0": 177.55,
-  "t1": 185.3,
+  "src": "R",
+  "t0": 129.65,
+  "t1": 137.7,
   "ar": "وَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِىٓ أُعِدَّتْ لِلْكَـٰفِرِينَ ١٣١",
   "tr": [
    {
     "text": "Dan peliharalah diri kamu dari api neraka, yang disediakan bagi orang-orang kafir.",
-    "t": 177.6
+    "t": 129.7
    }
   ],
   "notes": [],
   "infos": [
    {
     "type": "shield",
-    "t0": 177.8,
-    "t1": 185.1,
-    "tshield": 179.2
+    "t0": 129.9,
+    "t1": 137.6,
+    "tshield": 131.1
    }
   ]
  },
  {
   "n": 132,
-  "t0": 185.65,
-  "t1": 195.0,
+  "src": "R",
+  "t0": 138.0,
+  "t1": 153.0,
   "ar": "وَأَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ ١٣٢",
   "tr": [
    {
     "text": "Dan taatlah kamu kepada Allah dan RasulNya, supaya kamu diberi rahmat.",
-    "t": 185.7
+    "t": 138.05
    }
   ],
   "notes": [],
   "infos": [
    {
     "type": "flow",
-    "t0": 186.0,
-    "t1": 194.8,
+    "t0": 138.3,
+    "t1": 152.8,
     "nodes": [
      {
       "icon": "check",
       "text": "TAAT ALLAH",
-      "t": 187.4
+      "t": 139.3
      },
      {
       "icon": "check",
       "text": "TAAT RASUL",
-      "t": 188.1
+      "t": 145.0
      },
      {
       "icon": "sun",
       "text": "RAHMAT",
-      "t": 189.9,
+      "t": 148.5,
       "hi": true
      }
     ]

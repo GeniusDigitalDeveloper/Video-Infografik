@@ -2,7 +2,8 @@
 
 - Teks Arab diambil TEPAT dari notepad (tiada taip semula).
 - Setiap potongan terjemahan dan nota tafsir disemak wujud dalam terjemahan notepad.
-- Masa = masa audio ASAL (saat); hf/index.html tukar ke garis masa selepas cut.
+- Masa = masa dalam fail sumber (O = video asal, R = rakaman semula 124 & 128-132);
+  hf/index.html tukar ke garis masa audio akhir guna PIECES (pieces.json).
 """
 import json, re, pathlib
 
@@ -41,13 +42,13 @@ A = [
     dict(type="flow", t0=28.0, t1=33.7, nodes=[
         dict(icon="shield", text="TAQWA", t=28.1),
         dict(icon="heart", text="SYUKUR", t=31.6, hi=True)])]),
-  (124, 35.15, 58.6,
-   [("Ketika engkau berkata kepada orang-orang yang beriman:", 35.3),
-    ("“Tidakkah cukup bagi kamu, bahawa Allah membantu kamu dengan tiga ribu", 38.8),
-    ("tentera dari malaikat yang diturunkan?”", 49.35)],
+  (124, 1.45, 29.55,
+   [("Ketika engkau berkata kepada orang-orang yang beriman:", 1.5),
+    ("\u201cTidakkah cukup bagi kamu, bahawa Allah membantu kamu dengan tiga ribu", 4.8),
+    ("tentera dari malaikat yang diturunkan?\u201d", 14.4)],
    ["Ingatlah wahai Muhammad", "untuk menguatkan semangat mereka"],
-   [dict(type="tafsir", t0=35.9, t1=45.4),
-    dict(type="counter", t0=45.6, t1=58.4, frm=0, to=3000, c0=45.72, c1=49.4, label="TENTERA MALAIKAT DITURUNKAN")]),
+   [dict(type="tafsir", t0=2.0, t1=10.2),
+    dict(type="counter", t0=10.4, t1=29.4, frm=0, to=3000, c0=10.9, c1=14.3, label="TENTERA MALAIKAT DITURUNKAN")], "R"),
   (125, 59.25, 83.6,
    [("Bahkan, jika kamu bersabar dan bertaqwa,", 59.3),
     ("dan mereka datang menyerang kamu dengan serta-merta,", 65.4),
@@ -77,50 +78,52 @@ A = [
     dict(type="branch", t0=110.5, t1=121.7, top=dict(icon="users", text="ORANG KAFIR", t=110.6),
          left=dict(icon="x", text="DIBINASAKAN", t=111.2), right=dict(icon="down", text="DIHINA", t=114.9),
          result=dict(icon="back", text="KEMBALI HAMPA", t=116.7))]),
-  (128, 122.10, 135.7,
-   [("Engkau tidak berhak sedikitpun dalam urusan itu,", 122.2),
-    ("sama ada Dia menerima taubat mereka ataupun Ia menyeksa mereka;", 126.5),
-    ("kerana sesungguhnya mereka itu orang-orang yang zalim.", 131.45)],
+  (128, 67.85, 84.65,
+   [("Engkau tidak berhak sedikitpun dalam urusan itu,", 67.9),
+    ("sama ada Dia menerima taubat mereka ataupun Ia menyeksa mereka;", 70.9),
+    ("kerana sesungguhnya mereka itu orang-orang yang zalim.", 80.2)],
    ["wahai Muhammad", "orang-orang yang ingkar", "kerana urusan mereka tertentu bagi Allah"],
-   [dict(type="tafsir", t0=122.4, t1=126.3),
-    dict(type="branch", t0=126.5, t1=135.5, top=dict(icon="sun", text="URUSAN MILIK ALLAH", t=126.5),
-         left=dict(icon="check", text="TAUBAT DITERIMA", t=127.0), right=dict(icon="x", text="DISEKSA", t=129.8))]),
-  (129, 135.95, 157.3,
-   [("Dan bagi Allah jualah segala yang ada di langit dan yang ada di bumi.", 136.0),
-    ("Ia mengampunkan sesiapa yang dikehendakiNya, dan dia menyeksa sesiapa yang dikehendakiNya.", 142.9),
-    ("Dan Allah Maha Pengampun, lagi Maha Mengasihani.", 152.5)],
+   [dict(type="tafsir", t0=68.1, t1=72.5),
+    dict(type="branch", t0=73.0, t1=84.5, top=dict(icon="sun", text="URUSAN MILIK ALLAH", t=73.0),
+         left=dict(icon="check", text="TAUBAT DITERIMA", t=73.4), right=dict(icon="x", text="DISEKSA", t=75.5))], "R"),
+  (129, 85.25, 107.8,
+   [("Dan bagi Allah jualah segala yang ada di langit dan yang ada di bumi.", 85.3),
+    ("Ia mengampunkan sesiapa yang dikehendakiNya, dan dia menyeksa sesiapa yang dikehendakiNya.", 92.5),
+    ("Dan Allah Maha Pengampun, lagi Maha Mengasihani.", 102.7)],
    ["ingatlah"],
-   [dict(type="flow", t0=136.3, t1=142.7, nodes=[
-        dict(icon="star", text="LANGIT", t=138.3),
-        dict(icon="globe", text="BUMI", t=141.3),
-        dict(icon="sun", text="MILIK ALLAH", t=141.9, hi=True)]),
-    dict(type="branch", t0=142.9, t1=152.3, top=dict(icon="sun", text="KEHENDAK ALLAH", t=142.9),
-         left=dict(icon="heart", text="DIAMPUNKAN", t=143.2), right=dict(icon="x", text="DISEKSA", t=147.6)),
-    dict(type="statement", t0=152.5, t1=157.1, big="MAHA PENGAMPUN", sub="MAHA MENGASIHANI", tsub=155.1, tafsir=True)]),
-  (130, 158.55, 177.1,
-   [("Wahai orang-orang yang beriman!", 158.6),
-    ("Janganlah kamu makan atau mengambil riba dengan berlipat-lipat ganda,", 163.6),
-    ("dan hendaklah kamu bertaqwa kepada Allah supaya kamu berjaya.", 170.95)],
+   [dict(type="flow", t0=85.6, t1=92.3, nodes=[
+        dict(icon="star", text="LANGIT", t=87.9),
+        dict(icon="globe", text="BUMI", t=90.6),
+        dict(icon="sun", text="MILIK ALLAH", t=91.3, hi=True)]),
+    dict(type="branch", t0=92.5, t1=102.5, top=dict(icon="sun", text="KEHENDAK ALLAH", t=92.5),
+         left=dict(icon="heart", text="DIAMPUNKAN", t=93.0), right=dict(icon="x", text="DISEKSA", t=96.4)),
+    dict(type="statement", t0=102.7, t1=107.6, big="MAHA PENGAMPUN", sub="MAHA MENGASIHANI", tsub=105.3)], "R"),
+  (130, 109.15, 128.3,
+   [("Wahai orang-orang yang beriman!", 109.2),
+    ("Janganlah kamu makan atau mengambil riba dengan berlipat-lipat ganda,", 114.4),
+    ("dan hendaklah kamu bertaqwa kepada Allah supaya kamu berjaya.", 122.15)],
    [],
-   [dict(type="riba", t0=164.0, t1=170.8, tx=165.2),
-    dict(type="flow", t0=171.0, t1=176.9, nodes=[
-        dict(icon="shield", text="TAQWA", t=171.0),
-        dict(icon="trophy", text="BERJAYA", t=174.9, hi=True)])]),
-  (131, 177.55, 185.3,
-   [("Dan peliharalah diri kamu dari api neraka, yang disediakan bagi orang-orang kafir.", 177.6)],
+   [dict(type="riba", t0=114.6, t1=121.9, tx=116.0),
+    dict(type="flow", t0=122.2, t1=128.2, nodes=[
+        dict(icon="shield", text="TAQWA", t=122.3),
+        dict(icon="trophy", text="BERJAYA", t=125.9, hi=True)])], "R"),
+  (131, 129.65, 137.7,
+   [("Dan peliharalah diri kamu dari api neraka, yang disediakan bagi orang-orang kafir.", 129.7)],
    [],
-   [dict(type="shield", t0=177.8, t1=185.1, tshield=179.2)]),
-  (132, 185.65, 195.0,
-   [("Dan taatlah kamu kepada Allah dan RasulNya, supaya kamu diberi rahmat.", 185.7)],
+   [dict(type="shield", t0=129.9, t1=137.6, tshield=131.1)], "R"),
+  (132, 138.0, 153.0,
+   [("Dan taatlah kamu kepada Allah dan RasulNya, supaya kamu diberi rahmat.", 138.05)],
    [],
-   [dict(type="flow", t0=186.0, t1=194.8, nodes=[
-        dict(icon="check", text="TAAT ALLAH", t=187.4),
-        dict(icon="check", text="TAAT RASUL", t=188.1),
-        dict(icon="sun", text="RAHMAT", t=189.9, hi=True)])]),
+   [dict(type="flow", t0=138.3, t1=152.8, nodes=[
+        dict(icon="check", text="TAAT ALLAH", t=139.3),
+        dict(icon="check", text="TAAT RASUL", t=145.0),
+        dict(icon="sun", text="RAHMAT", t=148.5, hi=True)])], "R"),
 ]
 
 out = []
-for n, t0, t1, tr, notes, infos in A:
+for row in A:
+    n, t0, t1, tr, notes, infos = row[:6]
+    src = row[6] if len(row) > 6 else "O"
     full_plain = plain(TRANS[n]).lower()
     full_raw = TRANS[n]
     for text, _ in tr:
@@ -131,9 +134,9 @@ for n, t0, t1, tr, notes, infos in A:
         assert not missing, (n, text, missing)
     for note in notes:
         assert note in full_raw, (n, note)
-    out.append(dict(n=n, t0=t0, t1=t1, ar=ARABIC[n], tr=[dict(text=a, t=b) for a, b in tr], notes=notes, infos=infos))
+    out.append(dict(n=n, src=src, t0=t0, t1=t1, ar=ARABIC[n], tr=[dict(text=a, t=b) for a, b in tr], notes=notes, infos=infos))
 
 (HERE.parent / "hf" / "data.js").write_text(
-    "// Dijana oleh data/build_data.py — jangan sunting tangan\nwindow.AYAT = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n",
+    "// Dijana oleh data/build_data.py — jangan sunting tangan\nwindow.PIECES = " + json.dumps(json.loads((HERE / "pieces.json").read_text())["pieces"]) + ";\nwindow.AYAT = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n",
     encoding="utf-8")
 print("ok", len(out))

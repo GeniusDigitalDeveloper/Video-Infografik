@@ -162,7 +162,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="193.4" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="212.0" data-width="1080" data-height="1920">
       <div class="bg"></div>
       <div class="pattern" id="pattern"></div>
       <div id="motes"></div>
@@ -189,19 +189,25 @@
         <div class="o2">AYAT 122 – 132</div>
       </div>
 
-      <audio id="bacaan" src="bacaan.mp3" data-start="0" data-duration="190.84" data-track-index="2" data-volume="1"></audio>
+      <audio id="bacaan" src="bacaan.mp3" data-start="0" data-duration="211.75" data-track-index="2" data-volume="1"></audio>
     </div>
 
     <script>
-      // ---------- masa: audio asal -> garis masa selepas cut ----------
-      // cut: 0–1.1 (senyap), 47.6–48.8, 75.6–76.5, 105.4–106.5
-      function N(t) {
-        if (t < 48.2) return Math.max(0, t - 1.1);
-        if (t < 76.05) return t - 2.3;
-        if (t < 105.95) return t - 3.2;
-        return t - 4.3;
+      // ---------- masa: masa fail sumber -> garis masa audio akhir ----------
+      // O = video asal, R = rakaman semula (124, 128-132). PIECES dari data/pieces.json
+      let CUR = "O";
+      function N(t, src) {
+        src = src || CUR;
+        const ps = window.PIECES.filter((p) => p.src === src);
+        let best = ps[0], bd = 1e9;
+        for (const p of ps) {
+          if (t >= p.a && t <= p.b) return p.o + (t - p.a);
+          const d = Math.min(Math.abs(t - p.a), Math.abs(t - p.b));
+          if (d < bd) { bd = d; best = p; }
+        }
+        return Math.max(0, best.o + (Math.min(Math.max(t, best.a), best.b) - best.a));
       }
-      const END = 190.4, TOTAL = 193.4;
+      const END = 209.4, TOTAL = 212.0;
 
       const ICON = {
         users: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 14.3c2.9.2 5.5 2.3 5.5 5.7"/>',
@@ -345,9 +351,10 @@
 
       // ---------- setiap ayat ----------
       AY.forEach((a, ai) => {
+        CUR = a.src;
         const s = ai === 0 ? 0 : N(a.t0) - 0.15;
         const next = AY[ai + 1];
-        const e = next ? N(next.t0) - 0.25 : END;
+        const e = next ? N(next.t0, next.src) - 0.25 : END;
 
         // pil nombor ayat
         const p = el("div", "ayah-pill", "AYAT " + a.n); pills.appendChild(p);
