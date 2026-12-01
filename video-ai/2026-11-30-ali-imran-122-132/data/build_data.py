@@ -42,13 +42,13 @@ A = [
     dict(type="flow", t0=28.0, t1=33.7, nodes=[
         dict(icon="shield", text="TAQWA", t=28.1),
         dict(icon="heart", text="SYUKUR", t=31.6, hi=True)])]),
-  (124, 1.45, 29.55,
+  (124, 1.45, 26.25,  # مُنزَلِينَ disambung dari rakaman lama (lihat build_audio.py)
    [("Ketika engkau berkata kepada orang-orang yang beriman:", 1.5),
     ("\u201cTidakkah cukup bagi kamu, bahawa Allah membantu kamu dengan tiga ribu", 4.8),
     ("tentera dari malaikat yang diturunkan?\u201d", 14.4)],
    ["Ingatlah wahai Muhammad", "untuk menguatkan semangat mereka"],
    [dict(type="tafsir", t0=2.0, t1=10.2),
-    dict(type="counter", t0=10.4, t1=29.4, frm=0, to=3000, c0=10.9, c1=14.3, label="TENTERA MALAIKAT DITURUNKAN")], "R"),
+    dict(type="counter", t0=10.4, t1=None, frm=0, to=3000, c0=10.9, c1=14.3, label="TENTERA MALAIKAT DITURUNKAN")], "R"),
   (125, 59.25, 83.6,
    [("Bahkan, jika kamu bersabar dan bertaqwa,", 59.3),
     ("dan mereka datang menyerang kamu dengan serta-merta,", 65.4),
@@ -111,12 +111,12 @@ A = [
    [("Dan peliharalah diri kamu dari api neraka, yang disediakan bagi orang-orang kafir.", 129.7)],
    [],
    [dict(type="shield", t0=129.9, t1=137.6, tshield=131.1)], "R"),
-  (132, 138.0, 153.0,
-   [("Dan taatlah kamu kepada Allah dan RasulNya, supaya kamu diberi rahmat.", 138.05)],
+  (132, 142.2, 152.95,  # bacaan kedua sahaja
+   [("Dan taatlah kamu kepada Allah dan RasulNya, supaya kamu diberi rahmat.", 142.25)],
    [],
-   [dict(type="flow", t0=138.3, t1=152.8, nodes=[
-        dict(icon="check", text="TAAT ALLAH", t=139.3),
-        dict(icon="check", text="TAAT RASUL", t=145.0),
+   [dict(type="flow", t0=142.4, t1=152.8, nodes=[
+        dict(icon="check", text="TAAT ALLAH", t=143.4),
+        dict(icon="check", text="TAAT RASUL", t=144.6),
         dict(icon="sun", text="RAHMAT", t=148.5, hi=True)])], "R"),
 ]
 

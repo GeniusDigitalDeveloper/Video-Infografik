@@ -1,9 +1,16 @@
 import subprocess, re, numpy as np, wave, json, sys
 SR=48000
 EQ={'O':'highpass=f=70,treble=g=3:f=3000:w=0.7','R':'highpass=f=70,bass=g=5:f=140:w=0.7,equalizer=f=2500:t=q:w=1:g=-2,treble=g=-3:f=3500:w=0.7'}
-SRC={'O':'src/raw.mov','R':'src2/rec2.bin'}
+import os
+B=os.environ.get('SRCDIR','.')
+SRC={'O':B+'/src/raw.mov','R':B+'/src2/rec2.bin'}
 # (sumber, mula, tamat, senyap_sebelum)
-PIECES=[('O',1.10,34.30,0.0),('R',1.40,29.60,0.55),('O',58.90,75.60,0.55),('O',76.50,105.40,0.0),('O',106.50,121.95,0.0),('R',67.80,152.95,0.55)]
+PIECES=[('O',1.10,34.30,0.0),
+        ('R',1.40,26.25,0.55),     # 124 rakaman baru hingga ...ٱلْمَلَـٰٓئِكَةِ (hentian ة)
+        ('O',55.38,75.60,0.0),     # مُنزَلِينَ dari rakaman lama (munzalin) + 125
+        ('O',76.50,105.40,0.0),('O',106.50,121.95,0.0),
+        ('R',67.80,137.85,0.55),   # 128-131 rakaman baru
+        ('R',142.15,152.95,0.6)]   # 132: bacaan kedua sahaja (bacaan pertama 'warasul' dibuang)
 def load(src,a,b):
   raw=subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-to',str(b),'-i',SRC[src],'-vn','-ac','1','-ar',str(SR),'-af',EQ[src],'-f','f32le','-'],capture_output=True,check=True).stdout
   return np.frombuffer(raw,np.float32).astype(np.float64)
@@ -39,6 +46,6 @@ L=dry+WET*conv(dry,ir(1)); R=dry+WET*conv(dry,ir(2))
 d=int(0.26*SR); g=10**(-17/20)
 for ch in (L,R): ch[d:]+=g*dry[:-d]
 st=np.stack([L,R],1); st/=np.max(np.abs(st))*1.05
-with wave.open('mix_dry_rev.wav','wb') as w:
+with wave.open(B+'/mix_dry_rev.wav','wb') as w:
   w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st*32767).astype(np.int16).tobytes())
-json.dump(dict(pieces=mapping,total=round(t,3)),open('pieces.json','w'),indent=1); print(mapping,t)
+json.dump(dict(pieces=mapping,total=round(t,3)),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pieces.json'),'w'),indent=1); print(mapping,t)

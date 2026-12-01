@@ -162,7 +162,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="212.0" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="207.9" data-width="1080" data-height="1920">
       <div class="bg"></div>
       <div class="pattern" id="pattern"></div>
       <div id="motes"></div>
@@ -189,7 +189,7 @@
         <div class="o2">AYAT 122 – 132</div>
       </div>
 
-      <audio id="bacaan" src="bacaan.mp3" data-start="0" data-duration="211.75" data-track-index="2" data-volume="1"></audio>
+      <audio id="bacaan" src="bacaan.mp3" data-start="0" data-duration="207.69" data-track-index="2" data-volume="1"></audio>
     </div>
 
     <script>
@@ -207,7 +207,7 @@
         }
         return Math.max(0, best.o + (Math.min(Math.max(t, best.a), best.b) - best.a));
       }
-      const END = 209.4, TOTAL = 212.0;
+      const END = 205.3, TOTAL = 207.9;
 
       const ICON = {
         users: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 14.3c2.9.2 5.5 2.3 5.5 5.7"/>',
@@ -388,7 +388,7 @@
         a.infos.forEach((info) => {
           const m = BUILD[info.type](a, info);
           tl.fromTo(m, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, N(info.t0));
-          tl.to(m, { opacity: 0, y: -16, duration: 0.45, ease: E }, Math.min(N(info.t1), e) - 0.1);
+          tl.to(m, { opacity: 0, y: -16, duration: 0.45, ease: E }, (info.t1 == null ? e : Math.min(N(info.t1), e)) - 0.1);
         });
       });
 
